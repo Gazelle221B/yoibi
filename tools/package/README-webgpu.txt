@@ -1,0 +1,33 @@
+宵火航路 / YOIBI — WebGPU
+
+ZIPをすべて展開し、Node.js 22以降が使える状態で start-web.cmd を開きます。
+Windows以外、またはターミナルからは、このフォルダーで次を実行します。
+
+  node tools/harbour.mjs
+
+表示された http://127.0.0.1:7319 をWebGPU対応のChromeまたはEdgeで開きます。
+ポートが使用中なら node tools/harbour.mjs 7320 のように別の番号を指定します。
+サーバーは Ctrl+C で終了します。起動後の追加ダウンロードや npm install は不要です。
+index.html の直接オープンでは動作しません。
+
+このローカルサーバーはWasmの並列処理に必要なCOOP/COEPヘッダーと、
+同じPC内のブラウザー間の接続用WebSocketを提供します。
+別PCとのインターネット接続には別途到達可能なシグナリング経路が必要です。
+ブラウザーの保存データはオリジンに属するため、同じホスト名とポートを使ってください。
+初めてなら N で埠頭を開き「僚船を呼ぶ」を選び、霧笛に H で応えてください。
+このPCだけで独立した自動操船の3隻と合唱し、帰港時に船団点を受け取れます。
+G は自動操舵、T は酒場、F1 は操作案内、F3 は性能、F4 は模擬船団です。
+通信先、航海の記録、遊び方は docs/ にあります。
+
+Extract the whole ZIP. With Node.js 22 or later available, run start-web.cmd
+on Windows, or run "node tools/harbour.mjs" from this folder on other systems.
+Open the displayed localhost URL in a WebGPU capable Chrome or Edge browser.
+An optional port can be passed as "node tools/harbour.mjs 7320". Stop with Ctrl+C.
+No npm install or additional downloads are needed to start the package.
+Open the localhost URL through the server. Opening index.html directly cannot run the game.
+The server provides COOP/COEP and a loopback signalling relay. Internet play
+between separate computers needs a reachable signalling route configured separately.
+Use the same host and port to retain access to browser-local saved voyages.
+
+Third-party notices and generated media credits are in docs/third-party.md,
+docs/licenses/, docs/credits.md and dist/assets/licenses/. Keep these with the game.

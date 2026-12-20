@@ -1,0 +1,3 @@
+nodes,cap,trials,exact,stalled,timeout,mean_recall,mean_rounds_exact,p50_rounds_exact,p95_rounds_exact
+10000,12,100,100,0,0,1.000000,10.9100,10,21
+10000,20,100,100,0,0,1.000000,6.9400,6,13

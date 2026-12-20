@@ -1,0 +1,38 @@
+import { fixture } from './browser-fixture.mjs';
+import assert from 'node:assert/strict';
+const lab=await fixture();
+try{
+  const {page,state,shot,press,ready}=await lab.player();
+  console.log('opened',JSON.stringify(await state()));
+  await shot('start');
+  await press('KeyM');
+  await page.waitForFunction(()=>window.observeYoibi().page==='Chart');
+  await page.waitForTimeout(250);
+  await shot('chart');await press('KeyM');
+  await press('KeyT');
+  await page.waitForFunction(()=>window.observeYoibi().page==='Tavern');
+  await page.waitForTimeout(2200);
+  await shot('tavern');console.log('tavern',JSON.stringify(await state()));
+  await press('Space');await press('ArrowUp');await press('Enter');
+  await page.waitForTimeout(1250);
+  const song=await state();
+  assert.equal(song.position[11],1);
+  assert.equal(song.output,'running');
+  assert.ok(song.metrics[11]);
+  assert.ok(song.movieFrames>1);
+  await press('KeyT');await press('F3');await press('KeyH');await page.waitForTimeout(580);
+  await shot('stats');await press('F3');await press('KeyN');
+  await page.locator('#wharf').waitFor({state:'visible'});
+  await shot('crew');await page.locator('[data-tab=exhibit]').click();await page.waitForTimeout(550);
+  await shot('exhibit');await press('Escape');
+  await press('F4');await press('F4');await press('F4');
+  await page.waitForFunction(()=>window.observeYoibi().metrics[6]>=100000,undefined,{timeout:20000});
+  await shot('fleet');console.log('fleet',JSON.stringify(await state()));
+  await press('F4');await press('KeyK');await page.waitForTimeout(420);
+  const a=await state();
+  await page.reload();await ready();
+  const b=await state();
+  assert.equal(b.resumed,true);assert.ok(b.position[9]>=a.position[9]-3);
+  console.log('saved',a.position[9],'resumed',b.position[9], 'errors',lab.errors.length);
+  assert.equal(lab.errors.length,0);
+}finally{await lab.close();}

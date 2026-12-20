@@ -1,0 +1,8 @@
+half 1.8.3
+Declared license: MIT OR Apache-2.0
+Source: https://crates.io/crates/half/1.8.3
+Repository: https://github.com/starkat99/half-rs
+
+----- LICENSE -----
+
+MIT OR Apache-2.0

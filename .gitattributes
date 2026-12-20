@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.png binary
+*.bin binary
+*.rkyv binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.webp binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.ps1 text eol=lf
+*.cmd text eol=crlf
+# Third-party notices retain the upstream spaces and line breaks.
+docs/licenses/** -whitespace
+assets/licenses/** -whitespace

@@ -1,0 +1,54 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][ValidatePattern('^[0-9A-Za-z][0-9A-Za-z._-]*$')][string]$Version,
+    [Parameter(Mandatory)][string]$OutputDirectory,
+    [string]$Executable,
+    [string]$WebDirectory,
+    [string]$CreditsPath
+)
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$repository = Split-Path $PSScriptRoot -Parent
+if (!$Executable) {
+    $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $repository 'target' }
+    $Executable = Join-Path $target 'release/yoibi.exe'
+}
+if (!$WebDirectory) { $WebDirectory = Join-Path $repository 'dist' }
+if (!$CreditsPath) { $CreditsPath = Join-Path $repository 'docs/credits.md' }
+$requirements = @($Executable, $CreditsPath, "$repository/docs/how-to-play.md", "$repository/docs/ledger.md", "$repository/docs/connect.md", "$repository/docs/fleet.md", "$WebDirectory/index.html", "$WebDirectory/pkg/yoibi_bg.wasm", "$repository/docs/third-party.md", "$repository/docs/licenses", "$repository/assets/licenses", "$repository/node_modules/ws/package.json")
+foreach ($relative in @('bridge.js','companion.html','companion.js','style.css','audio.js','audio-worklet.js','watch.js','mistlib_wasm_bg.wasm','assets/cinzel.woff2','assets/ship.woff2','assets/licenses','assets/plates/book.mp4')) { $requirements += Join-Path $WebDirectory $relative }
+foreach ($song in (Get-ChildItem -LiteralPath "$repository/assets/songs" -File)) { $requirements += Join-Path $WebDirectory "assets/songs/$($song.Name)" }
+foreach ($item in $requirements) { if (!(Test-Path -LiteralPath $item)) { throw "Missing release input $item" } }
+$output = [IO.Path]::GetFullPath($OutputDirectory)
+New-Item -ItemType Directory -Path $output -Force | Out-Null
+$names = @("yoibi-$Version-windows-x64", "yoibi-$Version-webgpu")
+foreach ($name in $names) {
+    if ((Test-Path -LiteralPath (Join-Path $output $name)) -or (Test-Path -LiteralPath (Join-Path $output "$name.zip"))) { throw "Output already exists $name. Select a new version or output directory." }
+}
+$windows = Join-Path $output $names[0]
+$web = Join-Path $output $names[1]
+foreach ($folder in @($windows, $web)) {
+    New-Item -ItemType Directory -Path "$folder/docs" -Force | Out-Null
+    foreach ($doc in @('third-party','connect','fleet','ledger','how-to-play')) {
+        Copy-Item -LiteralPath "$repository/docs/$doc.md" -Destination "$folder/docs/$doc.md"
+    }
+    Copy-Item -LiteralPath "$repository/docs/licenses" -Destination "$folder/docs/licenses" -Recurse
+    Copy-Item -LiteralPath $CreditsPath -Destination "$folder/docs/credits.md"
+    Copy-Item -LiteralPath "$repository/tools/package/README-$(if ($folder -eq $windows) {'windows'} else {'webgpu'}).txt" -Destination "$folder/README.txt"
+}
+Copy-Item -LiteralPath $Executable -Destination "$windows/yoibi.exe"
+Copy-Item -LiteralPath "$repository/assets" -Destination "$windows/assets" -Recurse
+Copy-Item -LiteralPath $WebDirectory -Destination "$web/dist" -Recurse
+New-Item -ItemType Directory -Path "$web/tools", "$web/node_modules" -Force | Out-Null
+foreach ($file in @('harbour.mjs', 'relay.mjs')) { Copy-Item -LiteralPath "$repository/tools/$file" -Destination "$web/tools/$file" }
+Copy-Item -LiteralPath "$repository/node_modules/ws" -Destination "$web/node_modules/ws" -Recurse
+Copy-Item -LiteralPath "$repository/tools/package/start-web.cmd" -Destination "$web/start-web.cmd"
+Copy-Item -LiteralPath "$repository/tools/package/start-windows.cmd" -Destination "$windows/start.cmd"
+$manifest = @()
+foreach ($folder in @($windows, $web)) {
+    $archive = "$folder.zip"
+    Compress-Archive -Path "$folder/*" -DestinationPath $archive -CompressionLevel Optimal
+    $manifest += [pscustomobject]@{ file = [IO.Path]::GetFileName($archive); bytes = (Get-Item -LiteralPath $archive).Length; sha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant() }
+}
+$manifest | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output "yoibi-$Version-sha256.json") -Encoding utf8NoBOM
+$manifest | Format-Table -AutoSize

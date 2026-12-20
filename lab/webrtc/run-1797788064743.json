@@ -1,0 +1,23 @@
+{
+  "started": "2026-12-20T17:34:24.743Z",
+  "cap": 15,
+  "aoiMeters": 450,
+  "tickMs": 250,
+  "bytes": 24,
+  "warmupMs": 12000,
+  "durationMs": 12000,
+  "peakWorkingSetMiB": 1977,
+  "stages": [
+    {
+      "count": 8,
+      "rampMs": 5721,
+      "start": 1797788084474,
+      "end": 1797788096474,
+      "peakSoFarMiB": 1977,
+      "activeNodes": 8
+    }
+  ],
+  "errors": [],
+  "chrome": "159.0.8154.112",
+  "mistlib": "0.8.0-beta.6"
+}

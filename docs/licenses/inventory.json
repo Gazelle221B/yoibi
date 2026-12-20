@@ -1,0 +1,3012 @@
+[
+  {
+    "component": "rust-library/stable",
+    "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "notice": "rust-library-stable.html",
+    "sha256": "626556344c12679d7cab2c1aa2ce80de01937b62c2c88c62f0650a469be18799"
+  },
+  {
+    "component": "rust-library/nightly-2026-03-05",
+    "version": "rustc 1.96.0-nightly (b90dc1e59 2026-03-04)",
+    "notice": "rust-library-nightly-2026-03-05.html",
+    "sha256": "90567e2718bf7fd65a71a3a43c5596488e80e5f51ed02bfea6fec54458b5f3d1"
+  },
+  {
+    "component": "cargo/adler2/2.0.1",
+    "license": "0BSD OR MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/adler2/2.0.1",
+    "repository": "https://github.com/oyvindln/adler2",
+    "notice": "cargo_adler2_2.0.1.txt",
+    "sha256": "d2eade26ee9742d2482c9fcd0dc216f0a3fb1924014935b3d2e7f9e833428cb1"
+  },
+  {
+    "component": "cargo/aead/0.5.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/aead/0.5.2",
+    "repository": "https://github.com/RustCrypto/traits",
+    "notice": "cargo_aead_0.5.2.txt",
+    "sha256": "fcd138c0255b549b993d885563d6e3306018a59e0e4f65d298b0f6d182513b7d"
+  },
+  {
+    "component": "cargo/aes-gcm/0.10.3",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/aes-gcm/0.10.3",
+    "repository": "https://github.com/RustCrypto/AEADs",
+    "notice": "cargo_aes-gcm_0.10.3.txt",
+    "sha256": "498812957c083a1013dfc43938ae4a634463da56865dbdf05610fcdfc60b3fdd"
+  },
+  {
+    "component": "cargo/aes/0.8.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/aes/0.8.4",
+    "repository": "https://github.com/RustCrypto/block-ciphers",
+    "notice": "cargo_aes_0.8.4.txt",
+    "sha256": "9ae973d979db32f44af361765b96852bd794006a05b2dceddf7cae62a89db935"
+  },
+  {
+    "component": "cargo/allocator-api2/0.2.22",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/allocator-api2/0.2.22",
+    "repository": "https://github.com/zakarumych/allocator-api2",
+    "notice": "cargo_allocator-api2_0.2.22.txt",
+    "sha256": "e7d64ab5d72ad918349726cce115e8a9d2bea62f44092f25490ee4b79d80e1a7"
+  },
+  {
+    "component": "cargo/anyhow/1.0.105",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/anyhow/1.0.105",
+    "repository": "https://github.com/dtolnay/anyhow",
+    "notice": "cargo_anyhow_1.0.105.txt",
+    "sha256": "2bf1ca72f2507cca3ceca85bda0ea970a15e9180b84bd53a716db98f2fcae1cc"
+  },
+  {
+    "component": "cargo/approx/0.5.1",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/approx/0.5.1",
+    "repository": "https://github.com/brendanzab/approx",
+    "notice": "cargo_approx_0.5.1.txt",
+    "sha256": "b8fe9864c0688691b24210187f08bb877f5a6dd7363f0ca98bb28c5ab4e0d610"
+  },
+  {
+    "component": "cargo/arrayvec/0.7.9",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/arrayvec/0.7.9",
+    "repository": "https://github.com/bluss/arrayvec",
+    "notice": "cargo_arrayvec_0.7.9.txt",
+    "sha256": "f90a013c9ca289bad80051dc323a860d8083d0fff83403ae0952533d7be53ede"
+  },
+  {
+    "component": "cargo/ash/0.38.0+1.3.281",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/ash/0.38.0+1.3.281",
+    "repository": "https://github.com/ash-rs/ash",
+    "notice": "cargo_ash_0.38.0_1.3.281.txt",
+    "sha256": "349df96d02f5c33e7fa2e4277731f30598e3d4ea1b28a92c8d8eb92f9d708753"
+  },
+  {
+    "component": "cargo/async-trait/0.1.92",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/async-trait/0.1.92",
+    "repository": "https://github.com/dtolnay/async-trait",
+    "notice": "cargo_async-trait_0.1.92.txt",
+    "sha256": "edcd5afccd588b709eb755be796fcb7dcb3ca840df96e6ea806284b046c2b2fc"
+  },
+  {
+    "component": "cargo/autocfg/1.5.2",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/autocfg/1.5.2",
+    "repository": "https://github.com/cuviper/autocfg",
+    "notice": "cargo_autocfg_1.5.2.txt",
+    "sha256": "24dc0b8e043805637332bf5637b0878d11dca7460bdcfcfedca031511aa489a9"
+  },
+  {
+    "component": "cargo/base16ct/0.2.0",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/base16ct/0.2.0",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/base16ct",
+    "notice": "cargo_base16ct_0.2.0.txt",
+    "sha256": "fb06c0a1fd87eb2df1c5f4dbdde4258263e9049d3efc729e52da9c5f930d560e"
+  },
+  {
+    "component": "cargo/base64ct/1.8.3",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/base64ct/1.8.3",
+    "repository": "https://github.com/RustCrypto/formats",
+    "notice": "cargo_base64ct_1.8.3.txt",
+    "sha256": "edacedec599f8e3bfba83a19c3c3fab3f1cee3d02bfa3885b0ba3ce77ca731dc"
+  },
+  {
+    "component": "cargo/bincode/1.3.3",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/bincode/1.3.3",
+    "repository": "https://github.com/servo/bincode",
+    "notice": "cargo_bincode_1.3.3.txt",
+    "sha256": "d4bb6346dc5fa5f3d57607fe3699b52567e023dc37777bcc6cdfafe02a23cbf2"
+  },
+  {
+    "component": "cargo/bit-set/0.9.1",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bit-set/0.9.1",
+    "repository": "https://github.com/contain-rs/bit-set",
+    "notice": "cargo_bit-set_0.9.1.txt",
+    "sha256": "875d468c7a25dda3965f1902cf208ceafa5664040dadbd6f9274192154bd0f00"
+  },
+  {
+    "component": "cargo/bit-vec/0.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bit-vec/0.8.0",
+    "repository": "https://github.com/contain-rs/bit-vec",
+    "notice": "cargo_bit-vec_0.8.0.txt",
+    "sha256": "4360fc0ad06f739ac8039858fbd95dc4e19388a71ff6dd09fdcbacac95d19243"
+  },
+  {
+    "component": "cargo/bit-vec/0.9.1",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bit-vec/0.9.1",
+    "repository": "https://github.com/contain-rs/bit-vec",
+    "notice": "cargo_bit-vec_0.9.1.txt",
+    "sha256": "1407a5e6215d02907ee6eb1adb0ce53fd33d0a58811e8b4e0cbe5f61c0ccda8c"
+  },
+  {
+    "component": "cargo/bitflags/2.13.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bitflags/2.13.2",
+    "repository": "https://github.com/bitflags/bitflags",
+    "notice": "cargo_bitflags_2.13.2.txt",
+    "sha256": "546556d4a86fe14829a721a6a9868876577141c20b480bd16919a7e97a4e5eba"
+  },
+  {
+    "component": "cargo/block-buffer/0.10.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/block-buffer/0.10.4",
+    "repository": "https://github.com/RustCrypto/utils",
+    "notice": "cargo_block-buffer_0.10.4.txt",
+    "sha256": "74100fea36ca7383dbc981ee00787660b020b1c1c0618a78a5bcda2b5765de29"
+  },
+  {
+    "component": "cargo/bumpalo/3.20.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/bumpalo/3.20.4",
+    "repository": "https://github.com/fitzgen/bumpalo",
+    "notice": "cargo_bumpalo_3.20.4.txt",
+    "sha256": "87eec0356affa4dd6b3737d6ce37ae76646587dc12e90f6bcbd724205ca3633f"
+  },
+  {
+    "component": "cargo/bytecheck_derive/0.8.3",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bytecheck_derive/0.8.3",
+    "repository": "https://github.com/rkyv/bytecheck",
+    "notice": "cargo_bytecheck_derive_0.8.3.txt",
+    "sha256": "48ff0cc8d7b62845507b9e8707edfd263387e62d3890b6114d03b61571e83e84"
+  },
+  {
+    "component": "cargo/bytecheck/0.8.3",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bytecheck/0.8.3",
+    "repository": "https://github.com/rkyv/bytecheck",
+    "notice": "cargo_bytecheck_0.8.3.txt",
+    "sha256": "d30e9e4ee5819f3bc4d9a61ddfb348629ac310135f3976ec14f8c9895795ea65"
+  },
+  {
+    "component": "cargo/bytemuck_derive/1.12.1",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bytemuck_derive/1.12.1",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "notice": "cargo_bytemuck_derive_1.12.1.txt",
+    "sha256": "19e364f7bb6cd843c50288f523c8394f970744a70b09286f34e953c8ecdf1587"
+  },
+  {
+    "component": "cargo/bytemuck/1.25.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bytemuck/1.25.2",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "notice": "cargo_bytemuck_1.25.2.txt",
+    "sha256": "e310bfec8f11aa98e9aaf0a8e5eba95eae8ade6a4ad9e8abafb87c8f9e18abe0"
+  },
+  {
+    "component": "cargo/byteorder/1.5.1",
+    "license": "Unlicense OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/byteorder/1.5.1",
+    "repository": "https://github.com/BurntSushi/byteorder",
+    "notice": "cargo_byteorder_1.5.1.txt",
+    "sha256": "dba13a4b67471466521f19f3f179263303d574a29041251d4bc317f04ee97305"
+  },
+  {
+    "component": "cargo/bytes/1.12.2",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/bytes/1.12.2",
+    "repository": "https://github.com/tokio-rs/bytes",
+    "notice": "cargo_bytes_1.12.2.txt",
+    "sha256": "a9eab779cfb3da12c873b0943999be485b2bce42387b2df7fb61f457bdc9748b"
+  },
+  {
+    "component": "cargo/cfg_aliases/0.2.2",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/cfg_aliases/0.2.2",
+    "repository": "https://github.com/katharostech/cfg_aliases",
+    "notice": "cargo_cfg_aliases_0.2.2.txt",
+    "sha256": "f2d8a08cc8c0c13d1de35772a8b00c4ee7356500b805f3e9ba3ddab5957d08cb"
+  },
+  {
+    "component": "cargo/cfg-if/1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/cfg-if/1.0.5",
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "notice": "cargo_cfg-if_1.0.5.txt",
+    "sha256": "219f5e56c346eb72bbd7c00cac44890ff4e17e8f7a3bbca1d977d2e822abfee8"
+  },
+  {
+    "component": "cargo/cipher/0.4.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/cipher/0.4.4",
+    "repository": "https://github.com/RustCrypto/traits",
+    "notice": "cargo_cipher_0.4.4.txt",
+    "sha256": "67f4ef066a3a50194017984ecaa99db4144005394daaedc82e13dcf008b37b20"
+  },
+  {
+    "component": "cargo/codespan-reporting/0.13.1",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/codespan-reporting/0.13.1",
+    "repository": "https://github.com/brendanzab/codespan",
+    "notice": "cargo_codespan-reporting_0.13.1.txt",
+    "sha256": "dd8f45d6a83f08bbf29aff06f7d0c9ed98e99132887e34e659398c530e704680"
+  },
+  {
+    "component": "cargo/console_error_panic_hook/0.1.7",
+    "license": "Apache-2.0/MIT",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/console_error_panic_hook/0.1.7",
+    "repository": "https://github.com/rustwasm/console_error_panic_hook",
+    "notice": "cargo_console_error_panic_hook_0.1.7.txt",
+    "sha256": "d9e603653d89270dd1c5081fbf6ee2e1e7b3e4de2d79977eef1cfc4f9a8f4c55"
+  },
+  {
+    "component": "cargo/const-oid/0.9.6",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/const-oid/0.9.6",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/const-oid",
+    "notice": "cargo_const-oid_0.9.6.txt",
+    "sha256": "b1dc8a41cf279e8adcfd09727409767ea0c6a6f20e69b962bca145b3b7a7f156"
+  },
+  {
+    "component": "cargo/cpal/0.16.0",
+    "license": "Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/cpal/0.16.0",
+    "repository": "https://github.com/rustaudio/cpal",
+    "notice": "cargo_cpal_0.16.0.txt",
+    "sha256": "e6a2c3403cef280a665cdd2e8b958b97f2d38e21b37ce127df41516379514528"
+  },
+  {
+    "component": "cargo/cpufeatures/0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/cpufeatures/0.2.17",
+    "repository": "https://github.com/RustCrypto/utils",
+    "notice": "cargo_cpufeatures_0.2.17.txt",
+    "sha256": "00366fe21b1381b9d0a7cee4b84042a4e8d0cee8a50023e6c6c51a45ae209896"
+  },
+  {
+    "component": "cargo/crc32fast/1.5.6",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/crc32fast/1.5.6",
+    "repository": "https://github.com/srijs/rust-crc32fast",
+    "notice": "cargo_crc32fast_1.5.6.txt",
+    "sha256": "240169b03fb718c836d3b30eacc4831cb14423bd2db5f3ea38449e73114e9182"
+  },
+  {
+    "component": "cargo/crossbeam-channel/0.5.17",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/crossbeam-channel/0.5.17",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "notice": "cargo_crossbeam-channel_0.5.17.txt",
+    "sha256": "f8b1111e02a004432dcb780c89d3c4bca78489bcd0cff43326206c15f5dde48a"
+  },
+  {
+    "component": "cargo/crossbeam-deque/0.8.8",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/crossbeam-deque/0.8.8",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "notice": "cargo_crossbeam-deque_0.8.8.txt",
+    "sha256": "5e68185e9546be5350ba4928bb17be40e34fbc7a8067deb58d3c353d5f0eac0b"
+  },
+  {
+    "component": "cargo/crossbeam-epoch/0.9.21",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/crossbeam-epoch/0.9.21",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "notice": "cargo_crossbeam-epoch_0.9.21.txt",
+    "sha256": "3ff1913ae7752c6ff0fa04901d1c580ddb7e2ef1ac1467608dbb2f90fffdad55"
+  },
+  {
+    "component": "cargo/crossbeam-utils/0.8.23",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/crossbeam-utils/0.8.23",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "notice": "cargo_crossbeam-utils_0.8.23.txt",
+    "sha256": "53dc027f02e75c92970bdbf23d56fabca928b51e7b31ea67e23066eb6b6387e6"
+  },
+  {
+    "component": "cargo/crypto-bigint/0.5.5",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/crypto-bigint/0.5.5",
+    "repository": "https://github.com/RustCrypto/crypto-bigint",
+    "notice": "cargo_crypto-bigint_0.5.5.txt",
+    "sha256": "2e0abf02d7712bbbe6a41465d98e315487a2699aa12f917bf8351f0277d8b060"
+  },
+  {
+    "component": "cargo/crypto-common/0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/crypto-common/0.1.7",
+    "repository": "https://github.com/RustCrypto/traits",
+    "notice": "cargo_crypto-common_0.1.7.txt",
+    "sha256": "656300a30b6af07483ee48d773861b5882a4b2dea894ff8f2d67a6d7973b127b"
+  },
+  {
+    "component": "cargo/ctr/0.9.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/ctr/0.9.2",
+    "repository": "https://github.com/RustCrypto/block-modes",
+    "notice": "cargo_ctr_0.9.2.txt",
+    "sha256": "19aa5ace0d2abb8b1b786353787777c7bdeece9496a9dc81933f3c5eb0d486e6"
+  },
+  {
+    "component": "cargo/cursor-icon/1.2.0",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/cursor-icon/1.2.0",
+    "repository": "https://github.com/rust-windowing/cursor-icon",
+    "notice": "cargo_cursor-icon_1.2.0.txt",
+    "sha256": "60a5026048e2eb597f6e7bc40ea65ab24631474c68681999f5df12705b60d5bc"
+  },
+  {
+    "component": "cargo/dasp_sample/0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/dasp_sample/0.11.0",
+    "repository": "https://github.com/rustaudio/sample",
+    "notice": "cargo_dasp_sample_0.11.0.txt",
+    "sha256": "f5886b7f3c692ad4b4b7987c991b230f97cbab43802ebf78ebcf944ca3bc9e86"
+  },
+  {
+    "component": "cargo/der/0.7.10",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/der/0.7.10",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/der",
+    "notice": "cargo_der_0.7.10.txt",
+    "sha256": "3534ac48906ad35c33604775a294ae3a3448f24df40e445bff9e7b7ae886acdc"
+  },
+  {
+    "component": "cargo/digest/0.10.7",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/digest/0.10.7",
+    "repository": "https://github.com/RustCrypto/traits",
+    "notice": "cargo_digest_0.10.7.txt",
+    "sha256": "975bddb9e3e3af9ce9cae47c46b9593bb9d562102565ce1d580585c697faf0f2"
+  },
+  {
+    "component": "cargo/document-features/0.2.12",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/document-features/0.2.12",
+    "repository": "https://github.com/slint-ui/document-features",
+    "notice": "cargo_document-features_0.2.12.txt",
+    "sha256": "c875339314a8ceed3ecb9d2a8b345bc1501f62e5dafc31e2f3b57a5608262dd2"
+  },
+  {
+    "component": "cargo/downcast-rs/2.0.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/downcast-rs/2.0.2",
+    "repository": "https://github.com/marcianx/downcast-rs",
+    "notice": "cargo_downcast-rs_2.0.2.txt",
+    "sha256": "7eb8773409220fb760812ab710bf0b06de2a93f8e2e51419cba1807e4da60133"
+  },
+  {
+    "component": "cargo/dpi/0.1.2",
+    "license": "Apache-2.0 AND MIT",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/dpi/0.1.2",
+    "repository": "https://github.com/rust-windowing/winit",
+    "notice": "cargo_dpi_0.1.2.txt",
+    "sha256": "155a82a0fe634a4261bbcee9b2b7cc24cfc6aaa89dd3032755534c8b135235f4"
+  },
+  {
+    "component": "cargo/ecdsa/0.16.9",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/ecdsa/0.16.9",
+    "repository": "https://github.com/RustCrypto/signatures/tree/master/ecdsa",
+    "notice": "cargo_ecdsa_0.16.9.txt",
+    "sha256": "ca67fd46ec901018c8d0a84a550a391d2bdc394e71d2f82f88322c3bbf1d83a6"
+  },
+  {
+    "component": "cargo/either/1.19.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/either/1.19.0",
+    "repository": "https://github.com/rayon-rs/either",
+    "notice": "cargo_either_1.19.0.txt",
+    "sha256": "870ddd05e772136232d4254857c769bb21f75083ea9af2c584d059b5fce18bc7"
+  },
+  {
+    "component": "cargo/elliptic-curve/0.13.8",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/elliptic-curve/0.13.8",
+    "repository": "https://github.com/RustCrypto/traits/tree/master/elliptic-curve",
+    "notice": "cargo_elliptic-curve_0.13.8.txt",
+    "sha256": "3724520ed5f3521ee774177daf2efe53b624f46939ffe4d6bb5d5555b30ac642"
+  },
+  {
+    "component": "cargo/ena/0.14.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/ena/0.14.4",
+    "repository": "https://github.com/rust-lang/ena",
+    "notice": "cargo_ena_0.14.4.txt",
+    "sha256": "6ac96b5844c5ecb2291d07d941fd550ee7f1e1569f99afa62685ec52f72d1d6c"
+  },
+  {
+    "component": "cargo/equivalent/1.0.3",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/equivalent/1.0.3",
+    "repository": "https://github.com/indexmap-rs/equivalent",
+    "notice": "cargo_equivalent_1.0.3.txt",
+    "sha256": "a4be0a0f771f08cb33929f9faa484deeb4fee2a0aa0d702d0abeb8320d0a5a17"
+  },
+  {
+    "component": "cargo/fdeflate/0.3.7",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/fdeflate/0.3.7",
+    "repository": "https://github.com/image-rs/fdeflate",
+    "notice": "cargo_fdeflate_0.3.7.txt",
+    "sha256": "dcabc0740c4d307a2db10760a685e9e16939bcac109574099c07dc5b80488251"
+  },
+  {
+    "component": "cargo/ff/0.13.1",
+    "license": "MIT/Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/ff/0.13.1",
+    "repository": "https://github.com/zkcrypto/ff",
+    "notice": "cargo_ff_0.13.1.txt",
+    "sha256": "9412fd0db44f221a6a08244c7711386864d6db33fe39aa91c9a822bdb3664334"
+  },
+  {
+    "component": "cargo/flate2/1.1.11",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/flate2/1.1.11",
+    "repository": "https://github.com/rust-lang/flate2-rs",
+    "notice": "cargo_flate2_1.1.11.txt",
+    "sha256": "ee6cbd4e9b5283d1d259dc56c58f0f73a02e949c901861c8b040d871e609b704"
+  },
+  {
+    "component": "cargo/foldhash/0.1.5",
+    "license": "Zlib",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/foldhash/0.1.5",
+    "repository": "https://github.com/orlp/foldhash",
+    "notice": "cargo_foldhash_0.1.5.txt",
+    "sha256": "c8cab10607394cef12304976b0db3f776f20fd73e0a2988a2ea52a67adcb30c7"
+  },
+  {
+    "component": "cargo/foldhash/0.2.0",
+    "license": "Zlib",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/foldhash/0.2.0",
+    "repository": "https://github.com/orlp/foldhash",
+    "notice": "cargo_foldhash_0.2.0.txt",
+    "sha256": "e825f7f75e1c03452fbc879716c281c44aab6f86ae047993caac83c98df62516"
+  },
+  {
+    "component": "cargo/futures-core/0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/futures-core/0.3.34",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notice": "cargo_futures-core_0.3.34.txt",
+    "sha256": "aaa4151ebb1a5dd51f781309a08f7cebc917702410cc65e8e8a9e9ccedaa6c99"
+  },
+  {
+    "component": "cargo/futures-macro/0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/futures-macro/0.3.34",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notice": "cargo_futures-macro_0.3.34.txt",
+    "sha256": "673098ac43a6f4a2758d6a919b42a00437be70e31915abd39693226c37cc0dab"
+  },
+  {
+    "component": "cargo/futures-task/0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/futures-task/0.3.34",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notice": "cargo_futures-task_0.3.34.txt",
+    "sha256": "653aa88784a9398bd489529bd3de521438c9b99bd254c62139498fa9be7f19f4"
+  },
+  {
+    "component": "cargo/futures-util/0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/futures-util/0.3.34",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "notice": "cargo_futures-util_0.3.34.txt",
+    "sha256": "f76341fd3475a55acb5b088a66c97f20dad415116fb1b963b3bb3187992f4a92"
+  },
+  {
+    "component": "cargo/generic-array/0.14.7",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/generic-array/0.14.7",
+    "repository": "https://github.com/fizyk20/generic-array",
+    "notice": "cargo_generic-array_0.14.7.txt",
+    "sha256": "b9b7373d29ccfcd21e0f6faebdb0a547d8c20443310bb36510e8dc3763a8656e"
+  },
+  {
+    "component": "cargo/getrandom/0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/getrandom/0.2.17",
+    "repository": "https://github.com/rust-random/getrandom",
+    "notice": "cargo_getrandom_0.2.17.txt",
+    "sha256": "a98b1b62f7999ec8e6fbc620a2475bcaaac36c950e6c57bb64ebd03b1dba6da9"
+  },
+  {
+    "component": "cargo/ghash/0.5.1",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/ghash/0.5.1",
+    "repository": "https://github.com/RustCrypto/universal-hashes",
+    "notice": "cargo_ghash_0.5.1.txt",
+    "sha256": "728f13418b2b15d641dfe99286f52a48a1d2a7b41c35bb32dc6d56d1f3e70156"
+  },
+  {
+    "component": "cargo/glam/0.14.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.14.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.14.0.txt",
+    "sha256": "e763b1f79244bc876158e5970c91c82d233033c1f0c8af631724b72ec41c40e9"
+  },
+  {
+    "component": "cargo/glam/0.15.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.15.2",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.15.2.txt",
+    "sha256": "fb3d9d977731f749019bb09b8aea51688f7182c33c110f438ea50dd1fc8f249e"
+  },
+  {
+    "component": "cargo/glam/0.16.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.16.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.16.0.txt",
+    "sha256": "4ad8d2e7f7dfd97b151116a7b3e30d5643cfb55835c7628a0564cd1a69f114a9"
+  },
+  {
+    "component": "cargo/glam/0.17.3",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.17.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.17.3.txt",
+    "sha256": "19077e1a9fe9cc419a2ebd8e38e9199c8de8274d6ffe5db7d9907c88ede7767f"
+  },
+  {
+    "component": "cargo/glam/0.18.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.18.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.18.0.txt",
+    "sha256": "552665fd65a73af05e82848df3bd15a9a016c262116eda7feede8f3c8cde2b32"
+  },
+  {
+    "component": "cargo/glam/0.19.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.19.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.19.0.txt",
+    "sha256": "560905014dea11c632456a783bd9f2ad391d97f342bd7b310d017d128b31203a"
+  },
+  {
+    "component": "cargo/glam/0.20.5",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.20.5",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.20.5.txt",
+    "sha256": "28093b06ac80e6a1b23f89c1d50b4752fbd81e9595b527d3af299f748fa393d3"
+  },
+  {
+    "component": "cargo/glam/0.21.3",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.21.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.21.3.txt",
+    "sha256": "f91460bba4aabceace066aedb8616a80f46d3e58ef9e8cf6336b8d8335e675a1"
+  },
+  {
+    "component": "cargo/glam/0.22.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.22.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.22.0.txt",
+    "sha256": "2e30256d4d1f58f3bdd3ce4039305e5323082e16eb4124b6111fb1878c5fb2a8"
+  },
+  {
+    "component": "cargo/glam/0.23.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.23.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.23.0.txt",
+    "sha256": "a37cef34557eb1dd2f4d48ef3d2cabf6a956f800108985d3439e6608ebf0a788"
+  },
+  {
+    "component": "cargo/glam/0.24.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.24.2",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.24.2.txt",
+    "sha256": "587ef74ee313796f33f0d2b16cd0457bff7aea1a716e6ee1697cbd5e8975f44b"
+  },
+  {
+    "component": "cargo/glam/0.25.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.25.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.25.0.txt",
+    "sha256": "b3327dd85d270066a2ca79bb008dc72d7e3cb231c0af26dc6827a37f22724dc5"
+  },
+  {
+    "component": "cargo/glam/0.27.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.27.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.27.0.txt",
+    "sha256": "ac7c5981b886f092192ecf66b4c3f75484c78237ad3a2c5a0240dd97bb6748ba"
+  },
+  {
+    "component": "cargo/glam/0.28.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.28.0",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.28.0.txt",
+    "sha256": "d4ddf346672437933a836082a3aa8785b4a7215746b154a09c38f16cad9376e0"
+  },
+  {
+    "component": "cargo/glam/0.29.3",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.29.3",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.29.3.txt",
+    "sha256": "f4456845e47ceb4a05af4268bbacb429d12e122bd67bafce5ae3b180bece02ee"
+  },
+  {
+    "component": "cargo/glam/0.30.10",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.30.10",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.30.10.txt",
+    "sha256": "4aeef5947c0dbcadbcb03c08e2e88efb20b7a987b5ee68f5f3977b9344d6aa5d"
+  },
+  {
+    "component": "cargo/glam/0.31.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.31.1",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.31.1.txt",
+    "sha256": "9f5a07d820ef53b26b009a03edd58f4887a943231a3d0629b0fa005244dacc41"
+  },
+  {
+    "component": "cargo/glam/0.32.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/glam/0.32.1",
+    "repository": "https://github.com/bitshifter/glam-rs",
+    "notice": "cargo_glam_0.32.1.txt",
+    "sha256": "cee4f2c506f22f7e30309514a934166e035719843199f3e4951ab57287cec3e0"
+  },
+  {
+    "component": "cargo/gpu-allocator/0.28.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/gpu-allocator/0.28.0",
+    "repository": "https://github.com/Traverse-Research/gpu-allocator",
+    "notice": "cargo_gpu-allocator_0.28.0.txt",
+    "sha256": "ad828cff7bb069b38f25484699c6730cf1f9e4854a08c5a887eef6c7fbd2bdd3"
+  },
+  {
+    "component": "cargo/gpu-descriptor-types/0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/gpu-descriptor-types/0.2.0",
+    "repository": "https://github.com/zakarumych/gpu-descriptor",
+    "notice": "cargo_gpu-descriptor-types_0.2.0.txt",
+    "sha256": "1689e6216ee172bc6f47ca4d6346bbca01dc9abb8b57e62f49572cac87164e2e"
+  },
+  {
+    "component": "cargo/gpu-descriptor/0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/gpu-descriptor/0.3.2",
+    "repository": "https://github.com/zakarumych/gpu-descriptor",
+    "notice": "cargo_gpu-descriptor_0.3.2.txt",
+    "sha256": "4e0e95e8e6e4be3622bcb0301bf87025fd02d710e82c0fc48c0364b07fb38154"
+  },
+  {
+    "component": "cargo/group/0.13.0",
+    "license": "MIT/Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/group/0.13.0",
+    "repository": "https://github.com/zkcrypto/group",
+    "notice": "cargo_group_0.13.0.txt",
+    "sha256": "2321f0bef8b35fc163f6690e891d481d6d2d1b56e4e44c1c63c7aa38737a0903"
+  },
+  {
+    "component": "cargo/half/1.8.3",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/half/1.8.3",
+    "repository": "https://github.com/starkat99/half-rs",
+    "notice": "cargo_half_1.8.3.txt",
+    "sha256": "c301779760513035b67d80dd128b46881526c5a9951b576e69f0588aa2675f69"
+  },
+  {
+    "component": "cargo/half/2.7.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/half/2.7.1",
+    "repository": "https://github.com/VoidStarKat/half-rs",
+    "notice": "cargo_half_2.7.1.txt",
+    "sha256": "6bde6fcd41fa0f5da7ea4e2fd99a4eb1074025a4c9b85cffc8b8ca964a3408aa"
+  },
+  {
+    "component": "cargo/hash32/0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/hash32/0.3.1",
+    "repository": "https://github.com/japaric/hash32",
+    "notice": "cargo_hash32_0.3.1.txt",
+    "sha256": "0cc26ea6dcb21e3d20c0823b6dde93c59e4bf30c765efaa595e35f737200c894"
+  },
+  {
+    "component": "cargo/hashbrown/0.15.5",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/hashbrown/0.15.5",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "notice": "cargo_hashbrown_0.15.5.txt",
+    "sha256": "3d16824887d6185533a979614c06f7e2a4fec64e5ef04cb445e98b69373b0386"
+  },
+  {
+    "component": "cargo/hashbrown/0.16.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/hashbrown/0.16.1",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "notice": "cargo_hashbrown_0.16.1.txt",
+    "sha256": "73209f605746bcb8f040242d72255572800fce853109d875aea2fff30bc036e1"
+  },
+  {
+    "component": "cargo/hashbrown/0.17.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/hashbrown/0.17.2",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "notice": "cargo_hashbrown_0.17.2.txt",
+    "sha256": "3445c47e6f94912479272092c147aafc3bf9e2b56bef2f92843ae930e04dd51b"
+  },
+  {
+    "component": "cargo/heapless/0.8.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/heapless/0.8.0",
+    "repository": "https://github.com/rust-embedded/heapless",
+    "notice": "cargo_heapless_0.8.0.txt",
+    "sha256": "7db6d855fe95d93a5e1a4ba59936f525df5e876520c0efb636d0250dbd45d6b2"
+  },
+  {
+    "component": "cargo/hecs/0.11.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/hecs/0.11.2",
+    "repository": "https://github.com/Ralith/hecs",
+    "notice": "cargo_hecs_0.11.2.txt",
+    "sha256": "3a7579d024b9e9d600fa15e2a4fb11aa76b9b8a4b0a6dc3f3b913b390763d5ad"
+  },
+  {
+    "component": "cargo/hexf-parse/0.2.1",
+    "license": "CC0-1.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/hexf-parse/0.2.1",
+    "repository": "https://github.com/lifthrasiir/hexf",
+    "notice": "cargo_hexf-parse_0.2.1.txt",
+    "sha256": "abd9af55650424fc69d2337c57d56d477a664469ce03db52e27ff75697efdc16"
+  },
+  {
+    "component": "cargo/hkdf/0.12.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/hkdf/0.12.4",
+    "repository": "https://github.com/RustCrypto/KDFs/",
+    "notice": "cargo_hkdf_0.12.4.txt",
+    "sha256": "4413e3cba82d6d313db9504ce2413dc1e06dba9e03d930af29694cfc17fb2605"
+  },
+  {
+    "component": "cargo/hmac/0.12.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/hmac/0.12.1",
+    "repository": "https://github.com/RustCrypto/MACs",
+    "notice": "cargo_hmac_0.12.1.txt",
+    "sha256": "af32a134df0b046952b331db18ae854516e73c666f7f07f5af6e47e47349ffae"
+  },
+  {
+    "component": "cargo/indexmap/2.15.0",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/indexmap/2.15.0",
+    "repository": "https://github.com/indexmap-rs/indexmap",
+    "notice": "cargo_indexmap_2.15.0.txt",
+    "sha256": "220419965b1b4447ae64febe837f01eaec257b1f094a6152755356759a749fa4"
+  },
+  {
+    "component": "cargo/inout/0.1.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/inout/0.1.4",
+    "repository": "https://github.com/RustCrypto/utils",
+    "notice": "cargo_inout_0.1.4.txt",
+    "sha256": "e1c6374c88c537719f84134d758223fb7f2ade97a9ea3d8c184480dafd87a05a"
+  },
+  {
+    "component": "cargo/itoa/1.0.19",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/itoa/1.0.19",
+    "repository": "https://github.com/dtolnay/itoa",
+    "notice": "cargo_itoa_1.0.19.txt",
+    "sha256": "005b4b64056112f12d9b6d1f5502fc199fef9e7eecc322c42ea2592c4f328642"
+  },
+  {
+    "component": "cargo/js-sys/0.3.107",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/js-sys/0.3.107",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+    "notice": "cargo_js-sys_0.3.107.txt",
+    "sha256": "f060d4c1bf41db2ecf57385bfd3c11cc7c19da178f36a2d0039f235616ef184b"
+  },
+  {
+    "component": "cargo/k256/0.13.4",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/k256/0.13.4",
+    "repository": "https://github.com/RustCrypto/elliptic-curves/tree/master/k256",
+    "notice": "cargo_k256_0.13.4.txt",
+    "sha256": "7d84d2d53e55b8c4f5c4ac170d80e3edbd71d00c1564f5265744e81117bb147c"
+  },
+  {
+    "component": "cargo/lewton/0.10.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/lewton/0.10.2",
+    "repository": "https://github.com/RustAudio/lewton",
+    "notice": "cargo_lewton_0.10.2.txt",
+    "sha256": "ee98386cd09a10fc4393b8771a62cc57d58e56f5920a2c6465f05ce081d50d04"
+  },
+  {
+    "component": "cargo/libloading/0.8.9",
+    "license": "ISC",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/libloading/0.8.9",
+    "repository": "https://github.com/nagisa/rust_libloading/",
+    "notice": "cargo_libloading_0.8.9.txt",
+    "sha256": "a83728c61162aa578ca21a9d4b35bbbdad974d57b5c4e28f33619dd555bae2f1"
+  },
+  {
+    "component": "cargo/libm/0.2.16",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/libm/0.2.16",
+    "repository": "https://github.com/rust-lang/compiler-builtins",
+    "notice": "cargo_libm_0.2.16.txt",
+    "sha256": "269fa0c3911d135a4f103ca9df760a6efc023b60a1bb65a495936062f73ce44f"
+  },
+  {
+    "component": "cargo/litrs/1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/litrs/1.1.0",
+    "repository": "https://github.com/LukasKalbertodt/litrs",
+    "notice": "cargo_litrs_1.1.0.txt",
+    "sha256": "731da65b675e85098dc7d2dfe3908e1c719f05634dc819ed3bcdb8274f26b7ef"
+  },
+  {
+    "component": "cargo/lock_api/0.4.14",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/lock_api/0.4.14",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "notice": "cargo_lock_api_0.4.14.txt",
+    "sha256": "5a784c63b9a7e326c9616a5f27de5805430048a01624e33b3f2b157685d6b739"
+  },
+  {
+    "component": "cargo/log/0.4.35",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/log/0.4.35",
+    "repository": "https://github.com/rust-lang/log",
+    "notice": "cargo_log_0.4.35.txt",
+    "sha256": "f309d210e9ce059d4ab8f51b7ca3549fe9368ccdabcc98f92d92f3a2fe380e38"
+  },
+  {
+    "component": "cargo/matrixmultiply/0.3.11",
+    "license": "MIT/Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/matrixmultiply/0.3.11",
+    "repository": "https://github.com/bluss/matrixmultiply/",
+    "notice": "cargo_matrixmultiply_0.3.11.txt",
+    "sha256": "bfee51dc6b301c1e54fbb0b6a49e4b38d93094a805cefd53c663bce97de9f8fc"
+  },
+  {
+    "component": "cargo/memchr/2.8.4",
+    "license": "Unlicense OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/memchr/2.8.4",
+    "repository": "https://github.com/BurntSushi/memchr",
+    "notice": "cargo_memchr_2.8.4.txt",
+    "sha256": "a0b6cd5c3b210bfea54d17e2e59b46c95ff247a0f61bad158eed16f536d0a33d"
+  },
+  {
+    "component": "cargo/miniz_oxide/0.8.9",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/miniz_oxide/0.8.9",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "notice": "cargo_miniz_oxide_0.8.9.txt",
+    "sha256": "b05c29ee3afc372ad4faa4f1d99760b52b628aebb3fc132ad03d0a4b4c17ade5"
+  },
+  {
+    "component": "cargo/miniz_oxide/0.9.1",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/miniz_oxide/0.9.1",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "notice": "cargo_miniz_oxide_0.9.1.txt",
+    "sha256": "23ea32e725630bbe90ac2c38a7087df9ed633d5d74fadd971cce86436f86a470"
+  },
+  {
+    "component": "cargo/mistlib-core/0.8.0-beta.6",
+    "license": "MPL-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://github.com/tik-choco-lab/mistlib/tree/fdf974c4898eba069327ea3bbf28a63972477ecf",
+    "repository": "https://github.com/tik-choco-lab/mistlib",
+    "notice": "cargo_mistlib-core_0.8.0-beta.6.txt",
+    "sha256": "11a4b1b54a400dbea839faaa2664cf1ca7d5ef0437eacbb39bae5626b08cd85e"
+  },
+  {
+    "component": "cargo/munge_macro/0.4.7",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/munge_macro/0.4.7",
+    "repository": "https://github.com/djkoloski/munge",
+    "notice": "cargo_munge_macro_0.4.7.txt",
+    "sha256": "d73102b1f09eb5fde396a42c7b6df4922deaa113c537d21c62325b90a1d5e719"
+  },
+  {
+    "component": "cargo/munge/0.4.7",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/munge/0.4.7",
+    "repository": "https://github.com/djkoloski/munge",
+    "notice": "cargo_munge_0.4.7.txt",
+    "sha256": "bad9fcbaa4379b7ee2fd2c7bda12e5226f89368ec67a53e60f26ccc98854045d"
+  },
+  {
+    "component": "cargo/naga/29.0.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/naga/29.0.4",
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notice": "cargo_naga_29.0.4.txt",
+    "sha256": "b33bd140011074c9158d432e6bd10002acc91779cc7d409b414dd77d4a5a9d8e"
+  },
+  {
+    "component": "cargo/nalgebra-macros/0.3.0",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/nalgebra-macros/0.3.0",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "notice": "cargo_nalgebra-macros_0.3.0.txt",
+    "sha256": "76a9ae85af68556ab1db58127d9aa50c2dea8449c56e7fb5a3797e8087732b83"
+  },
+  {
+    "component": "cargo/nalgebra/0.34.2",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/nalgebra/0.34.2",
+    "repository": "https://github.com/dimforge/nalgebra",
+    "notice": "cargo_nalgebra_0.34.2.txt",
+    "sha256": "9dfe83fd1bb3868d544220170cae3df958f1b2c139f19c96a925dc4886bd7732"
+  },
+  {
+    "component": "cargo/num-bigint/0.4.8",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/num-bigint/0.4.8",
+    "repository": "https://github.com/rust-num/num-bigint",
+    "notice": "cargo_num-bigint_0.4.8.txt",
+    "sha256": "75a184874b47b8a853af3b0a909688ef900106d61daa2416d1ce4af34ab76856"
+  },
+  {
+    "component": "cargo/num-complex/0.4.6",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/num-complex/0.4.6",
+    "repository": "https://github.com/rust-num/num-complex",
+    "notice": "cargo_num-complex_0.4.6.txt",
+    "sha256": "84dd944ba19050ffb3f8c11551c7f98bc7cd16f81b1b9690aa65e964aed2d1fb"
+  },
+  {
+    "component": "cargo/num-derive/0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/num-derive/0.4.2",
+    "repository": "https://github.com/rust-num/num-derive",
+    "notice": "cargo_num-derive_0.4.2.txt",
+    "sha256": "47066e461307a61f7ac41266a6b4a249a2264ee96f77ac36829606e06a6d87e4"
+  },
+  {
+    "component": "cargo/num-integer/0.1.47",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/num-integer/0.1.47",
+    "repository": "https://github.com/rust-num/num-integer",
+    "notice": "cargo_num-integer_0.1.47.txt",
+    "sha256": "1ddd585c7df65e0ab4bf12c110037a00111163ee43277ccea350a7628e2608ac"
+  },
+  {
+    "component": "cargo/num-rational/0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/num-rational/0.4.2",
+    "repository": "https://github.com/rust-num/num-rational",
+    "notice": "cargo_num-rational_0.4.2.txt",
+    "sha256": "8c9b9656f09debc271ea8c9d8f1b505468dff69cd6410107bdbd52a7b6185215"
+  },
+  {
+    "component": "cargo/num-traits/0.2.19",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/num-traits/0.2.19",
+    "repository": "https://github.com/rust-num/num-traits",
+    "notice": "cargo_num-traits_0.2.19.txt",
+    "sha256": "d87f9d8ee43af123ba4818cf2883c098a35fdf51fb58bb16f31ff515b6956807"
+  },
+  {
+    "component": "cargo/ogg/0.8.0",
+    "license": "BSD-3-Clause",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/ogg/0.8.0",
+    "repository": "https://github.com/RustAudio/ogg",
+    "notice": "cargo_ogg_0.8.0.txt",
+    "sha256": "8c9f3b51db149a6ad038a319df8d671cff2fa552a2d01c2c0a2c92adee8b0cd1"
+  },
+  {
+    "component": "cargo/once_cell/1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/once_cell/1.21.4",
+    "repository": "https://github.com/matklad/once_cell",
+    "notice": "cargo_once_cell_1.21.4.txt",
+    "sha256": "c1eb87dd1d51b8a6c0ac3e8f828997f08a8bac8fb1e005b80cd541109724af73"
+  },
+  {
+    "component": "cargo/opaque-debug/0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/opaque-debug/0.3.1",
+    "repository": "https://github.com/RustCrypto/utils",
+    "notice": "cargo_opaque-debug_0.3.1.txt",
+    "sha256": "e045ae112096a8e49a54fe285bcca084e57d43acbf7954cb7fecb2c37b94aa5d"
+  },
+  {
+    "component": "cargo/ordered-float/5.5.1",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/ordered-float/5.5.1",
+    "repository": "https://github.com/reem/rust-ordered-float",
+    "notice": "cargo_ordered-float_5.5.1.txt",
+    "sha256": "bb122340b5f65535ce2c93979d5c2c9241b0b79833c5c4c0ae3dc5effe8f98b8"
+  },
+  {
+    "component": "cargo/parking_lot_core/0.9.12",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/parking_lot_core/0.9.12",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "notice": "cargo_parking_lot_core_0.9.12.txt",
+    "sha256": "6ea19169ac80992fb3ff98f552d748421f830b3e1f8c0a5a33382626197469af"
+  },
+  {
+    "component": "cargo/parking_lot/0.12.5",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/parking_lot/0.12.5",
+    "repository": "https://github.com/Amanieu/parking_lot",
+    "notice": "cargo_parking_lot_0.12.5.txt",
+    "sha256": "3e6650afce8e0dc1004b41dbe9ce6d3fde4b81346881eb8189e85f355b7cec58"
+  },
+  {
+    "component": "cargo/parry3d/0.25.3",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/parry3d/0.25.3",
+    "repository": "https://github.com/dimforge/parry",
+    "notice": "cargo_parry3d_0.25.3.txt",
+    "sha256": "12d7cb8d042d2bcad46b615d6f40e6f5845a46b1fb6fff598f98cb31e34166b0"
+  },
+  {
+    "component": "cargo/paste/1.0.15",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/paste/1.0.15",
+    "repository": "https://github.com/dtolnay/paste",
+    "notice": "cargo_paste_1.0.15.txt",
+    "sha256": "17713c4838c211316ac29c1f09dc44fd5f5b133a04d8aabbe79630dc07073cca"
+  },
+  {
+    "component": "cargo/pin-project-lite/0.2.19",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/pin-project-lite/0.2.19",
+    "repository": "https://github.com/taiki-e/pin-project-lite",
+    "notice": "cargo_pin-project-lite_0.2.19.txt",
+    "sha256": "d886ec6912b4c4313c0b99d207a0af6b2d5b25351fb20746decace75647588cb"
+  },
+  {
+    "component": "cargo/pkcs8/0.10.2",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/pkcs8/0.10.2",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/pkcs8",
+    "notice": "cargo_pkcs8_0.10.2.txt",
+    "sha256": "855137ff33c3f36b6fc03ab5dc1f070b9faa120cb3b18149a6ee5df93efade49"
+  },
+  {
+    "component": "cargo/png/0.18.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/png/0.18.1",
+    "repository": "https://github.com/image-rs/image-png",
+    "notice": "cargo_png_0.18.1.txt",
+    "sha256": "d600caf80483d6f9df67d78b274519327192f0b2936bd22693e761d72644d072"
+  },
+  {
+    "component": "cargo/polyval/0.6.2",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/polyval/0.6.2",
+    "repository": "https://github.com/RustCrypto/universal-hashes",
+    "notice": "cargo_polyval_0.6.2.txt",
+    "sha256": "4f8e1af8a78448960a4e59d65de9f58fff7121dd9bc388afee0afe78cab2c46f"
+  },
+  {
+    "component": "cargo/ppv-lite86/0.2.21",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/ppv-lite86/0.2.21",
+    "repository": "https://github.com/cryptocorrosion/cryptocorrosion",
+    "notice": "cargo_ppv-lite86_0.2.21.txt",
+    "sha256": "5e7880f9bf66818c8db1db41f3be9baafabd15546938bbbb053fe11552e2fe48"
+  },
+  {
+    "component": "cargo/presser/0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/presser/0.3.1",
+    "repository": "https://github.com/EmbarkStudios/presser",
+    "notice": "cargo_presser_0.3.1.txt",
+    "sha256": "fe8b96877ddb2bb53edb23aaf04727a5dd38348b8110c8fd71a14f68d90524a2"
+  },
+  {
+    "component": "cargo/proc-macro2/1.0.107",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/proc-macro2/1.0.107",
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "notice": "cargo_proc-macro2_1.0.107.txt",
+    "sha256": "0019a7507cd8f394aaf01af353962fb937081f4c5533111165ad227ccbc448ef"
+  },
+  {
+    "component": "cargo/profiling-procmacros/1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/profiling-procmacros/1.0.18",
+    "repository": "https://github.com/aclysma/profiling",
+    "notice": "cargo_profiling-procmacros_1.0.18.txt",
+    "sha256": "05a1bf49ae9be5f09ec4567f7e06245e7a7751814ffb029f2b80de3ae0514a9c"
+  },
+  {
+    "component": "cargo/profiling/1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/profiling/1.0.18",
+    "repository": "https://github.com/aclysma/profiling",
+    "notice": "cargo_profiling_1.0.18.txt",
+    "sha256": "fbee0ad3dd93bddea6dd6a2049fb76b3a7d16550994810ea6ff32fa747aa51fb"
+  },
+  {
+    "component": "cargo/ptr_meta_derive/0.3.2",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/ptr_meta_derive/0.3.2",
+    "repository": "https://github.com/rkyv/ptr_meta",
+    "notice": "cargo_ptr_meta_derive_0.3.2.txt",
+    "sha256": "f688eb4cd673504964d753354f506594587cf02a2f0ff5db26176e0bd0292b51"
+  },
+  {
+    "component": "cargo/ptr_meta/0.3.2",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/ptr_meta/0.3.2",
+    "repository": "https://github.com/rkyv/ptr_meta",
+    "notice": "cargo_ptr_meta_0.3.2.txt",
+    "sha256": "5499b077276116245b5eced22333678cad8e7f96cab1a7e0391cea42755c57d4"
+  },
+  {
+    "component": "cargo/quote/1.0.47",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/quote/1.0.47",
+    "repository": "https://github.com/dtolnay/quote",
+    "notice": "cargo_quote_1.0.47.txt",
+    "sha256": "4e5888ee062ea6b49b5f12b10a6d71981e059ef95bc71b5ae8adbe8650496754"
+  },
+  {
+    "component": "cargo/rancor/0.1.3",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rancor/0.1.3",
+    "repository": "https://github.com/rkyv/rancor",
+    "notice": "cargo_rancor_0.1.3.txt",
+    "sha256": "3054bc523b7420593b7b1f3775c04777ed4488a1b5e5edd7e42542819ecf34c8"
+  },
+  {
+    "component": "cargo/rand_chacha/0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/rand_chacha/0.3.1",
+    "repository": "https://github.com/rust-random/rand",
+    "notice": "cargo_rand_chacha_0.3.1.txt",
+    "sha256": "f7f20255a33db0d83eb025ea9d49c6577435411ad72ba83fc9b6c138cfd67636"
+  },
+  {
+    "component": "cargo/rand_core/0.6.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/rand_core/0.6.4",
+    "repository": "https://github.com/rust-random/rand",
+    "notice": "cargo_rand_core_0.6.4.txt",
+    "sha256": "b12b7ed669fe54e7dbfd7be3ee3ed88ed3f43666f8fc3a4af18edb737d04eba4"
+  },
+  {
+    "component": "cargo/rand/0.8.8",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/rand/0.8.8",
+    "repository": "https://github.com/rust-random/rand",
+    "notice": "cargo_rand_0.8.8.txt",
+    "sha256": "60f896c141cce1571f7876d0fa3feff2125962fb017b08c8ed7f4f2dcbb0a9d5"
+  },
+  {
+    "component": "cargo/range-alloc/0.1.5",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/range-alloc/0.1.5",
+    "repository": "https://github.com/gfx-rs/range-alloc",
+    "notice": "cargo_range-alloc_0.1.5.txt",
+    "sha256": "97b1bcbdc5cc2634d027d222934e82faa72c169df65cd494a87d363e6a1b1fe7"
+  },
+  {
+    "component": "cargo/rapier3d/0.30.1",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rapier3d/0.30.1",
+    "repository": "https://github.com/dimforge/rapier",
+    "notice": "cargo_rapier3d_0.30.1.txt",
+    "sha256": "fe864e06ac999d95b6a288540cbb9284fba09c3f3f77792c3e92a753801d179c"
+  },
+  {
+    "component": "cargo/raw-window-handle/0.6.2",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/raw-window-handle/0.6.2",
+    "repository": "https://github.com/rust-windowing/raw-window-handle",
+    "notice": "cargo_raw-window-handle_0.6.2.txt",
+    "sha256": "f3b2b76d4aa11b76ae652472d3ed0d7f00b3400bf7740a09a09df6e6d0407ff2"
+  },
+  {
+    "component": "cargo/rawpointer/0.2.1",
+    "license": "MIT/Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rawpointer/0.2.1",
+    "repository": "https://github.com/bluss/rawpointer/",
+    "notice": "cargo_rawpointer_0.2.1.txt",
+    "sha256": "e2b3ae23afbfd74fe9fbfbd1d86fc1dfc110ca05c281d11a583f8ed71d656f03"
+  },
+  {
+    "component": "cargo/rayon-core/1.13.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rayon-core/1.13.0",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "notice": "cargo_rayon-core_1.13.0.txt",
+    "sha256": "863a94f9ce7758689fedde3cd8ed01a86f62080f958cdf5f52ed43c572e2a05a"
+  },
+  {
+    "component": "cargo/rayon/1.12.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rayon/1.12.0",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "notice": "cargo_rayon_1.12.0.txt",
+    "sha256": "351f01c9ff7657e5e2150fb3e62c00e8e34534e579ac275c0963c897591ddde4"
+  },
+  {
+    "component": "cargo/rend/0.5.4",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rend/0.5.4",
+    "repository": "https://github.com/djkoloski/rend",
+    "notice": "cargo_rend_0.5.4.txt",
+    "sha256": "f3f456ff6d84bf688ab7b7b91e1b18f3230385d213d9d268d0858b26c9de5ccc"
+  },
+  {
+    "component": "cargo/renderdoc-sys/1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/renderdoc-sys/1.1.0",
+    "repository": "https://github.com/ebkalderon/renderdoc-rs",
+    "notice": "cargo_renderdoc-sys_1.1.0.txt",
+    "sha256": "4f3a298d07762fb1f0dc3806961b58164ca2806d191497cfdfca6ab21101b617"
+  },
+  {
+    "component": "cargo/rfc6979/0.4.0",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/rfc6979/0.4.0",
+    "repository": "https://github.com/RustCrypto/signatures/tree/master/rfc6979",
+    "notice": "cargo_rfc6979_0.4.0.txt",
+    "sha256": "74d7058fa7a795dfbe5d54d5eef950c15131c5e497b381aac4a55b6971db785e"
+  },
+  {
+    "component": "cargo/rkyv_derive/0.8.18",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rkyv_derive/0.8.18",
+    "repository": "https://github.com/rkyv/rkyv",
+    "notice": "cargo_rkyv_derive_0.8.18.txt",
+    "sha256": "0f90e31cf594dadca2526bd60f69da3c9439360bcd57769c053b7c4afd133811"
+  },
+  {
+    "component": "cargo/rkyv/0.8.18",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rkyv/0.8.18",
+    "repository": "https://github.com/rkyv/rkyv",
+    "notice": "cargo_rkyv_0.8.18.txt",
+    "sha256": "01c2958195ce8521f1758d1e32605e18c81479b2a3e8860f6d129832c968da0a"
+  },
+  {
+    "component": "cargo/robust/1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/robust/1.2.0",
+    "repository": "https://github.com/georust/robust",
+    "notice": "cargo_robust_1.2.0.txt",
+    "sha256": "736111d6d686326b138a9a4320114a942b626e0939299dcf7f7b03d9b194ce69"
+  },
+  {
+    "component": "cargo/rstar/0.12.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rstar/0.12.2",
+    "repository": "https://github.com/georust/rstar",
+    "notice": "cargo_rstar_0.12.2.txt",
+    "sha256": "c8fc69e4984e330a267ae07f69e61f2fc609512f6011408227f14296db585dd2"
+  },
+  {
+    "component": "cargo/rustc-hash/1.1.0",
+    "license": "Apache-2.0/MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rustc-hash/1.1.0",
+    "repository": "https://github.com/rust-lang-nursery/rustc-hash",
+    "notice": "cargo_rustc-hash_1.1.0.txt",
+    "sha256": "5fb91e38899d8186e821929505cc1f67f86f1e7e6f6654345892597ce9934a34"
+  },
+  {
+    "component": "cargo/rustc-hash/2.1.5",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/rustc-hash/2.1.5",
+    "repository": "https://github.com/rust-lang/rustc-hash",
+    "notice": "cargo_rustc-hash_2.1.5.txt",
+    "sha256": "b1870d5589cce4a91f7641880ffdba7599c9b8fc44237c1ef009ea03d24af86f"
+  },
+  {
+    "component": "cargo/rustversion/1.0.23",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/rustversion/1.0.23",
+    "repository": "https://github.com/dtolnay/rustversion",
+    "notice": "cargo_rustversion_1.0.23.txt",
+    "sha256": "66fcda3ed2246b0ec1083665454d985a1a338dd08eded7be8da8a9fdd117496c"
+  },
+  {
+    "component": "cargo/safe_arch/0.7.4",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/safe_arch/0.7.4",
+    "repository": "https://github.com/Lokathor/safe_arch",
+    "notice": "cargo_safe_arch_0.7.4.txt",
+    "sha256": "befc3fb43656c88d1b6b522c39dfa4a3252c5d2bd18f2e838aaea07b4a413efe"
+  },
+  {
+    "component": "cargo/scopeguard/1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/scopeguard/1.2.0",
+    "repository": "https://github.com/bluss/scopeguard",
+    "notice": "cargo_scopeguard_1.2.0.txt",
+    "sha256": "e777289095e94305c9f7c6f17e47776238564c84be2c882a61dacbf9cf741285"
+  },
+  {
+    "component": "cargo/sec1/0.7.3",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/sec1/0.7.3",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/sec1",
+    "notice": "cargo_sec1_0.7.3.txt",
+    "sha256": "89d58e63e04e0c20bf6d1540030cb9073b623a9c44c81c0c91fcd7e1c7b2b8d3"
+  },
+  {
+    "component": "cargo/serde_cbor/0.11.2",
+    "license": "MIT/Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/serde_cbor/0.11.2",
+    "repository": "https://github.com/pyfisch/cbor",
+    "notice": "cargo_serde_cbor_0.11.2.txt",
+    "sha256": "394288020dbd53ec3143fcacedac277271612092ae4e428e97efd663d50b07de"
+  },
+  {
+    "component": "cargo/serde_core/1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/serde_core/1.0.230",
+    "repository": "https://github.com/serde-rs/serde",
+    "notice": "cargo_serde_core_1.0.230.txt",
+    "sha256": "7e18a738d19c46beb86660d3b2687f0703735410dd8fbde661be7a675547f7c2"
+  },
+  {
+    "component": "cargo/serde_derive/1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/serde_derive/1.0.230",
+    "repository": "https://github.com/serde-rs/serde",
+    "notice": "cargo_serde_derive_1.0.230.txt",
+    "sha256": "7ed233bac17b00349e875999a7221979c16cf761e67eee979ad44892709abd56"
+  },
+  {
+    "component": "cargo/serde_json/1.0.157",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/serde_json/1.0.157",
+    "repository": "https://github.com/serde-rs/json",
+    "notice": "cargo_serde_json_1.0.157.txt",
+    "sha256": "9b561a02834dbb305fcfc58c3965eae211c45925cadf2e69f41430e58586ae1c"
+  },
+  {
+    "component": "cargo/serde/1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/serde/1.0.230",
+    "repository": "https://github.com/serde-rs/serde",
+    "notice": "cargo_serde_1.0.230.txt",
+    "sha256": "44b067edbcb7b2a4410d9854cb06ff2a453b023bed3ecd5348267b650f48504d"
+  },
+  {
+    "component": "cargo/sha2/0.10.9",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/sha2/0.10.9",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "notice": "cargo_sha2_0.10.9.txt",
+    "sha256": "04d993c907f25f319a0dfac6be35e63d6c2471e427c21452d8aea73460ff8314"
+  },
+  {
+    "component": "cargo/signature/2.2.0",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/signature/2.2.0",
+    "repository": "https://github.com/RustCrypto/traits/tree/master/signature",
+    "notice": "cargo_signature_2.2.0.txt",
+    "sha256": "2a0c8d64cd66fd9bdb72399695eeff3e30cb9d7863f1ef3c962c785572a88df9"
+  },
+  {
+    "component": "cargo/simba/0.9.1",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/simba/0.9.1",
+    "repository": "https://github.com/dimforge/simba",
+    "notice": "cargo_simba_0.9.1.txt",
+    "sha256": "7d674c9cdc529058feb9a5625a82d22f428d83c651c4c553a2cda94e742333df"
+  },
+  {
+    "component": "cargo/simd-adler32/0.3.10",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/simd-adler32/0.3.10",
+    "repository": "https://github.com/mcountryman/simd-adler32",
+    "notice": "cargo_simd-adler32_0.3.10.txt",
+    "sha256": "3256d5c53739d47dfb4c7151909e8d88b1ba050d921b0f29f7929035d131f3ae"
+  },
+  {
+    "component": "cargo/simdutf8/0.1.5",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/simdutf8/0.1.5",
+    "repository": "https://github.com/rusticstuff/simdutf8",
+    "notice": "cargo_simdutf8_0.1.5.txt",
+    "sha256": "3f58172f832b0fd931f29e4cc254ec174eeb17e6e359a7c2028fa6fdbda0d598"
+  },
+  {
+    "component": "cargo/slab/0.4.12",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/slab/0.4.12",
+    "repository": "https://github.com/tokio-rs/slab",
+    "notice": "cargo_slab_0.4.12.txt",
+    "sha256": "10d7f65c4efe2f42db47fe26f9c4ef11fd5afc4b4387f9946bafaf85c0601925"
+  },
+  {
+    "component": "cargo/smallvec/1.16.7",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/smallvec/1.16.7",
+    "repository": "https://github.com/smallvec/smallvec",
+    "notice": "cargo_smallvec_1.16.7.txt",
+    "sha256": "74b00944748ad8c07b1ff9bc303ec8544aca1dffbbb1acb2ffdb3c00393620d8"
+  },
+  {
+    "component": "cargo/smol_str/0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/smol_str/0.2.2",
+    "repository": "https://github.com/rust-analyzer/smol_str",
+    "notice": "cargo_smol_str_0.2.2.txt",
+    "sha256": "28e813ef792cbe50868edf172309891ce521b6bbefc7d68050c308f279607c87"
+  },
+  {
+    "component": "cargo/spade/2.15.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/spade/2.15.1",
+    "repository": "https://github.com/Stoeoef/spade",
+    "notice": "cargo_spade_2.15.1.txt",
+    "sha256": "c53090aef0354cabb469fbd0ce737b8f27885e10530b9679feb254164c22c383"
+  },
+  {
+    "component": "cargo/spin/0.12.3",
+    "license": "MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/spin/0.12.3",
+    "repository": "",
+    "notice": "cargo_spin_0.12.3.txt",
+    "sha256": "c86060cf5342a5f994dace862bf870b42e27cea1ac018739ee82c4ae5fcfd538"
+  },
+  {
+    "component": "cargo/spirv/0.4.0+sdk-1.4.341.0",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/spirv/0.4.0+sdk-1.4.341.0",
+    "repository": "https://github.com/gfx-rs/rspirv",
+    "notice": "cargo_spirv_0.4.0_sdk-1.4.341.0.txt",
+    "sha256": "67cc890f4f6f66b9738767111d5d360b11b177df07c2bebc5554a3cde6771daf"
+  },
+  {
+    "component": "cargo/spki/0.7.3",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/spki/0.7.3",
+    "repository": "https://github.com/RustCrypto/formats/tree/master/spki",
+    "notice": "cargo_spki_0.7.3.txt",
+    "sha256": "ce6783d7466a150802c819c1bab5c0a781cc033c4ba0e92c57f434f86c5b4801"
+  },
+  {
+    "component": "cargo/stable_deref_trait/1.2.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/stable_deref_trait/1.2.1",
+    "repository": "https://github.com/storyyeller/stable_deref_trait",
+    "notice": "cargo_stable_deref_trait_1.2.1.txt",
+    "sha256": "b22084afec579e15b01720ad439d91b34ffb9eecb0b46802321a9a931d2fcfbb"
+  },
+  {
+    "component": "cargo/static_assertions/1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/static_assertions/1.1.0",
+    "repository": "https://github.com/nvzqz/static-assertions-rs",
+    "notice": "cargo_static_assertions_1.1.0.txt",
+    "sha256": "7feae0913b38ba32b672cb19d14c0449faeadf1f46933cca01f9a9a1061743ba"
+  },
+  {
+    "component": "cargo/subtle/2.6.1",
+    "license": "BSD-3-Clause",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/subtle/2.6.1",
+    "repository": "https://github.com/dalek-cryptography/subtle",
+    "notice": "cargo_subtle_2.6.1.txt",
+    "sha256": "6e790cd4d6d5ca0d34b724d761f291f05a1835cddb5c324c746be613fadaca36"
+  },
+  {
+    "component": "cargo/syn/2.0.119",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/syn/2.0.119",
+    "repository": "https://github.com/dtolnay/syn",
+    "notice": "cargo_syn_2.0.119.txt",
+    "sha256": "235dcd471dbccc2da135cc0dbc26dc78b77ae53e3d948efc51916e5614f781fd"
+  },
+  {
+    "component": "cargo/syn/3.0.10",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/syn/3.0.10",
+    "repository": "https://github.com/dtolnay/syn",
+    "notice": "cargo_syn_3.0.10.txt",
+    "sha256": "44eaa5b5c47ec4b873d4c58bb469d8593e707a6c3680497914d48201903979ff"
+  },
+  {
+    "component": "cargo/termcolor/1.4.1",
+    "license": "Unlicense OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/termcolor/1.4.1",
+    "repository": "https://github.com/BurntSushi/termcolor",
+    "notice": "cargo_termcolor_1.4.1.txt",
+    "sha256": "afd85ccacafa3cf020abb54da096e4045a1cab335613187eebac73b8cea6af21"
+  },
+  {
+    "component": "cargo/thiserror-impl/2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/thiserror-impl/2.0.21",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notice": "cargo_thiserror-impl_2.0.21.txt",
+    "sha256": "81597dfb6415329144e8c13ea7ee5e55e2c29e3b7aca2c1a30e147d42c9558cc"
+  },
+  {
+    "component": "cargo/thiserror/2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/thiserror/2.0.21",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "notice": "cargo_thiserror_2.0.21.txt",
+    "sha256": "9b21af5b58a703bf0a71b7db5930ad0e864ae9dd9eba1a2a9cceab08e13718b4"
+  },
+  {
+    "component": "cargo/tinyvec/1.13.3",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/tinyvec/1.13.3",
+    "repository": "https://github.com/Lokathor/tinyvec",
+    "notice": "cargo_tinyvec_1.13.3.txt",
+    "sha256": "0f822bcf4b197740cbf712535b86573c26a5af6b29292e8d9a40062b381a24d1"
+  },
+  {
+    "component": "cargo/tokio/1.54.2",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/tokio/1.54.2",
+    "repository": "https://github.com/tokio-rs/tokio",
+    "notice": "cargo_tokio_1.54.2.txt",
+    "sha256": "93e5929db73b214d0b4b59b7400bd40cfa0abcd77e2308d5d3136fe98ba3cafd"
+  },
+  {
+    "component": "cargo/tracing-attributes/0.1.32",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/tracing-attributes/0.1.32",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notice": "cargo_tracing-attributes_0.1.32.txt",
+    "sha256": "9f169b49a342d87267bb095534b5c5b78712c9b73bf0e4c3745f1499b67e1c56"
+  },
+  {
+    "component": "cargo/tracing-core/0.1.37",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/tracing-core/0.1.37",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notice": "cargo_tracing-core_0.1.37.txt",
+    "sha256": "93dff73b9a67071ce81d237602ff05b4a527ae557fd33398931341212efd4cdc"
+  },
+  {
+    "component": "cargo/tracing/0.1.45",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/tracing/0.1.45",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "notice": "cargo_tracing_0.1.45.txt",
+    "sha256": "0e77ad0c8cc2edfce77a90a8ef04d74e2c61d0c2f306cdd732bed68df65cf812"
+  },
+  {
+    "component": "cargo/typenum/1.20.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/typenum/1.20.1",
+    "repository": "https://github.com/paholg/typenum",
+    "notice": "cargo_typenum_1.20.1.txt",
+    "sha256": "2b4828681e887e24f5e825807e680e090c765703d5a05b043395892111881edf"
+  },
+  {
+    "component": "cargo/unicode-ident/1.0.27",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/unicode-ident/1.0.27",
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "notice": "cargo_unicode-ident_1.0.27.txt",
+    "sha256": "f7952e1759c47cca975d804b3fdc566751bcc59af5ba5241665164a98b8f47e0"
+  },
+  {
+    "component": "cargo/unicode-segmentation/1.14.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/unicode-segmentation/1.14.0",
+    "repository": "https://github.com/unicode-rs/unicode-segmentation",
+    "notice": "cargo_unicode-segmentation_1.14.0.txt",
+    "sha256": "49af5b619c2f501b3dd732bb766c1f4697828ee64476d92a1d18f40c6a16f886"
+  },
+  {
+    "component": "cargo/unicode-width/0.2.3",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/unicode-width/0.2.3",
+    "repository": "https://github.com/unicode-rs/unicode-width",
+    "notice": "cargo_unicode-width_0.2.3.txt",
+    "sha256": "43a605080bece4a0e6384f95f2b451a64ff78b8d2a59c5478c1f6ebe0f4ba12a"
+  },
+  {
+    "component": "cargo/universal-hash/0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/universal-hash/0.5.1",
+    "repository": "https://github.com/RustCrypto/traits",
+    "notice": "cargo_universal-hash_0.5.1.txt",
+    "sha256": "f3c723f2c323b9a8912e174177fa30e2e50911975423243f9d6772bed5b15c9c"
+  },
+  {
+    "component": "cargo/unsigned-varint/0.8.0",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/unsigned-varint/0.8.0",
+    "repository": "https://github.com/paritytech/unsigned-varint",
+    "notice": "cargo_unsigned-varint_0.8.0.txt",
+    "sha256": "7d756e20499120318e792d217ff841d00b42f924d8bef9c32702b5da4fb7a5cb"
+  },
+  {
+    "component": "cargo/uuid/1.29.3",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/uuid/1.29.3",
+    "repository": "https://github.com/uuid-rs/uuid",
+    "notice": "cargo_uuid_1.29.3.txt",
+    "sha256": "2fd5327aed9c8188d748ae55ac2efb7dacc1db68a796998de2973c60ddca6b6f"
+  },
+  {
+    "component": "cargo/vec_map/0.8.2",
+    "license": "MIT/Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/vec_map/0.8.2",
+    "repository": "https://github.com/contain-rs/vec-map",
+    "notice": "cargo_vec_map_0.8.2.txt",
+    "sha256": "06a82f7ce169d84aa1253eea9ca5a395dd8b25a8fcf6e2e940fd890ea961b090"
+  },
+  {
+    "component": "cargo/version_check/0.9.5",
+    "license": "MIT/Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/version_check/0.9.5",
+    "repository": "https://github.com/SergioBenitez/version_check",
+    "notice": "cargo_version_check_0.9.5.txt",
+    "sha256": "7c6cac36c0f8775ec7fb165bad566cb5e9ba4ce131006c6d9ec55a5f1e74cd9c"
+  },
+  {
+    "component": "cargo/wasm_sync/0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wasm_sync/0.1.2",
+    "repository": "https://github.com/DouglasDwyer/wasm_sync",
+    "notice": "cargo_wasm_sync_0.1.2.txt",
+    "sha256": "3302a6879dc5510f2eac50a41423e12ef2accc1fd8eb2fcf87821ef57bafa44d"
+  },
+  {
+    "component": "cargo/wasm-bindgen-futures/0.4.80",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/wasm-bindgen-futures/0.4.80",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/futures",
+    "notice": "cargo_wasm-bindgen-futures_0.4.80.txt",
+    "sha256": "a337b4e9651f586966c75781b83705f49476e9ba51189e7c430e748e3ff23ddd"
+  },
+  {
+    "component": "cargo/wasm-bindgen-macro-support/0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/wasm-bindgen-macro-support/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+    "notice": "cargo_wasm-bindgen-macro-support_0.2.130.txt",
+    "sha256": "689abd7d19f35c130cd31dd4ee3b71f54eac3cf8d4837917dce1ee481799f41e"
+  },
+  {
+    "component": "cargo/wasm-bindgen-macro/0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/wasm-bindgen-macro/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+    "notice": "cargo_wasm-bindgen-macro_0.2.130.txt",
+    "sha256": "c79117d8760d2ce397d7de44634392fa4ddf0696efce6ffebf319190516e51f6"
+  },
+  {
+    "component": "cargo/wasm-bindgen-rayon/1.3.0",
+    "license": "Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/wasm-bindgen-rayon/1.3.0",
+    "repository": "https://github.com/RReverser/wasm-bindgen-rayon",
+    "notice": "cargo_wasm-bindgen-rayon_1.3.0.txt",
+    "sha256": "2ee456b4a1bfbf639fef978c1ca3cb8644b2e93feaea28dacad72250d04f183a"
+  },
+  {
+    "component": "cargo/wasm-bindgen-shared/0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/wasm-bindgen-shared/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+    "notice": "cargo_wasm-bindgen-shared_0.2.130.txt",
+    "sha256": "dddf8c337e4ff74655ecd40c7bcf14c9008d0b191e6f2448d5a6d992b546a46d"
+  },
+  {
+    "component": "cargo/wasm-bindgen/0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/wasm-bindgen/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+    "notice": "cargo_wasm-bindgen_0.2.130.txt",
+    "sha256": "35a4eab456a43c0015bff3031e8a4d5a0b456193a2dbaf3c9a850583ced78d45"
+  },
+  {
+    "component": "cargo/web-sys/0.3.107",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build"
+    ],
+    "source": "https://crates.io/crates/web-sys/0.3.107",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys",
+    "notice": "cargo_web-sys_0.3.107.txt",
+    "sha256": "a26e6e46452faefb34376f4860682671a50c3ab31980469ed53af20242465e1a"
+  },
+  {
+    "component": "cargo/web-time/1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/web-time/1.1.0",
+    "repository": "https://github.com/daxpedda/web-time",
+    "notice": "cargo_web-time_1.1.0.txt",
+    "sha256": "d99992008ff67acedc3b444b30010ff4adc0930a1c385ed5b1b7029b0ccb7f14"
+  },
+  {
+    "component": "cargo/wgpu-core-deps-windows-linux-android/29.0.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wgpu-core-deps-windows-linux-android/29.0.4",
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notice": "cargo_wgpu-core-deps-windows-linux-android_29.0.4.txt",
+    "sha256": "3063748a6eb8f2eb514e3db20fe8acdf9ad273359f369b2a6b73bd8cbd75b2de"
+  },
+  {
+    "component": "cargo/wgpu-core/29.0.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wgpu-core/29.0.4",
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notice": "cargo_wgpu-core_29.0.4.txt",
+    "sha256": "39759d883210a37682c685b21dc606932934659d70afce7c1683b60f3784b1d7"
+  },
+  {
+    "component": "cargo/wgpu-hal/29.0.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wgpu-hal/29.0.4",
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notice": "cargo_wgpu-hal_29.0.4.txt",
+    "sha256": "55e42c8ad0b909b174b120876e44792e5a058e04df7ca126558ce15aeb94e1a6"
+  },
+  {
+    "component": "cargo/wgpu-naga-bridge/29.0.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wgpu-naga-bridge/29.0.4",
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notice": "cargo_wgpu-naga-bridge_29.0.4.txt",
+    "sha256": "274f4e55f2f19661a6120c4c8460d32c5a2493916d1452d7b9656d749c467bd4"
+  },
+  {
+    "component": "cargo/wgpu-types/29.0.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wgpu-types/29.0.4",
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notice": "cargo_wgpu-types_29.0.4.txt",
+    "sha256": "f3439115e7a2d564577f3b121def47cfa1eb62b73e6daf21c0592bf70b448fae"
+  },
+  {
+    "component": "cargo/wgpu/29.0.4",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wgpu/29.0.4",
+    "repository": "https://github.com/gfx-rs/wgpu",
+    "notice": "cargo_wgpu_29.0.4.txt",
+    "sha256": "2e81845706973420fa49ebedf4df0f73d6259da8c8c8272b781659b41ab26ba5"
+  },
+  {
+    "component": "cargo/wide/0.7.33",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/wide/0.7.33",
+    "repository": "https://github.com/Lokathor/wide",
+    "notice": "cargo_wide_0.7.33.txt",
+    "sha256": "19afc1c2d5995c83ac064fdf026df94ab90a8cc5d603b7e95e899dfdda9a89d9"
+  },
+  {
+    "component": "cargo/winapi-util/0.1.11",
+    "license": "Unlicense OR MIT",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/winapi-util/0.1.11",
+    "repository": "https://github.com/BurntSushi/winapi-util",
+    "notice": "cargo_winapi-util_0.1.11.txt",
+    "sha256": "168aca40d137b673264999fe4690cc9027e76c46a01e0730bc2499cd7d276608"
+  },
+  {
+    "component": "cargo/windows_x86_64_msvc/0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows_x86_64_msvc/0.52.6",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows_x86_64_msvc_0.52.6.txt",
+    "sha256": "f95cb0ecffd733775a7f436b3232c91a4823e83c063750056d608374bc4c3df3"
+  },
+  {
+    "component": "cargo/windows-collections/0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-collections/0.3.2",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-collections_0.3.2.txt",
+    "sha256": "7abab82cc1edbc975d7b669113978e3c46401731c908faf0efc21be24f6207cc"
+  },
+  {
+    "component": "cargo/windows-core/0.54.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-core/0.54.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-core_0.54.0.txt",
+    "sha256": "eb723d2c3e1e93d327317421b175df46b603d8897f261070317b9df7047406dd"
+  },
+  {
+    "component": "cargo/windows-core/0.62.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-core/0.62.2",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-core_0.62.2.txt",
+    "sha256": "36949c2bc5fa5f8e2a5e0480ab2d4f6dc5256823ff25c9b215efd2575f2d4fe9"
+  },
+  {
+    "component": "cargo/windows-future/0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-future/0.3.2",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-future_0.3.2.txt",
+    "sha256": "ae2f12b42eb3c614d1508154f99875888f62363d7e76b4e92289d5756fa27192"
+  },
+  {
+    "component": "cargo/windows-implement/0.60.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-implement/0.60.2",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-implement_0.60.2.txt",
+    "sha256": "d3834d89e4b6d470f949b65b1f217af1a0011b30e395308d06117363679ff6e2"
+  },
+  {
+    "component": "cargo/windows-interface/0.59.3",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-interface/0.59.3",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-interface_0.59.3.txt",
+    "sha256": "f30b4834e234858348d47a26bf9f1b71a45390fa55019bacec6d92a98889c9b6"
+  },
+  {
+    "component": "cargo/windows-link/0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-link/0.2.1",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-link_0.2.1.txt",
+    "sha256": "b8e7c76993e093aa449d19f5c98620b2ccade2bd07844d2b5018b5868be54e10"
+  },
+  {
+    "component": "cargo/windows-numerics/0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-numerics/0.3.1",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-numerics_0.3.1.txt",
+    "sha256": "bb206bc72726d3d75032eee68aaca2f7cb583f685306650e683d9ba0f5a9cb58"
+  },
+  {
+    "component": "cargo/windows-result/0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-result/0.1.2",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-result_0.1.2.txt",
+    "sha256": "d2103bc357f1d452e67f8869ddd906c529fc9a1b021267ecedca4d4e4b1d48ce"
+  },
+  {
+    "component": "cargo/windows-result/0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-result/0.4.1",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-result_0.4.1.txt",
+    "sha256": "f4e7abd7a8d1c98caf3135f1e370449003e017a8f0236ab686c8d2a2170d00d5"
+  },
+  {
+    "component": "cargo/windows-strings/0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-strings/0.5.1",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-strings_0.5.1.txt",
+    "sha256": "428c3aee880fcf6c44d89427effdb8b2feb366725d7c436bf04e15b0334fdb7c"
+  },
+  {
+    "component": "cargo/windows-sys/0.52.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-sys/0.52.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-sys_0.52.0.txt",
+    "sha256": "301d2723de19b8caa65e6d17445a8cb7b0ff8bd394ab2db68048c748530ab77a"
+  },
+  {
+    "component": "cargo/windows-sys/0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-sys/0.61.2",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-sys_0.61.2.txt",
+    "sha256": "c97813719668b586790b6d9c213b595e46dd6290ee46b65848543f429472c503"
+  },
+  {
+    "component": "cargo/windows-targets/0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-targets/0.52.6",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-targets_0.52.6.txt",
+    "sha256": "229d2b6d8c09f1a6ab68d4cc7bc05edc934eb8f84bb07328e2abb60de3bff593"
+  },
+  {
+    "component": "cargo/windows-threading/0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows-threading/0.2.1",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows-threading_0.2.1.txt",
+    "sha256": "18216dd03380c0323694a01ed120d261b5ab27b3d779f8d9f1f0bca93ff911d6"
+  },
+  {
+    "component": "cargo/windows/0.54.0",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows/0.54.0",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows_0.54.0.txt",
+    "sha256": "d2d061d7bb5266149f003c39716ae2dad4b7b38343ee844cf871e0346204ed05"
+  },
+  {
+    "component": "cargo/windows/0.62.2",
+    "license": "MIT OR Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/windows/0.62.2",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "notice": "cargo_windows_0.62.2.txt",
+    "sha256": "8407e0495a8e8660c10fcafd8ac99683be2710c7968b4990411dbb2dd9917fb9"
+  },
+  {
+    "component": "cargo/winit/0.30.13",
+    "license": "Apache-2.0",
+    "scope": [
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/winit/0.30.13",
+    "repository": "https://github.com/rust-windowing/winit",
+    "notice": "cargo_winit_0.30.13.txt",
+    "sha256": "78412ef46f303b98a5102e0cbe3c52b8c086e3c673c36940a6aef2e9ec5cf789"
+  },
+  {
+    "component": "cargo/zerocopy-derive/0.8.66",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/zerocopy-derive/0.8.66",
+    "repository": "https://github.com/google/zerocopy",
+    "notice": "cargo_zerocopy-derive_0.8.66.txt",
+    "sha256": "578f694f41aeaf7100a3edbf085c7a963c2be959de7e185d9bfd0af0bd2d070e"
+  },
+  {
+    "component": "cargo/zerocopy/0.8.66",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool",
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/zerocopy/0.8.66",
+    "repository": "https://github.com/google/zerocopy",
+    "notice": "cargo_zerocopy_0.8.66.txt",
+    "sha256": "86b80b1e16535846dacf80eff8e618a7a8a5024981c6d1dd9d1600b3018f81e3"
+  },
+  {
+    "component": "cargo/zeroize/1.9.2",
+    "license": "Apache-2.0 OR MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/zeroize/1.9.2",
+    "repository": "https://github.com/RustCrypto/utils",
+    "notice": "cargo_zeroize_1.9.2.txt",
+    "sha256": "8f498368f3bd8500b41325f61a24fe63dcdd9200e2aa82d6c84da840e2ae48f3"
+  },
+  {
+    "component": "cargo/zlib-rs/0.6.10",
+    "license": "Zlib",
+    "scope": [
+      "WebAssembly build",
+      "Windows build"
+    ],
+    "source": "https://crates.io/crates/zlib-rs/0.6.10",
+    "repository": "https://github.com/trifectatechfoundation/zlib-rs",
+    "notice": "cargo_zlib-rs_0.6.10.txt",
+    "sha256": "3a2e947af35628344b619d5e96432c8b2d4d62b418f168a52e51127b02824738"
+  },
+  {
+    "component": "cargo/zmij/1.0.23",
+    "license": "MIT",
+    "scope": [
+      "Overlay research tool"
+    ],
+    "source": "https://crates.io/crates/zmij/1.0.23",
+    "repository": "https://github.com/dtolnay/zmij",
+    "notice": "cargo_zmij_1.0.23.txt",
+    "sha256": "8818c3058b7535e72de6fe12bcd419856ddc684d5cb2c4c64121cb895c4651b7"
+  },
+  {
+    "component": "npm/@esbuild/win32-x64/0.27.7",
+    "license": "MIT",
+    "scope": [
+      "Build / test / local relay"
+    ],
+    "source": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.27.7.tgz",
+    "repository": "https://github.com/evanw/esbuild",
+    "notice": "npm__esbuild_win32-x64_0.27.7.txt",
+    "sha256": "11aab64bcb4b551b676f6d7baa1da80aee3b2a6b5b7088fa1f371731f18e8cce"
+  },
+  {
+    "component": "npm/@tik-choco/mistlib-web/0.3.1-beta.7",
+    "license": "Apache-2.0",
+    "scope": [
+      "Browser runtime"
+    ],
+    "source": "https://github.com/tik-choco-lab/mistlib-examples/tree/d90fac4ab3f07b89e2b1588563bdb95784bed695/wrappers/web",
+    "repository": "https://github.com/tik-choco-lab/mistlib-examples",
+    "notice": "npm__tik-choco_mistlib-web_0.3.1-beta.7.txt",
+    "sha256": "eadfe1e25eb61cd25c382533ae9ec1b39fe7ca4f091cbb74d376ca023de1d60c"
+  },
+  {
+    "component": "npm/@tik-choco/mistlib/0.8.0-beta.6",
+    "license": "MPL-2.0",
+    "scope": [
+      "Browser runtime"
+    ],
+    "source": "https://github.com/tik-choco-lab/mistlib/tree/fdf974c4898eba069327ea3bbf28a63972477ecf",
+    "repository": "https://github.com/tik-choco-lab/mistlib",
+    "notice": "npm__tik-choco_mistlib_0.8.0-beta.6.txt",
+    "sha256": "fb62f1d2718f69d340f46e109917fd8afc3b2eb5da97e69ec73e0a8c455141c1"
+  },
+  {
+    "component": "npm/@tik-choco/mistseed/0.2.0",
+    "license": "MPL-2.0",
+    "scope": [
+      "Browser runtime"
+    ],
+    "source": "https://github.com/tik-choco/mistseed/tree/4210b6f95ddec2116aca107116e9f749a7d8236e",
+    "repository": "https://github.com/tik-choco/mistseed",
+    "notice": "npm__tik-choco_mistseed_0.2.0.txt",
+    "sha256": "8319a6e66717be11d1ec66cfb6c4692d24e45450502bd23def038568cbb6986d"
+  },
+  {
+    "component": "npm/@tik-choco/mistsign/0.1.1",
+    "license": "MPL-2.0",
+    "scope": [
+      "Browser runtime"
+    ],
+    "source": "https://github.com/tik-choco-lab/mistsign/tree/8c138789363d3a22f5f107c472de47ac71da208e",
+    "repository": "https://github.com/tik-choco-lab/mistsign",
+    "notice": "npm__tik-choco_mistsign_0.1.1.txt",
+    "sha256": "ae933b13463a6e70b5b677b9dfb315ef8686a2505b2e18d729e3c63f907bd624"
+  },
+  {
+    "component": "npm/@tik-choco/mistvault/0.4.1",
+    "license": "MPL-2.0",
+    "scope": [
+      "Browser runtime"
+    ],
+    "source": "https://github.com/tik-choco-lab/mistvault/tree/cd6731c30a33efa29343cd9ea861e19bd8ca430b",
+    "repository": "https://github.com/tik-choco-lab/mistvault",
+    "notice": "npm__tik-choco_mistvault_0.4.1.txt",
+    "sha256": "7fdba6acb387b944fdb6d39f72fc1aafddad00e47ceba9dfeda23c7550c36ccf"
+  },
+  {
+    "component": "npm/esbuild/0.27.7",
+    "license": "MIT",
+    "scope": [
+      "Build / test / local relay"
+    ],
+    "source": "https://registry.npmjs.org/esbuild/-/esbuild-0.27.7.tgz",
+    "repository": "https://github.com/evanw/esbuild",
+    "notice": "npm_esbuild_0.27.7.txt",
+    "sha256": "4a3eeacb914c17d01af396a9b4edea0a93b0cbd0e71b126f3707563ee724bc97"
+  },
+  {
+    "component": "npm/playwright-core/1.66.1",
+    "license": "Apache-2.0",
+    "scope": [
+      "Build / test / local relay"
+    ],
+    "source": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.1.tgz",
+    "repository": "https://github.com/microsoft/playwright",
+    "notice": "npm_playwright-core_1.66.1.txt",
+    "sha256": "ff41e8d5af19b4bf46a6d2b95de2391793839dbd87b2088539cea40804fda682"
+  },
+  {
+    "component": "npm/ws/8.23.4",
+    "license": "MIT",
+    "scope": [
+      "Build / test / local relay"
+    ],
+    "source": "https://registry.npmjs.org/ws/-/ws-8.23.4.tgz",
+    "repository": "https://github.com/websockets/ws",
+    "notice": "npm_ws_8.23.4.txt",
+    "sha256": "a3b453fae833bfe6492e24d5bb81f7d1cd5a8170a34f5c5850e69d374b4ed0fc"
+  }
+]

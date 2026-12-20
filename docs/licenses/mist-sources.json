@@ -1,0 +1,226 @@
+[
+  {
+    "name": "@tik-choco/mistlib",
+    "version": "0.8.0-beta.6",
+    "published": "2026-12-01T10:16:25.698Z",
+    "registry": "https://registry.npmjs.org/@tik-choco/mistlib/0.8.0-beta.6",
+    "artifact": "https://registry.npmjs.org/@tik-choco/mistlib/-/mistlib-0.8.0-beta.6.tgz",
+    "artifactIntegrity": "sha512-S8L1bxPqHbN7LxpF5LSQroynhi2qHeuRaKbpgs2PI40qAmtGxZz66UgeISb6J2+NSyUdGjxLhaPe0hJTJ9Xt2w==",
+    "attestation": "https://registry.npmjs.org/-/npm/v1/attestations/@tik-choco%2fmistlib@0.8.0-beta.6",
+    "gitHead": null,
+    "commit": "fdf974c4898eba069327ea3bbf28a63972477ecf",
+    "source": "https://github.com/tik-choco-lab/mistlib/tree/fdf974c4898eba069327ea3bbf28a63972477ecf",
+    "archive": "https://codeload.github.com/tik-choco-lab/mistlib/tar.gz/fdf974c4898eba069327ea3bbf28a63972477ecf",
+    "manifest": "https://github.com/tik-choco-lab/mistlib/blob/fdf974c4898eba069327ea3bbf28a63972477ecf/mistlib-wasm/Cargo.toml",
+    "workflow": "https://github.com/tik-choco-lab/mistlib/blob/fdf974c4898eba069327ea3bbf28a63972477ecf/.github/workflows/release.yml",
+    "workflowRun": "https://github.com/tik-choco-lab/mistlib/actions/runs/46620989640/attempts/1",
+    "installedFilesMatched": 8,
+    "sourceFilesInspected": [
+      "https://github.com/tik-choco-lab/mistlib/blob/fdf974c4898eba069327ea3bbf28a63972477ecf/mistlib-core/src/lib.rs",
+      "https://github.com/tik-choco-lab/mistlib/blob/fdf974c4898eba069327ea3bbf28a63972477ecf/mistlib-wasm/src/lib.rs"
+    ],
+    "sourceLocks": [
+      "https://github.com/tik-choco-lab/mistlib/blob/fdf974c4898eba069327ea3bbf28a63972477ecf/Cargo.lock"
+    ],
+    "inspectedFiles": [
+      {
+        "path": "mistlib-core/src/lib.rs",
+        "sha256": "6856bb8152a0a6e28ef7df87a8d27bca679884f57bb21f1a91e068b9ab9038f6"
+      },
+      {
+        "path": "mistlib-wasm/src/lib.rs",
+        "sha256": "2454a3576b6448bc86a95223033e043064feff866022a913ec502b03e0ec357a"
+      },
+      {
+        "path": "mistlib-wasm/Cargo.toml",
+        "sha256": "11aea7a40ff1aa4261f47fab9580373ae8e88ae37270eb979bdb058d82b940d3"
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "13336c441665a75d6c9448661b12de7173f2ab82a58229a73c9bf6cd666aff1b"
+      },
+      {
+        "path": "Cargo.lock",
+        "sha256": "55bfc0bd93de1445952c9946722ad36ca61d7ddef3bc008e4aa327cea810563b"
+      }
+    ],
+    "commitDate": "2026-12-01T09:52:59Z",
+    "commitMetadata": "https://api.github.com/repos/tik-choco-lab/mistlib/commits/fdf974c4898eba069327ea3bbf28a63972477ecf",
+    "checked": "2026-12-20",
+    "verification": "npm lock integrity, downloaded package SHA512, provenance subject SHA512, provenance source commit and registry gitHead when present, installed files byte-for-byte, pinned source manifest version, publishing workflow, editable source entry points and available lockfiles. Attestation signatures were not independently verified. No dependency was rebuilt."
+  },
+  {
+    "name": "@tik-choco/mistlib-web",
+    "version": "0.3.1-beta.7",
+    "published": "2026-12-04T03:39:16.448Z",
+    "registry": "https://registry.npmjs.org/@tik-choco/mistlib-web/0.3.1-beta.7",
+    "artifact": "https://registry.npmjs.org/@tik-choco/mistlib-web/-/mistlib-web-0.3.1-beta.7.tgz",
+    "artifactIntegrity": "sha512-yQnmLmkqkTwSG8FDP8ck4ze2u1cXZMG6qrwpTgHfiL0QSgEP61Uzkelwxg6Mov0OHY49Z883aYsACPUCivO6MA==",
+    "attestation": "https://registry.npmjs.org/-/npm/v1/attestations/@tik-choco%2fmistlib-web@0.3.1-beta.7",
+    "gitHead": "d90fac4ab3f07b89e2b1588563bdb95784bed695",
+    "commit": "d90fac4ab3f07b89e2b1588563bdb95784bed695",
+    "source": "https://github.com/tik-choco-lab/mistlib-examples/tree/d90fac4ab3f07b89e2b1588563bdb95784bed695/wrappers/web",
+    "archive": "https://codeload.github.com/tik-choco-lab/mistlib-examples/tar.gz/d90fac4ab3f07b89e2b1588563bdb95784bed695",
+    "manifest": "https://github.com/tik-choco-lab/mistlib-examples/blob/d90fac4ab3f07b89e2b1588563bdb95784bed695/wrappers/web/package.json",
+    "workflow": "https://github.com/tik-choco-lab/mistlib-examples/blob/d90fac4ab3f07b89e2b1588563bdb95784bed695/.github/workflows/publish-web.yml",
+    "workflowRun": "https://github.com/tik-choco-lab/mistlib-examples/actions/runs/47120100321/attempts/1",
+    "installedFilesMatched": 8,
+    "sourceFilesInspected": [
+      "https://github.com/tik-choco-lab/mistlib-examples/blob/d90fac4ab3f07b89e2b1588563bdb95784bed695/wrappers/web/index.js"
+    ],
+    "sourceLocks": [],
+    "inspectedFiles": [
+      {
+        "path": "wrappers/web/index.js",
+        "sha256": "cffc3bcb3e98f3048db08a8479d415e5b3ad456c4feb597e4944d990eb1ee6e2"
+      },
+      {
+        "path": "wrappers/web/package.json",
+        "sha256": "dc45585b8a82f703ffd4b43fa2f4cb39ce1f909b460ed4907988d8c9ad049208"
+      },
+      {
+        "path": ".github/workflows/publish-web.yml",
+        "sha256": "96f44bcc153ebdd347dece052f26b33a1658960c3024a8eebd51c7f6e1cd7a8c"
+      }
+    ],
+    "commitDate": "2026-12-03T13:24:28Z",
+    "commitMetadata": "https://api.github.com/repos/tik-choco-lab/mistlib-examples/commits/d90fac4ab3f07b89e2b1588563bdb95784bed695",
+    "checked": "2026-12-20",
+    "verification": "npm lock integrity, downloaded package SHA512, provenance subject SHA512, provenance source commit and registry gitHead when present, installed files byte-for-byte, pinned source manifest version, publishing workflow, editable source entry points and available lockfiles. Attestation signatures were not independently verified. No dependency was rebuilt."
+  },
+  {
+    "name": "@tik-choco/mistseed",
+    "version": "0.2.0",
+    "published": "2026-11-30T12:52:09.508Z",
+    "registry": "https://registry.npmjs.org/@tik-choco/mistseed/0.2.0",
+    "artifact": "https://registry.npmjs.org/@tik-choco/mistseed/-/mistseed-0.2.0.tgz",
+    "artifactIntegrity": "sha512-P+7aThycJEtmAB0ofIx3yj9YYFkUDuRTSPmKkXb47HsGguP7ErI5PGo3DCEwGZjLPexUcyuiQ9VCLqWvPrL6Ag==",
+    "attestation": "https://registry.npmjs.org/-/npm/v1/attestations/@tik-choco%2fmistseed@0.2.0",
+    "gitHead": "4210b6f95ddec2116aca107116e9f749a7d8236e",
+    "commit": "4210b6f95ddec2116aca107116e9f749a7d8236e",
+    "source": "https://github.com/tik-choco/mistseed/tree/4210b6f95ddec2116aca107116e9f749a7d8236e",
+    "archive": "https://codeload.github.com/tik-choco/mistseed/tar.gz/4210b6f95ddec2116aca107116e9f749a7d8236e",
+    "manifest": "https://github.com/tik-choco/mistseed/blob/4210b6f95ddec2116aca107116e9f749a7d8236e/package.json",
+    "workflow": "https://github.com/tik-choco/mistseed/blob/4210b6f95ddec2116aca107116e9f749a7d8236e/.github/workflows/release.yml",
+    "workflowRun": "https://github.com/tik-choco/mistseed/actions/runs/46413837083/attempts/1",
+    "installedFilesMatched": 71,
+    "sourceFilesInspected": [
+      "https://github.com/tik-choco/mistseed/blob/4210b6f95ddec2116aca107116e9f749a7d8236e/src/index.ts"
+    ],
+    "sourceLocks": [
+      "https://github.com/tik-choco/mistseed/blob/4210b6f95ddec2116aca107116e9f749a7d8236e/package-lock.json"
+    ],
+    "inspectedFiles": [
+      {
+        "path": "src/index.ts",
+        "sha256": "ab2c85db5d491d1976b16e1225fee89cb1754cf13fead50a20620c5a0180be68"
+      },
+      {
+        "path": "package.json",
+        "sha256": "9fed2cd28dc870d152c99f670fbaf90cce29fc719aec14b397ee7b4bb179b70b"
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "e7939d80b0cfff23e62c0b87ea8b1f0f7482f63226fefd3cc077250aaa9f1776"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "7bac63ba27482695f4e4c8904c23a3a96103745fe6f4f189f13a75bd7443c6ea"
+      }
+    ],
+    "commitDate": "2026-11-30T11:56:10Z",
+    "commitMetadata": "https://api.github.com/repos/tik-choco/mistseed/commits/4210b6f95ddec2116aca107116e9f749a7d8236e",
+    "checked": "2026-12-20",
+    "verification": "npm lock integrity, downloaded package SHA512, provenance subject SHA512, provenance source commit and registry gitHead when present, installed files byte-for-byte, pinned source manifest version, publishing workflow, editable source entry points and available lockfiles. Attestation signatures were not independently verified. No dependency was rebuilt."
+  },
+  {
+    "name": "@tik-choco/mistsign",
+    "version": "0.1.1",
+    "published": "2026-12-05T09:01:42.715Z",
+    "registry": "https://registry.npmjs.org/@tik-choco/mistsign/0.1.1",
+    "artifact": "https://registry.npmjs.org/@tik-choco/mistsign/-/mistsign-0.1.1.tgz",
+    "artifactIntegrity": "sha512-fdXJ16R95RJvEg7C3Z8Ts4Kp0qDdbSV1dOsH4J0ANOvmxw22iJkiFwvE4HuDCklcp+eWp8uz6imRg5Hn64eOlw==",
+    "attestation": "https://registry.npmjs.org/-/npm/v1/attestations/@tik-choco%2fmistsign@0.1.1",
+    "gitHead": "8c138789363d3a22f5f107c472de47ac71da208e",
+    "commit": "8c138789363d3a22f5f107c472de47ac71da208e",
+    "source": "https://github.com/tik-choco-lab/mistsign/tree/8c138789363d3a22f5f107c472de47ac71da208e",
+    "archive": "https://codeload.github.com/tik-choco-lab/mistsign/tar.gz/8c138789363d3a22f5f107c472de47ac71da208e",
+    "manifest": "https://github.com/tik-choco-lab/mistsign/blob/8c138789363d3a22f5f107c472de47ac71da208e/package.json",
+    "workflow": "https://github.com/tik-choco-lab/mistsign/blob/8c138789363d3a22f5f107c472de47ac71da208e/.github/workflows/release.yml",
+    "workflowRun": "https://github.com/tik-choco-lab/mistsign/actions/runs/47501709767/attempts/1",
+    "installedFilesMatched": 86,
+    "sourceFilesInspected": [
+      "https://github.com/tik-choco-lab/mistsign/blob/8c138789363d3a22f5f107c472de47ac71da208e/src/index.ts"
+    ],
+    "sourceLocks": [
+      "https://github.com/tik-choco-lab/mistsign/blob/8c138789363d3a22f5f107c472de47ac71da208e/package-lock.json"
+    ],
+    "inspectedFiles": [
+      {
+        "path": "src/index.ts",
+        "sha256": "bf11828d4b3af8f97a59dfceaff7a61142825d7b369e0195834af3d1728e5db8"
+      },
+      {
+        "path": "package.json",
+        "sha256": "ebda5771a8e8f9d8ab92908b0df64c2f64a08525022a1619e1c2dad23719ae42"
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "051512d6142a4473c610216633aaab917fd32f225d2d5636ea80c9fad7b340bd"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "78097f3bf2f1ea24cfb908d14a038af1ebea650e5eb0cdb6b9286301b763a35c"
+      }
+    ],
+    "commitDate": "2026-12-05T08:57:18Z",
+    "commitMetadata": "https://api.github.com/repos/tik-choco-lab/mistsign/commits/8c138789363d3a22f5f107c472de47ac71da208e",
+    "checked": "2026-12-20",
+    "verification": "npm lock integrity, downloaded package SHA512, provenance subject SHA512, provenance source commit and registry gitHead when present, installed files byte-for-byte, pinned source manifest version, publishing workflow, editable source entry points and available lockfiles. Attestation signatures were not independently verified. No dependency was rebuilt."
+  },
+  {
+    "name": "@tik-choco/mistvault",
+    "version": "0.4.1",
+    "published": "2026-12-12T12:06:42.721Z",
+    "registry": "https://registry.npmjs.org/@tik-choco/mistvault/0.4.1",
+    "artifact": "https://registry.npmjs.org/@tik-choco/mistvault/-/mistvault-0.4.1.tgz",
+    "artifactIntegrity": "sha512-Kd8YCgBUI+CkNM7n8Z9XeBXUQzyiYKcEoyIu5PnJq3Z+BxiArfjJb73YeXJ/7zIso66EfFQfRR3kKRKzftvi/Q==",
+    "attestation": "https://registry.npmjs.org/-/npm/v1/attestations/@tik-choco%2fmistvault@0.4.1",
+    "gitHead": "cd6731c30a33efa29343cd9ea861e19bd8ca430b",
+    "commit": "cd6731c30a33efa29343cd9ea861e19bd8ca430b",
+    "source": "https://github.com/tik-choco-lab/mistvault/tree/cd6731c30a33efa29343cd9ea861e19bd8ca430b",
+    "archive": "https://codeload.github.com/tik-choco-lab/mistvault/tar.gz/cd6731c30a33efa29343cd9ea861e19bd8ca430b",
+    "manifest": "https://github.com/tik-choco-lab/mistvault/blob/cd6731c30a33efa29343cd9ea861e19bd8ca430b/package.json",
+    "workflow": "https://github.com/tik-choco-lab/mistvault/blob/cd6731c30a33efa29343cd9ea861e19bd8ca430b/.github/workflows/release.yml",
+    "workflowRun": "https://github.com/tik-choco-lab/mistvault/actions/runs/48944927036/attempts/1",
+    "installedFilesMatched": 68,
+    "sourceFilesInspected": [
+      "https://github.com/tik-choco-lab/mistvault/blob/cd6731c30a33efa29343cd9ea861e19bd8ca430b/src/index.ts"
+    ],
+    "sourceLocks": [
+      "https://github.com/tik-choco-lab/mistvault/blob/cd6731c30a33efa29343cd9ea861e19bd8ca430b/package-lock.json"
+    ],
+    "inspectedFiles": [
+      {
+        "path": "src/index.ts",
+        "sha256": "1f7752112814fa88bde44a84b64197413a390045988d87ee823cd2a6b77bb818"
+      },
+      {
+        "path": "package.json",
+        "sha256": "4ae4f20cbc0b1f5db998205cb521d7a9df7a987dd2b0ebf58db08d82a529412e"
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "d73241614d7b1560c7409b0f36be9c0efbab53e74b60f66d6f2e709b625339e4"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "30e9d6c6de95f86e87c6b53a4e3403da815970edc67a626d391f1fbb881430d5"
+      }
+    ],
+    "commitDate": "2026-12-11T01:44:54Z",
+    "commitMetadata": "https://api.github.com/repos/tik-choco-lab/mistvault/commits/cd6731c30a33efa29343cd9ea861e19bd8ca430b",
+    "checked": "2026-12-20",
+    "verification": "npm lock integrity, downloaded package SHA512, provenance subject SHA512, provenance source commit and registry gitHead when present, installed files byte-for-byte, pinned source manifest version, publishing workflow, editable source entry points and available lockfiles. Attestation signatures were not independently verified. No dependency was rebuilt."
+  }
+]

@@ -1,0 +1,11 @@
+[package]
+name = "atelier"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+glam.workspace = true
+bytemuck.workspace = true
+chart.workspace = true
+rkyv.workspace = true

@@ -1,0 +1,21 @@
+//! The delivered media has to fit the same decoder and sample clock as gameplay.
+use yoibi::songs::{FILES, LENGTH};
+
+#[test]
+fn shipped_recordings_are_playable_and_match_the_songbook() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/songs");
+    for (index, name) in FILES.iter().enumerate() {
+        let bytes = std::fs::read(root.join(name)).unwrap();
+        let clip = sound::Clip::decode(&bytes).unwrap_or_else(|e| panic!("{name}: {e}"));
+        if let Some(&duration) = LENGTH.get(index) {
+            let expected = (duration * sound::CLIP_RATE as f32).round() as usize;
+            assert!(
+                clip.frames().abs_diff(expected) <= 2,
+                "{name}: {} != {expected}",
+                clip.frames()
+            );
+        } else {
+            assert!((0.6..=4.0).contains(&clip.duration()), "{name} voice");
+        }
+    }
+}

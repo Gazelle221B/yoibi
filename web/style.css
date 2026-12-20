@@ -1,0 +1,73 @@
+@font-face {font-family: Navigator;src:url('./assets/cinzel.woff2') format('woff2');font-display:swap}
+@font-face {font-family: Captain;src:url('./assets/ship.woff2') format('woff2');font-display:swap}
+:root {color-scheme:dark;--ink:#071824;--paper:#fff2d4;--sky:#a6bcbd;--gold:#eec180;--edge:#ae8a5266;--sea:#81edd7;font:16px/1.8 Captain,'Yu Mincho','Noto Serif CJK JP',serif;color:var(--paper);background:var(--ink)}
+* {box-sizing:border-box}
+html,body,main,#loading,#sea {width:100%;height:100%;margin:0;overflow:hidden}
+main,#loading,#sea {position:absolute;inset:0}
+#sea {outline:0;touch-action:none;display:block;cursor:crosshair}
+[hidden] {display:none !important}
+#loading {background:radial-gradient(ellipse at 50% 75%,#173b46,#0a1d2c 55%,#071420);display:grid;place-items:center;z-index:4;text-align:center}
+.opening {width:min(85vw,39rem);display:grid;justify-items:center}
+.rose {width:64px;margin-bottom:1.3rem;animation:dawn 3s ease-in-out infinite}
+@keyframes dawn {0%,100%{opacity:.8;filter:drop-shadow(0 0 6px #90ddce2b)}50%{opacity:1;filter:drop-shadow(0 0 15px #90ddce8f)}}
+.opening strong {font:clamp(40px,7vw,86px)/1.2 Navigator,Georgia,serif;letter-spacing:.2em;padding-left:.2em}
+h1 {font-size:clamp(18px,2.3vw,30px);letter-spacing:.5em;padding-left:.5em;margin:.4rem 0 2.5rem;font-weight:500}
+.wave {width:min(65vw,20rem);height:2px;background:#abb1a94f;overflow:hidden}
+.wave i {display:block;width:35%;height:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:pass 1.94s ease-in-out infinite}
+@keyframes pass {from {transform:translateX(-101%)}to {transform:translateX(334%)}}
+#progress {font-size:.9rem;color:var(--sky);letter-spacing:.08em;white-space:pre-wrap}
+button,input,summary {font:inherit}
+button,summary {cursor:pointer}
+input,button {border:1px solid var(--edge);background:transparent;color:inherit;padding:.5em 1.13em;border-radius:1px}
+input {display:block;min-width:0;flex:1;width:100%;background:#030c1275}
+button:focus-visible,summary:focus-visible,input:focus-visible {outline:2px solid var(--sea);outline-offset:3px}
+button:hover {color:var(--gold);border-color:var(--gold);background:#b8935421}
+button:disabled {opacity:.53;cursor:default}
+button.main {color:var(--ink);background:var(--gold);border:1px solid #ffeace}
+button.main:hover {background:#ffda97}
+.audio-invite {position:absolute;bottom:4.4vh;left:50%;transform:translateX(-50%)}
+.audio-invite button {background:#071824ba;backdrop-filter:blur(7px);font-size:14px;letter-spacing:.08em;color:var(--paper)}
+.audio-invite i {color:var(--gold);font-style:normal;margin-right:.38em}
+#wharf {width:min(1110px,94vw);max-height:94vh;color:var(--paper);border:1px solid var(--edge);background:linear-gradient(145deg,#102c38ef,#081b29fa 55%,#081722fa);padding:clamp(15px,3vw,40px) clamp(22px,4vw,58px) 23px;margin:auto;box-shadow:0 25px 110px #0007}
+#wharf::backdrop {background:#03101cba;backdrop-filter:blur(6px)}
+#wharf[open] {display:flex;flex-direction:column}
+.deck-head,footer,.actions,.inline,nav {display:flex;align-items:center;justify-content:space-between;gap:.7em}
+.eyebrow {font:13px/1.4 Navigator,serif;color:var(--gold);letter-spacing:.25em}
+h2 {font-size:clamp(23px,2.6vw,34px);line-height:1.4;letter-spacing:.28em;font-weight:500;margin:.15em 0 .58em}
+#close {border:0;color:var(--gold);font-size:.9rem;padding-right:0}
+nav {border-bottom:1px solid var(--edge);gap:clamp(1.1em,4.5vw,4.6em);justify-content:flex-start}
+nav button {padding:.63em .1em;letter-spacing:.08em;border:0;color:var(--sky);border-bottom:2px solid transparent}
+nav button[aria-pressed="true"] {color:var(--gold);border-bottom-color:var(--gold)}
+.paper {min-height:0;overflow:auto;scrollbar-color:var(--edge) transparent;font-size:clamp(14px,1.4vw,16px)}
+.columns {display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,55px);padding:1rem 0}
+.columns>div {min-width:0}
+.columns>div+div {border-left:1px solid var(--edge);padding-inline:clamp(20px,3vw,43px) .7rem}
+h3 {margin:.86em 0 .35em;letter-spacing:.08em;font-size:1.15em;font-weight:500;color:var(--gold)}
+p {margin:.63em 0 .88em}
+label {display:block;margin:.95em 0 .4em;font-size:.92em}
+.actions {flex-wrap:wrap;justify-content:flex-start;margin:1em 0}
+.inline button {flex-shrink:0}
+dl {display:grid;grid-template-columns:auto auto;margin:.75em 0}
+dt,dd {margin:0;padding:.34em 0;border-bottom:1px solid #a7bdbc21;font-size:.925em}
+dt {color:var(--sky)}dd {text-align:right}
+.hint {font-size:.85em;color:var(--sky);overflow-wrap:anywhere}
+.accent,#notice {color:var(--sea)}
+#escortOffer {padding:.6em 0;border-bottom:1px solid var(--edge)}
+#escortOffer button {min-width:9.4em}
+#escortOffer p {margin:.55em 0}
+summary {color:var(--gold);font-size:.9em;margin:1.15em 0 .25em}
+footer {color:var(--sky);font-size:.85rem;padding-top:1.05em;border-top:1px solid var(--edge)}
+footer span:last-child {white-space:nowrap}
+#ledger {padding-left:1.5em;max-height:34vh;overflow:auto}
+#ledger li {border-bottom:1px solid var(--edge);line-height:1.6;padding-block:.6em}
+#ledger span {display:block;color:var(--sky);font-size:.9em}
+#observed p {font-size:.92em}
+#touch {pointer-events:none;position:absolute;inset:auto max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:flex;gap:4px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+#touch div {display:flex;gap:1px}
+#touch div:first-child button:nth-child(-n+2) {color:var(--gold);width:clamp(42px,6.9vw,78px)}
+#touch div:nth-child(2) button:last-child {color:#ffb194}
+@media(max-width:614px){#touch {justify-content:center}#touch div:last-child{justify-content:center;flex-basis:100%}}
+#touch button {background:#071d2db0;pointer-events:auto;touch-action:none;user-select:none;min-width:clamp(41px,5vw,59px);min-height:44px;padding:.23rem;font:14px Captain,serif}
+#touch button:active {background:#c78b51}
+@media(max-width:790px) {.columns{grid-template-columns:1fr;gap:0}.columns>div+div{padding:0;border:0}.paper{padding-right:.3em}nav{font-size:14px}#close{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.wave i,.rose{animation:none}}

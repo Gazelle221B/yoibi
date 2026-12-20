@@ -1,0 +1,26 @@
+Release packaging
+
+Build and verify the Windows executable and WebGPU dist before packaging.
+Use a release executable compiled without the live-shaders feature.
+The packager copies existing inputs and performs no build or installation.
+
+From the repository root, run in PowerShell 7 or later.
+
+  ./tools/package.ps1 -Version 0.1.0 -OutputDirectory /path/to/release-output
+
+CARGO_TARGET_DIR is respected when locating release/yoibi.exe. Override inputs with
+-Executable /path/to/yoibi.exe and -WebDirectory /path/to/dist when necessary.
+The complete docs/credits.md must exist. -CreditsPath is available for a reviewed
+alternate credits document or a local test fixture. Test fixtures must never be published.
+
+Outputs are Windows and WebGPU ZIPs, their staging folders, and a SHA256 JSON manifest.
+The version permits only letters, digits, dots, underscores and hyphens.
+Existing output names are rejected. Choose a new output directory or version for each run.
+
+After extracting the web archive, verify its local server with
+
+  node tools/package/verify-web.mjs /path/to/extracted-web-package
+
+This check serves only on loopback, verifies headers and representative assets,
+opens and closes a signalling WebSocket, then closes its own server.
+Run the normal browser gameplay smoke tests separately for graphics and audio validation.

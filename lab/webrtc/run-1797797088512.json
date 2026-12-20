@@ -1,0 +1,35 @@
+{
+  "layout": "split8x4",
+  "stagesRequested": [
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64
+  ],
+  "mode": "compact",
+  "hopCount": 1,
+  "framesPerPage": 4,
+  "started": "2026-12-20T20:04:48.512Z",
+  "cap": 12,
+  "aoiMeters": 450,
+  "tickMs": 250,
+  "bytes": 24,
+  "warmupMs": 12000,
+  "durationMs": 12000,
+  "peakWorkingSetMiB": 0,
+  "stages": [],
+  "errors": [],
+  "baseline": [
+    16.73,
+    14.39,
+    12.84,
+    10.27,
+    16.96,
+    10.74
+  ],
+  "failure": "Busy machine before launch"
+}
