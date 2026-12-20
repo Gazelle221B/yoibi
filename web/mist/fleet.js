@@ -12,6 +12,7 @@ import {
 const LIMIT = 12, KEEP = 16, RANGE = 480, LEASE = 12000, BONUS = 50;
 const HOLD = 1000;
 export const HELLO_DELIVERY = DELIVERY_UNRELIABLE;
+export const SIGNAL_COPIES = 2;
 const decoder = new TextDecoder();
 const active = new WeakSet();
 
@@ -27,7 +28,7 @@ function follows(sample, point, now) {
   return sample && distance(sample, point) <= 1 + 64 * (0.25 + (now - sample.received) / 1000);
 }
 
-export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, onSignal = () => {} }) {
+export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, onSignal = () => {}, onCallDrop }) {
   const captain = link?.crew?.[0];
   if (captain?.seat !== 0 || captain.id !== link.id || captain.did !== book?.did ||
       !validDid(book.did) || book.signer?.did !== book.did || !u32(seed)) {
@@ -57,6 +58,16 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
 
   function current(p) { return !closed && peers.get(p.id) === p; }
 
+  // Optional lab observer. A diagnostic parse never authenticates a message,
+  // changes a peer's lease or delivers an event.
+  function dropped(id, bytes, reason) {
+    if (!onCallDrop || bytes[0] !== CONTROL || bytes.length > 1024) return;
+    try {
+      const [[kind,,,at]] = JSON.parse(decoder.decode(bytes.subarray(1)));
+      if (kind === 'signal') onCallDrop(id, at, reason);
+    } catch { /* malformed control packet */ }
+  }
+
   function send(p, bytes, delivery) {
     if (!current(p)) return;
     try {
@@ -79,7 +90,17 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       if ((type === 'bank' || type === 'ack') && !p.visible) return;
       // A new signed lease supersedes an old one. Never let a missed
       // discovery beacon hold ordered calls and receipts behind a gap.
-      return send(p, bytes, type === 'hello' ? HELLO_DELIVERY : DELIVERY_RELIABLE);
+      const sent = send(p, bytes, type === 'hello' ? HELLO_DELIVERY : DELIVERY_RELIABLE);
+      if (sent && type === 'signal' && p.visible && current(p)) {
+        const again = Date.now() + 250;
+        // The first copy may itself have waited for a position. Never extend
+        // the original deadline and never sign a second call on a retry.
+        if (again <= at + HOLD) {
+          (p.retries ??= []).push({ bytes, again, at });
+          if (p.retries.length > 4) p.retries.shift();
+        }
+      }
+      return sent;
     }).catch(report);
     return at;
   }
@@ -113,7 +134,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     for (let i = 0; i < candidates.length; i++) {
       const p = candidates[i], visible = i < LIMIT;
       if (visible === p.visible) continue;
-      if (!visible) unlink(p);
+      if (!visible) { unlink(p); p.retries = undefined; }
       p.visible = visible;
       // Signed calls have their own one-second delivery deadline. Preserve
       // the rank at the original call time even if a newer hello overtakes it.
@@ -189,7 +210,10 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
 
   function deliver(p, now) {
     if (p.call && now - p.call.at > HOLD) { p.call = undefined; expired++; }
-    if (p.waiting && now - p.waiting.at > HOLD) { p.waiting = undefined; expired++; }
+    if (p.waiting && now - p.waiting.at > HOLD) {
+      onCallDrop?.(p.id, p.waiting.at, 'expired');
+      p.waiting = undefined; expired++;
+    }
     if ((!p.call && !p.waiting) || !fresh(p, now)) return;
     if (p.call) {
       const { kind, x, z, at } = p.call;
@@ -204,26 +228,39 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       const msg = p.waiting;
       p.waiting = undefined;
       const [kind, x, z] = msg.args;
-      if (p.did !== msg.did || !follows(p.ship, { x, z }, now)) return;
+      if (p.did !== msg.did || !follows(p.ship, { x, z }, now)) {
+        onCallDrop?.(p.id, msg.at, p.did !== msg.did ? 'identity' : 'position');
+        return;
+      }
       if (p.visible) {
         p.theirs = { x, z, at: msg.at };
         connect(p, now);
       }
+      // At most five distinct timestamps fit the one-second inclusive
+      // window. Cache only fully accepted packets on this peer instance.
+      (p.accepted ??= []).push({ at: msg.at, bytes: msg.bytes });
+      if (p.accepted.length > 5) p.accepted.shift();
       onSignal({ ...present(p, now), kind, signedAt: msg.at });
     }
   }
 
   async function receive(p, bytes) {
-    if (!current(p)) return;
+    if (!current(p)) return dropped(p.id, bytes, 'replaced');
     const version = epoch;
     const msg = await verifyEvent({ ...identity }, p.id, bytes, Date.now());
     const now = Date.now();
     if (epoch !== version || !msg || !current(p) || msg.did === book.did ||
-        (p.did && p.did !== msg.did) || now - msg.at > WINDOW) return;
+        (p.did && p.did !== msg.did) || now - msg.at > WINDOW) {
+      return dropped(p.id, bytes, !current(p) ? 'replaced' : 'verification');
+    }
     if (msg.type === 'signal') {
-      if (now - msg.at > HOLD || msg.at - (heard.get(p.id) ?? 0) < 250 || !visibleAt(p, msg.at)) return;
+      if (now - msg.at > HOLD) return onCallDrop?.(p.id, msg.at, 'expired');
+      if (msg.at - (heard.get(p.id) ?? 0) < 250) return onCallDrop?.(p.id, msg.at, 'replay');
+      if (!visibleAt(p, msg.at)) {
+        return onCallDrop?.(p.id, msg.at, msg.at < p.since ? 'laterLease' : 'rank');
+      }
       heard.set(p.id, msg.at);
-      p.waiting = msg;
+      p.waiting = { ...msg, bytes: bytes.slice() };
       if (!fresh(p, now)) held++;
       deliver(p, now);
       return;
@@ -260,7 +297,9 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       deliver(p, now);
       if (p.visible && fresh(p, now)) confirmArrival(p, now);
     } else if (bytes[0] === CONTROL && bytes.length <= 1024) {
-      if (p.queued >= 8) { overflow++; return; }
+      if (p.accepted?.some(m => now - m.at <= HOLD && m.bytes.length === bytes.length &&
+          m.bytes.every((b,i) => b === bytes[i]))) return;
+      if (p.queued >= 8) { overflow++; return dropped(p.id, bytes, 'overflow'); }
       p.queued++;
       p.in = p.in.then(() => receive(p, bytes)).catch(report).finally(() => p.queued--);
     }
@@ -282,7 +321,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     for (const n of near) {
       const key = n.id;
       if (!peers.has(key)) peers.set(key, {
-        id: key, tag: soundTag(key), stamp: 0, lastState: 0, expires: 0, changes: [],
+        id: key, tag: soundTag(key), stamp: 0, lastState: 0, expires: 0, changes: [], since: Date.now(),
         hello: -Infinity, banked: 0, in: Promise.resolve(), out: Promise.resolve(), queued: 0,
       });
       peers.get(key).aoi = { x: n.x, z: n.z };
@@ -299,6 +338,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       peers.clear();
       report('船団との通信が途切れました');
     } else if (type === EVENT_RAW && peers.has(from)) raw(peers.get(from), bytes);
+    else if (type === EVENT_RAW) dropped(from, bytes, 'absent');
   }
 
   function update(state) {
@@ -332,6 +372,10 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     for (const p of peers.values()) {
       const streaming = fresh(p, now) && now - p.ship.received <= HOLD;
       deliver(p, now);
+      while (p.retries?.length && p.retries[0].again <= now) {
+        const retry = p.retries.shift();
+        if (p.visible && streaming && now - retry.at <= HOLD) send(p, retry.bytes, DELIVERY_RELIABLE);
+      }
       if (now - p.hello >= (streaming ? 4000 : 500)) {
         p.hello = now;
         event(p, 'hello', [local.tide]);

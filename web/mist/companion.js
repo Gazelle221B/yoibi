@@ -17,7 +17,7 @@ function localRelay(raw) {
 
 // Call once per isolated page. The SDK callback belongs to that page's engine.
 // Keys exist only for this vessel's lifetime and never enter browser storage.
-export async function openVessel({ sea, seed, relay, onStatus, onSignal }) {
+export async function openVessel({ sea, seed, relay, onStatus, onSignal, onCallDrop }) {
   relay = localRelay(relay);
   if (!u32(seed)) throw new TypeError('海図番号が不正です');
   const pair = await crypto.subtle.generateKey('Ed25519', false, ['sign', 'verify']);
@@ -34,7 +34,7 @@ export async function openVessel({ sea, seed, relay, onStatus, onSignal }) {
     link.close();
   };
   try {
-    fleet = await joinFleet({ link, sea, book, seed, onStatus, onSignal });
+    fleet = await joinFleet({ link, sea, book, seed, onStatus, onSignal, onCallDrop });
     return { link, fleet, close };
   } catch (error) {
     close();

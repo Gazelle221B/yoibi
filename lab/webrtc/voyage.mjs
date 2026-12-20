@@ -3,7 +3,7 @@
 import { EVENT_AOI_NODES, EVENT_NEIGHBORS, EVENT_PEER_CONNECTED, EVENT_PEER_DISCONNECTED,
   EVENT_RAW, getVersion, setLogLevel } from '@tik-choco/mistlib-web';
 import { openVessel } from '../../web/mist/companion.js';
-import { HELLO_DELIVERY } from '../../web/mist/fleet.js';
+import { HELLO_DELIVERY, SIGNAL_COPIES } from '../../web/mist/fleet.js';
 import { installIceAudit } from './voyage-ice.mjs';
 
 import { CONTROL, STATE, WINDOW } from '../../web/mist/fleet-protocol.js';
@@ -23,6 +23,9 @@ const audit = installIceAudit(c => {
 });
 let vessel, joinedAt, sail, observation, signal, maxBuffered = 0, warnings = 0;
 const sent = [], samples = [], signals = [], heard = [], timings = [], targets = [];
+// Keep endpoint IDs only until the host has classified a missed horn.
+// A successful sendMessage call is SDK acceptance, not proof of delivery.
+const callsOut = [], callsIn = [], rejected = [];
 const decoder = new TextDecoder();
 let neighbors = new Set(), nearby = [], ownPeers = 0, ownPackets = 0, malformed = 0;
 const history = new Set(), late = new Map(), raw = new Map(), dropped = [];
@@ -50,19 +53,30 @@ function trace(type, id, payload, room) {
       try {
         const [[kind,,,stamp]] = JSON.parse(decoder.decode(bytes.subarray(1)));
         if (kind === 'hello' && Date.now() - stamp > WINDOW) late.set(id,Date.now());
+        if (kind === 'signal') callsIn.push([Date.now(), id, stamp]);
       } catch { malformed++; }
     }
   }
 }
 
-window.start = async ({ index, invite, epoch }) => {
+window.start = async ({ index, invite, epoch, mode }) => {
   await setLogLevel('warn');
   joinedAt = Date.now();
   vessel = await openVessel({
     sea: invite, seed: 2026, relay, onStatus: () => { warnings++; },
+    onCallDrop:mode==='voyage-trace' ? (id,stamp,reason)=>rejected.push([id,stamp,reason]) : undefined,
     onSignal: ({ id, signedAt }) => heard.push([Date.now(), id, signedAt]),
   });
   vessel.link.node.onEvent(trace);
+  const send = vessel.link.node.sendMessage.bind(vessel.link.node);
+  vessel.link.node.sendMessage = (id, bytes, delivery, room) => {
+    const result = send(id, bytes, delivery, room);
+    if (room !== vessel.link.room && bytes[0] === CONTROL) {
+      const [[kind,,,stamp]] = JSON.parse(decoder.decode(bytes.subarray(1)));
+      if (kind === 'signal') callsOut.push([Date.now(), id, stamp, neighbors.has(id)]);
+    }
+    return result;
+  };
   const { maxConnectionCount, hopCount, iceServers, aoiRange, connectionMode } = vessel.link.node.getConfig();
   if (iceServers.length || aoiRange !== 480) throw Error('Unexpected production config');
   function tick() {
@@ -89,7 +103,7 @@ window.start = async ({ index, invite, epoch }) => {
     for (const c of channels) if (c.readyState === 'open') maxBuffered = Math.max(maxBuffered, c.bufferedAmount);
   }, 100);
   return { version: await getVersion(), maxConnectionCount, hopCount, aoiRange, connectionMode,
-    helloDelivery:HELLO_DELIVERY, keep:vessel.fleet.stats().keep };
+    helloDelivery:HELLO_DELIVERY, signalCopies:SIGNAL_COPIES, keep:vessel.fleet.stats().keep };
 };
 
 window.horn = time => {
@@ -109,7 +123,7 @@ window.report = async () => {
     signals: signals.splice(0), heard: heard.splice(0), timings: timings.splice(0),
     firstSeenMs: firstVerifiedAt ? firstVerifiedAt - joinedAt : null,
     ownPeers,ownPackets,malformed,dropped:dropped.splice(0),
-    overflow,held,expired,targets:targets.splice(0),
+    overflow,held,expired,targets:targets.splice(0),rejected:rejected.splice(0),callsOut:callsOut.splice(0),callsIn:callsIn.splice(0),
     txBytes, rxBytes, warnings, maxBuffered, ice };
   // Retain the last true position until the next update.
   sent.splice(0, Math.max(0, sent.length - 1));

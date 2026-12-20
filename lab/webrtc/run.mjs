@@ -20,7 +20,7 @@ const policies = new Map([
   ['voyage16',[16,1]], ['voyage30',[30,1]], ['voyage16-hop2',[16,2]], ['voyage20',[20,1]],
 ]);
 const policy=policies.get(mode);
-const voyage=mode==='voyage'||!!policy;
+const voyage=mode==='voyage'||mode==='voyage-trace'||!!policy;
 const warmup=Number(process.argv[6]??12000);
 if(![12000,24000].includes(warmup))throw Error('Use 12000 or 24000 ms warmup');
 if (!voyage && !['aoi', 'broadcast', 'compact'].includes(mode)) throw Error('Unknown benchmark mode');
@@ -128,7 +128,7 @@ async function add(index) {
     if (policy && (ready.maxConnectionCount!==policy[0] || ready.hopCount!==policy[1])) throw Error('Overlay variant not applied');
     if (result.mistlib && (result.cap !== ready.maxConnectionCount || result.hopCount !== ready.hopCount ||
       result.mistlib !== ready.version)) throw Error('Inconsistent vessel configuration');
-    Object.assign(result, { keep:ready.keep, helloDelivery:ready.helloDelivery,
+    Object.assign(result, { keep:ready.keep, helloDelivery:ready.helloDelivery, signalCopies:ready.signalCopies,
       connectionMode:ready.connectionMode, mistlib:ready.version,
       cap:ready.maxConnectionCount, hopCount:ready.hopCount });
   } else result.mistlib = ready;
@@ -195,6 +195,7 @@ try {
       summary.passed &&= summary.load.samples>0 && !summary.load.saturated &&
         ice.passed && !errors.length && calls===count &&
         summary.signals.expected>0 && summary.signals.delivered===summary.signals.expected &&
+        !summary.copyDelivery.duplicateAcceptance && !summary.copyDelivery.unknown &&
         !summary.overflow && !summary.forcedFlushTotal && !summary.workerDropsTotal &&
         !summary.malformed && !summary.crewPeers && !summary.crewMessages &&
         !summary.hello.missing && summary.minSamples >= 100 && summary.meanHz >= 3.6;

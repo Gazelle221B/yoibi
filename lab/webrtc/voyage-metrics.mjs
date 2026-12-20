@@ -122,6 +122,20 @@ export function summarizeVoyage(rows,start,end) {
   }
   const buckets=()=>({unobserved:0,outside:0,unverified:0,noPosition:0,ready:0});
   const missedHorns={sender:buckets(),receiver:buckets()};
+  const missingCalls={unobserved:0,notSubmitted:0,noRawDirect:0,noRawIndirect:0,late:0,unconfirmed:0};
+  const refused={absent:0,replaced:0,laterLease:0,verification:0,expired:0,replay:0,rank:0,
+    identity:0,position:0,overflow:0,unknown:0};
+  let maxCallAgeMs=null,maxRawAgeMs=null;
+  const copyDelivery={beforeRetry:0,afterRetryOnly:0,unknown:0,retried:0,bothMissing:0,duplicateAcceptance:0};
+  function whereMissed(from,to,time) {
+    if(!from.callsOut||!to.callsIn)return 'unobserved';
+    const matches=id=>([at,key,stamp])=>key===id&&Number.isFinite(at)&&at>=time&&Math.abs(stamp-time)<=50;
+    const submitted=from.callsOut.filter(matches(to.id));
+    if(!submitted.length)return 'notSubmitted';
+    const incoming=to.callsIn.filter(matches(from.id));
+    if(!incoming.length)return submitted.some(s=>s[3])?'noRawDirect':'noRawIndirect';
+    return incoming.some(([at,,stamp])=>at-stamp<=1000&&at<=end+1000)?'unconfirmed':'late';
+  }
   function classify(sample,id,time,counts){
     if(!sample?.[2]||time-sample[0]>200){counts.unobserved++;return;}
     const contact=sample[2].find(([key])=>key===id);
@@ -138,10 +152,37 @@ export function summarizeVoyage(rows,start,end) {
       for(const j of own){
         if(!near(j).slice(0,LIMIT).includes(i))continue;
         expected++;
-        if((rows[j].heard??[]).some(([arrival,id,stamp])=>id===row.id&&
+        const sends=(row.callsOut??[]).filter(([at,id,stamp])=>id===rows[j].id&&at>=time&&Math.abs(stamp-time)<=50);
+        const retry=sends[1]?.[0];
+        if(retry!==undefined)copyDelivery.retried++;
+        let first=Infinity;
+        for(const [at,id,stamp]of rows[j].callsIn??[]){
+          if(id===row.id&&at>=time&&Math.abs(stamp-time)<=50&&Number.isFinite(at)){
+            first=Math.min(first,at);
+            maxRawAgeMs=Math.max(maxRawAgeMs??0,at-stamp);
+          }
+        }
+        const matches=(rows[j].heard??[]).filter(([arrival,id,stamp])=>id===row.id&&
           Number.isFinite(arrival)&&arrival>=time&&arrival<=end+1000&&
-          Number.isFinite(stamp)&&Math.abs(stamp-time)<=50))delivered++;
-        else {
+          Number.isFinite(stamp)&&Math.abs(stamp-time)<=50);
+        const accepted=matches[0];
+        if(accepted){
+          // The two packets carry identical bytes. An arrival after retry
+          // is ambiguous: a delayed original could have arrived first.
+          copyDelivery.duplicateAcceptance+=matches.length-1;
+          if(!Number.isFinite(first)||!sends.length)copyDelivery.unknown++;
+          else if(retry!==undefined&&first>=retry)copyDelivery.afterRetryOnly++;
+          else copyDelivery.beforeRetry++;
+          delivered++;
+          maxCallAgeMs=Math.max(maxCallAgeMs??0,accepted[0]-accepted[2]);
+        } else {
+          const where=whereMissed(row,rows[j],time);
+          missingCalls[where]++;
+          if(retry!==undefined&&first===Infinity)copyDelivery.bothMissing++;
+          if(where==='unconfirmed'){
+            const why=rows[j].rejected?.find(([id,stamp])=>id===row.id&&Math.abs(stamp-time)<=50)?.[2];
+            refused[Object.hasOwn(refused,why)?why:'unknown']++;
+          }
           classify(row.targets?.find(([t])=>t===time),rows[j].id,time,missedHorns.sender);
           classify(latest(snapshots[j],time),row.id,time,missedHorns.receiver);
         }
@@ -157,7 +198,7 @@ export function summarizeVoyage(rows,start,end) {
     activeNodes,meanHz:rows.length?+(sent*1000/durationMs/rows.length).toFixed(3):null,
     durationMs,sampleCount,minSamples:Number.isFinite(minSamples)?minSamples:0,missingSampleNodes,invalid,
     hello:{observed:hellos.length,missing:rows.length-hellos.length,p95Ms:p95(hellos)},
-    mutual:m,oneWay:finish(oneWay),all:finish(all),signals,missedHorns,absent,paths,reverse,expectedDirect,
+    mutual:m,oneWay:finish(oneWay),all:finish(all),signals,missedHorns,missingCalls,refused,maxCallAgeMs,maxRawAgeMs,copyDelivery,absent,paths,reverse,expectedDirect,
     missingOnIndirectPct:pct(paths.pending+paths.disconnected+paths.expiredHello,m.expected-m.delivered),
   };
 }

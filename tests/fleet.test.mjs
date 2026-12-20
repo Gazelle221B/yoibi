@@ -399,6 +399,72 @@ test('next night preserves earned bonus and sea membership while removing old li
   await until(()=>a.fleet.stats().links&&b.fleet.stats().links);
 });
 
+test('the next position tick can recover a lost signed horn without signing it again',async t=>{
+  const {a,b,step,advance}=await harness(t);
+  const calls=[];
+  const original=a.link.node.sendMessage;
+  a.link.node.sendMessage=(to,bytes,delivery,room)=>{
+    if(bytes[0]===CONTROL&&control({bytes})[0]==='signal'){
+      calls.push({bytes:bytes.slice(),delivery});
+      if(calls.length===1)return;
+    }
+    original(to,bytes,delivery,room);
+  };
+  const at=Date.now();
+  a.fleet.signal(2);
+  await until(()=>calls.length===1);
+  assert.equal(b.signals.length,0);
+  advance(249);a.update();
+  assert.equal(calls.length,1);
+  step(1);
+  await until(()=>b.signals.length===1);
+  assert.equal(b.signals[0].signedAt,at);
+  assert.equal(b.signals[0].kind,2);
+  step(250);step(250);step(250);
+  assert.equal(calls.length,2);
+  assert.deepEqual(calls[1],calls[0]);
+  assert.equal(calls[0].delivery,DELIVERY_RELIABLE);
+  assert.equal(b.fleet.stats().links,0);
+});
+test('an already delivered copy never creates a second sound or fills the verifier',async t=>{
+  const {a,b,packets,step}=await harness(t);
+  const fromA=()=>packets.filter(p=>p.from===a.id&&p.bytes[0]===CONTROL&&control(p)[0]==='signal');
+  a.fleet.signal(4);b.fleet.signal(3);
+  await until(()=>a.fleet.stats().links===1&&b.fleet.stats().links===1);
+  const first=fromA()[0].bytes;
+  for(let i=0;i<16;i++)b.emit(EVENT_RAW,a.id,first);
+  assert.equal(b.fleet.stats().overflow,0);
+  step(250);step(250);
+  assert.equal(fromA().length,2);
+  assert.deepEqual(fromA()[1].bytes,first);
+  assert.deepEqual([a.signals.length,b.signals.length],[1,1]);
+  assert.deepEqual([a.fleet.stats().bonus,b.fleet.stats().bonus],[0,0]);
+  a.fleet.signal(2);
+  await until(()=>b.signals.length===2);
+  assert.equal(b.signals[1].kind,2);
+});
+test('the retry cannot outlive a contact, chart, or original deadline',async t=>{
+  const {a,b,packets,step}=await harness(t);
+  const sent=()=>packets.filter(p=>p.from===a.id&&p.bytes[0]===CONTROL&&control(p)[0]==='signal').length;
+  a.fleet.signal(1);
+  await until(()=>b.signals.length===1);
+  step(1001);
+  assert.equal(sent(),1);
+  a.fleet.signal(1);
+  await until(()=>b.signals.length===2);
+  a.emit(EVENT_PEER_DISCONNECTED,b.id);
+  step(250);
+  assert.equal(sent(),2);
+  a.emit(EVENT_AOI_NODES,'',json([{id:b.id,x:150,z:0}]));
+  step(250);
+  await until(()=>{if(a.fleet.ships().length)return true;step(250);return false;});
+  a.fleet.signal(1);
+  await until(()=>sent()===3);
+  a.fleet.nextNight(seed+1);
+  step(250);
+  assert.equal(sent(),3);
+});
+
 test('rank 13 stays warm without responding, earning or preserving a link', async t => {
   const { a, b, packets, advance } = await harness(t);
   a.fleet.signal(); b.fleet.signal();

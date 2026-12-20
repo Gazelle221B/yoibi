@@ -115,6 +115,54 @@ test('each missing observation has one primary cause and a sender-side cross che
   assert.deepEqual(s.reverse,{unobserved:0,notSelected:1,unverified:1,verified:1});
   assert.equal(Object.values(s.paths).reduce((a,b)=>a+b),s.mutual.expected-s.mutual.delivered);
 });
+test('an SDK send or a raw signal alone never counts as a verified horn',()=>{
+  const rows=pair();
+  rows[1].heard=[];
+  const missing=()=>{
+    const s=summarizeVoyage(rows,0,1000);
+    assert.equal(s.signals.delivered,1);
+    assert.equal(Object.values(s.missingCalls).reduce((a,b)=>a+b),1);
+    return Object.keys(s.missingCalls).find(k=>s.missingCalls[k]===1);
+  };
+  assert.equal(missing(),'unobserved');
+  rows[0].callsOut=[[510,'b',100,true]];
+  rows[1].callsIn=[];
+  assert.equal(missing(),'notSubmitted');
+  rows[0].callsOut.push([502,'b',500,false]);
+  assert.equal(missing(),'noRawIndirect');
+  rows[0].callsOut.push([700,'b',500,true]);
+  assert.equal(missing(),'noRawDirect');
+  rows[1].callsIn=[[1510,'a',500]];
+  assert.equal(missing(),'late');
+  rows[1].callsIn.push([605,'a',500]);
+  assert.equal(missing(),'unconfirmed');
+  rows[1].rejected=[['other',500,'expired'],['a',500,'rank']];
+  const s=summarizeVoyage(rows,0,1000);
+  assert.equal(s.refused.rank,1);
+  assert.equal(s.refused.expired,0);
+  assert.equal(s.maxCallAgeMs,50);
+  assert.equal(s.maxRawAgeMs,1010);
+  rows[1].rejected=[['a',500,'not-a-reason']];
+  assert.equal(summarizeVoyage(rows,0,1000).refused.unknown,1);
+});
+test('identical copies have one destination, first observation separates the two cases',()=>{
+  const rows=pair(140);
+  rows[0].callsOut=[[500,'b',500,true],[810,'b',500,true]];
+  rows[1].callsOut=[[500,'a',500,false],[800,'a',500,false]];
+  rows[0].callsIn=[[803,'b',500]];
+  rows[1].callsIn=[[502,'a',500],[815,'a',500]];
+  rows[0].heard=[[804,'b',500]];
+  const s=summarizeVoyage(rows,0,1000);
+  assert.deepEqual(s.copyDelivery,{beforeRetry:1,afterRetryOnly:1,unknown:0,retried:2,bothMissing:0,duplicateAcceptance:0});
+  rows[1].heard.push([816,'a',500]);
+  const twice=summarizeVoyage(rows,0,1000);
+  assert.equal(twice.signals.delivered,2);
+  assert.equal(twice.copyDelivery.duplicateAcceptance,1);
+  rows[0].callsIn=[];rows[0].heard=[];
+  const missing=summarizeVoyage(rows,0,1000);
+  assert.equal(missing.copyDelivery.bothMissing,1);
+  assert.equal(missing.signals.delivered,1);
+});
 test('missed horns separate stale sender selection from receiver readiness',()=>{
   const rows=pair();
   rows[0].targets=[[500,[],[]]];
