@@ -115,3 +115,15 @@ test('each missing observation has one primary cause and a sender-side cross che
   assert.deepEqual(s.reverse,{unobserved:0,notSelected:1,unverified:1,verified:1});
   assert.equal(Object.values(s.paths).reduce((a,b)=>a+b),s.mutual.expected-s.mutual.delivered);
 });
+test('missed horns separate stale sender selection from receiver readiness',()=>{
+  const rows=pair();
+  rows[0].targets=[[500,[],[]]];
+  rows[1].targets=[[500,[['a',100]],[['a',true]]]];
+  rows[0].samples[5].push([['b',false]]);
+  rows[1].samples[5].push([['a',true]]);
+  for(const r of rows)r.heard=[];
+  const s=summarizeVoyage(rows,0,1000);
+  assert.equal(s.signals.delivered,0);
+  assert.deepEqual(s.missedHorns.sender,{unobserved:0,outside:1,unverified:0,noPosition:0,ready:1});
+  assert.deepEqual(s.missedHorns.receiver,{unobserved:0,outside:0,unverified:1,noPosition:0,ready:1});
+});

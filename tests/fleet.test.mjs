@@ -367,3 +367,89 @@ test('next night preserves earned bonus and sea membership while removing old li
   a.fleet.signal();b.fleet.signal();
   await until(()=>a.fleet.stats().links&&b.fleet.stats().links);
 });
+
+test('rank 13 stays warm without responding, earning or preserving a link', async t => {
+  const { a, b, packets, advance } = await harness(t);
+  a.fleet.signal(); b.fleet.signal();
+  await until(() => a.fleet.stats().links && b.fleet.stats().links);
+  const group = Array.from({ length: 12 }, (_, i) => ({ id: 'c' + i, x: 51 + i, z: 0 }));
+  group.push({ id: b.id, x: 150, z: 0 });
+  advance(250);
+  a.emit(EVENT_AOI_NODES, '', json(group));
+  assert.equal(a.fleet.stats().aoi, 12);
+  assert.equal(a.fleet.stats().retained, 13);
+  assert.equal(a.fleet.stats().links, 0);
+  assert.equal(a.fleet.ships().length, 0);
+  const n = packets.length;
+  a.fleet.signal(4); b.fleet.signal(4);
+  b.update();
+  await delay(35);
+  assert.equal(a.signals.length, 1);
+  assert.equal(b.signals.length, 1);
+  assert.ok(!packets.slice(n).some(p => p.to === b.id && p.bytes[0] === CONTROL));
+  advance(250);
+  a.emit(EVENT_AOI_NODES, '', json(group.slice(1)));
+  assert.equal(a.fleet.contacts().length, 12);
+  assert.equal(a.fleet.ships()[0]?.id, b.id);
+  assert.equal(a.fleet.stats().links, 0);
+  a.fleet.signal(2);
+  await until(() => b.signals.length === 2);
+  assert.equal(b.signals.at(-1).kind, 2);
+  assert.equal(a.fleet.stats().bonus, 0);
+});
+
+test('verified horn before state survives a newer hello, delivers once and preserves its timestamp', async t => {
+  const { a, b, advance } = await harness(t);
+  advance(3100);
+  const now = Date.now();
+  const call = await signEvent(b.identity, ['signal', seed, a.id, now, 3, 150, 0]);
+  const hello = await signEvent(b.identity, ['hello', seed, a.id, now+1, 0]);
+  a.emit(EVENT_RAW, b.id, hello);
+  a.emit(EVENT_RAW, b.id, call);
+  await until(() => a.fleet.stats().held === 1);
+  assert.equal(a.signals.length, 0);
+  advance(750);
+  a.emit(EVENT_RAW, b.id, encodeShip(b.state, seed, Date.now()));
+  assert.equal(a.signals[0]?.kind, 3);
+  assert.equal(a.signals[0]?.signedAt, now);
+  a.emit(EVENT_RAW, b.id, call);
+  advance(250);
+  a.emit(EVENT_RAW, b.id, encodeShip(b.state, seed, Date.now()));
+  await delay(20);
+  assert.equal(a.signals.length, 1);
+});
+
+test('pending outbound and received horns expire in one second, even if the state returns', async t => {
+  const { a, b, packets, advance } = await harness(t);
+  advance(3100);
+  const now = Date.now(), n = packets.length;
+  a.fleet.signal(2);
+  a.emit(EVENT_RAW, b.id, await signEvent(b.identity, ['signal', seed, a.id, now, 1, 150, 0]));
+  await until(() => a.fleet.stats().held === 2);
+  advance(1001);
+  a.emit(EVENT_RAW, b.id, encodeShip(b.state, seed, Date.now()));
+  await delay(20);
+  assert.equal(a.fleet.stats().expired, 2);
+  assert.equal(a.signals.length + b.signals.length, 0);
+  assert.equal(packets.length, n);
+  assert.equal(a.fleet.stats().links, 0);
+});
+
+test('a held outbound horn signs the original time when state resumes, and never crosses a disconnect', async t => {
+  const { a, b, packets, advance } = await harness(t);
+  advance(3200);
+  const now = Date.now();
+  a.fleet.signal(3);
+  advance(460);
+  a.emit(EVENT_RAW, b.id, encodeShip(b.state, seed, Date.now()));
+  await until(() => packets.some(p => p.from === a.id && p.bytes[0] === CONTROL && control(p)[0] === 'signal'));
+  const sent = packets.filter(p => p.from === a.id && p.bytes[0] === CONTROL && control(p)[0] === 'signal');
+  assert.equal(sent.length, 1);
+  assert.equal(control(sent[0])[3], now);
+  advance(3200);
+  a.fleet.signal();
+  a.emit(EVENT_PEER_DISCONNECTED, b.id);
+  a.emit(EVENT_RAW, b.id, encodeShip(b.state, seed, Date.now()+5));
+  await delay(30);
+  assert.equal(packets.filter(p => p.from === a.id && p.bytes[0] === CONTROL && control(p)[0] === 'signal').length, 1);
+});

@@ -1,0 +1,83 @@
+{
+  "layout": "split8x4",
+  "stagesRequested": [
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64
+  ],
+  "mode": "voyage",
+  "hopCount": 2,
+  "framesPerPage": 4,
+  "started": "2026-12-20T20:30:34.194Z",
+  "cap": 30,
+  "aoiMeters": 480,
+  "tickMs": 250,
+  "bytes": 32,
+  "warmupMs": 12000,
+  "durationMs": 12000,
+  "peakWorkingSetMiB": 414,
+  "stages": [],
+  "errors": [],
+  "gapMeters": 190,
+  "orbitMeters": 20,
+  "sampleMs": 100,
+  "selection": 12,
+  "signalsPerNode": 1,
+  "baseline": [
+    1.64
+  ],
+  "sampler": "chrome-process-info-windows-rss",
+  "memoryLimits": {
+    "maxWorkingSetMiB": 10624,
+    "minFreeMiB": 32768
+  },
+  "resources": [
+    {
+      "at": 1797798639595,
+      "rssMiB": 157,
+      "freeMiB": 97510,
+      "processes": 0,
+      "chromeCores": null,
+      "chromeCoresByType": null,
+      "systemBusyPct": null
+    },
+    {
+      "at": 1797798639990,
+      "rssMiB": 355,
+      "freeMiB": 97402,
+      "processes": 4,
+      "chromeCores": 0,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0,
+        "network": 0,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 13.1
+    },
+    {
+      "at": 1797798640091,
+      "rssMiB": 414,
+      "freeMiB": 97336,
+      "processes": 4,
+      "chromeCores": 4.74,
+      "chromeCoresByType": {
+        "browser": 3.64,
+        "renderer": 0,
+        "network": 0.24,
+        "gpu": 0.8,
+        "other": 0.06
+      },
+      "systemBusyPct": 31.3
+    }
+  ],
+  "chrome": "159.0.8154.112",
+  "mistlib": {},
+  "failure": "Inconsistent vessel configuration"
+}

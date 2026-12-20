@@ -120,6 +120,16 @@ export function summarizeVoyage(rows,start,end) {
     if(!count)missingSampleNodes++;
     if(count&&received)activeNodes++;
   }
+  const buckets=()=>({unobserved:0,outside:0,unverified:0,noPosition:0,ready:0});
+  const missedHorns={sender:buckets(),receiver:buckets()};
+  function classify(sample,id,time,counts){
+    if(!sample?.[2]||time-sample[0]>200){counts.unobserved++;return;}
+    const contact=sample[2].find(([key])=>key===id);
+    if(!contact)counts.outside++;
+    else if(!contact[1])counts.unverified++;
+    else if(!sample[1].some(([key])=>key===id))counts.noPosition++;
+    else counts.ready++;
+  }
   let expected=0,delivered=0;
   for(const [i,row]of rows.entries()){
     const stamps=[...new Set((row.signals??[]).filter(t=>Number.isFinite(t)&&t>=start&&t<end))];
@@ -131,6 +141,10 @@ export function summarizeVoyage(rows,start,end) {
         if((rows[j].heard??[]).some(([arrival,id,stamp])=>id===row.id&&
           Number.isFinite(arrival)&&arrival>=time&&arrival<=end+1000&&
           Number.isFinite(stamp)&&Math.abs(stamp-time)<=50))delivered++;
+        else {
+          classify(row.targets?.find(([t])=>t===time),rows[j].id,time,missedHorns.sender);
+          classify(latest(snapshots[j],time),row.id,time,missedHorns.receiver);
+        }
       }
     }
   }
@@ -143,7 +157,7 @@ export function summarizeVoyage(rows,start,end) {
     activeNodes,meanHz:rows.length?+(sent*1000/durationMs/rows.length).toFixed(3):null,
     durationMs,sampleCount,minSamples:Number.isFinite(minSamples)?minSamples:0,missingSampleNodes,invalid,
     hello:{observed:hellos.length,missing:rows.length-hellos.length,p95Ms:p95(hellos)},
-    mutual:m,oneWay:finish(oneWay),all:finish(all),signals,absent,paths,reverse,expectedDirect,
+    mutual:m,oneWay:finish(oneWay),all:finish(all),signals,missedHorns,absent,paths,reverse,expectedDirect,
     missingOnIndirectPct:pct(paths.pending+paths.disconnected+paths.expiredHello,m.expected-m.delivered),
   };
 }

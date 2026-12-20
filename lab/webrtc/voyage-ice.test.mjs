@@ -124,3 +124,15 @@ test('observed non-loopback destination closes the native connection immediately
   assert.ok(!JSON.stringify(report).includes('192.0.2.5'));
  }finally{audit.close();globalThis.RTCPeerConnection=original;}
 });
+test('unavailable ICE endpoints get exactly one anonymous reason each',()=>{
+  const closed={...conn('a','b'),connected:false};
+  const local={...conn('a','b'),local:end(false)};
+  const remote=conn('a','b',end(false));
+  const mirror=conn('x','y',end(false,4,'prflx'));
+  const a=conn('g','h',end(false,5,'prflx')),b=conn('h','g');
+  const summary=summarizeIce([report([closed,local,remote,mirror,a]),report([b])]);
+  assert.deepEqual(summary.unavailable,{closed:1,local:1,remote:1,mirror:1,ports:1});
+  assert.equal(summary.direct,1);
+  assert.equal(summary.missing,5);
+  assert.equal(summary.passed,false);
+});

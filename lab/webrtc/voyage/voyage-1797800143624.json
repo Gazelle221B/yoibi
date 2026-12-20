@@ -1,0 +1,37 @@
+{
+  "layout": "split8x4",
+  "stagesRequested": [
+    8,
+    16,
+    24
+  ],
+  "mode": "voyage16",
+  "hopCount": null,
+  "framesPerPage": 4,
+  "started": "2026-12-20T20:55:43.624Z",
+  "cap": null,
+  "aoiMeters": 480,
+  "tickMs": 250,
+  "bytes": 32,
+  "warmupMs": 24000,
+  "durationMs": 12000,
+  "peakWorkingSetMiB": 0,
+  "stages": [],
+  "errors": [],
+  "gapMeters": 190,
+  "orbitMeters": 20,
+  "sampleMs": 100,
+  "selection": 12,
+  "signalsPerNode": 1,
+  "gate": "mutual95-age500-signals100-ice100",
+  "keep": 12,
+  "baseline": [
+    26.1,
+    18.97,
+    20.08,
+    19.51,
+    14.32,
+    14.73
+  ],
+  "failure": "Busy machine before launch"
+}

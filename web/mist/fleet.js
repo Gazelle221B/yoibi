@@ -9,7 +9,8 @@ import {
   position, seaRoom, signEvent, u32, validShip, validTide, verifyEvent,
 } from './fleet-protocol.js';
 
-const LIMIT = 12, RANGE = 480, LEASE = 12000, BONUS = 50;
+const LIMIT = 12, KEEP = 16, RANGE = 480, LEASE = 12000, BONUS = 50;
+const HOLD = 1000;
 const decoder = new TextDecoder();
 const active = new WeakSet();
 
@@ -39,7 +40,8 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
   if (!Number.isFinite(aoiRange) || !node.setConfig({ aoiRange: RANGE })) throw new Error('海域のAOI設定に失敗しました');
   active.add(node);
   const identity = { sea, room, id, seed, signer: book.signer };
-  const peers = new Map(), seen = new Map();
+  const peers = new Map(), seen = new Map(), heard = new Map();
+  let overflow = 0, held = 0, expired = 0;
   let epoch = 0;
   let local, closed = false, ready = false, off, lastSend = -Infinity;
   let lastSignal = -Infinity, hint = 0, txBytes = 0, rxBytes = 0, bonus = 0;
@@ -64,18 +66,19 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
   }
 
   // Serialise signing per destination so reliable events retain causal order.
-  function event(p, type, args = []) {
-    p.stamp = Math.max(Date.now(), p.stamp + 1);
+  function event(p, type, args = [], at = Math.max(Date.now(), p.stamp + 1)) {
+    p.stamp = Math.max(at, p.stamp);
     const version = epoch;
     const signing = { ...identity };
-    const message = [type, seed, p.id, p.stamp, ...args];
+    const message = [type, seed, p.id, at, ...args];
     p.out = p.out.then(async () => {
       if (!current(p) || epoch !== version) return;
       const bytes = await signEvent(signing, message);
-      if (epoch !== version) return;
+      if (epoch !== version || (type === 'signal' && Date.now() - at > HOLD)) return;
+      if ((type === 'bank' || type === 'ack') && !p.visible) return;
       return send(p, bytes, DELIVERY_RELIABLE);
     }).catch(report);
-    return p.stamp;
+    return at;
   }
 
   function unlink(p) {
@@ -93,8 +96,37 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     return true;
   }
 
+  // Keep four additional leases warm at the edge of the nearest twelve.
+  // Only the visible twelve may form links, appear on deck or earn points.
+  function rank(now) {
+    const candidates = Array.from(peers.values());
+    if (candidates.length > LIMIT) {
+      for (const p of candidates) {
+        const best = p.ship && now - p.ship.received < TTL && p.expires > now ? p.ship : p.aoi;
+        p.distance = distance(local, best);
+      }
+      candidates.sort((a,b) => a.distance - b.distance || a.id.localeCompare(b.id));
+    }
+    for (let i = 0; i < candidates.length; i++) {
+      const p = candidates[i], visible = i < LIMIT;
+      if (visible === p.visible) continue;
+      if (!visible) unlink(p);
+      p.visible = visible;
+      // Signed calls have their own one-second delivery deadline. Preserve
+      // the rank at the original call time even if a newer hello overtakes it.
+      if (p.changes.at(-1)?.[0] === now) p.changes.pop();
+      p.changes.push([now, visible]);
+      while (p.changes.length > 2 && p.changes[1][0] < now - HOLD) p.changes.shift();
+      if (p.changes.length > 32) p.changes.shift();
+    }
+  }
+
+  function visibleAt(p, at) {
+    return p.changes.findLast(([time]) => time <= at)?.[1] === true;
+  }
+
   function connect(p, now) {
-    if (!fresh(p, now)) return;
+    if (!p.visible || !fresh(p, now)) return;
     const { mine, theirs } = p;
     if (!mine || !theirs || Math.abs(mine.at - theirs.at) > WINDOW ||
         distance(mine, theirs) > NEAR) return;
@@ -149,7 +181,33 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     p.banked = voyages;
     p.loaded = p.arrival = undefined;
     event(p, 'ack', args);
-    p.out.then(sent => { if (sent && current(p)) award(); });
+    p.out.then(sent => { if (sent && current(p) && p.visible) award(); });
+  }
+
+  function deliver(p, now) {
+    if (p.call && now - p.call.at > HOLD) { p.call = undefined; expired++; }
+    if (p.waiting && now - p.waiting.at > HOLD) { p.waiting = undefined; expired++; }
+    if ((!p.call && !p.waiting) || !fresh(p, now)) return;
+    if (p.call) {
+      const { kind, x, z, at } = p.call;
+      p.call = undefined;
+      event(p, 'signal', [kind, x, z], at);
+      if (p.visible) {
+        p.mine = { at, x, z };
+        connect(p, now);
+      }
+    }
+    if (p.waiting) {
+      const msg = p.waiting;
+      p.waiting = undefined;
+      const [kind, x, z] = msg.args;
+      if (p.did !== msg.did || !follows(p.ship, { x, z }, now)) return;
+      if (p.visible) {
+        p.theirs = { x, z, at: msg.at };
+        connect(p, now);
+      }
+      onSignal({ ...present(p, now), kind, signedAt: msg.at });
+    }
   }
 
   async function receive(p, bytes) {
@@ -157,8 +215,17 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     const version = epoch;
     const msg = await verifyEvent({ ...identity }, p.id, bytes, Date.now());
     const now = Date.now();
-    if (epoch !== version || !msg || !current(p) || msg.did === book.did || msg.at <= (seen.get(p.id) ?? 0) ||
+    if (epoch !== version || !msg || !current(p) || msg.did === book.did ||
         (p.did && p.did !== msg.did) || now - msg.at > WINDOW) return;
+    if (msg.type === 'signal') {
+      if (now - msg.at > HOLD || msg.at - (heard.get(p.id) ?? 0) < 250 || !visibleAt(p, msg.at)) return;
+      heard.set(p.id, msg.at);
+      p.waiting = msg;
+      if (!fresh(p, now)) held++;
+      deliver(p, now);
+      return;
+    }
+    if (msg.at <= (seen.get(p.id) ?? 0)) return;
     if (msg.type === 'hello') {
       for (const other of peers.values()) {
         if (other !== p && other.did === msg.did && other.expires > now) return;
@@ -170,16 +237,9 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       seen.set(p.id, msg.at);
       return;
     }
-    if (!fresh(p, now)) return;
+    if (!p.visible || !fresh(p, now)) return;
     seen.set(p.id, msg.at);
-    if (msg.type === 'signal') {
-      const [kind, x, z] = msg.args;
-      if (!follows(p.ship, { x, z }, now) || msg.at - p.lastSignal < 250) return;
-      p.lastSignal = msg.at;
-      p.theirs = { x, z, at: msg.at };
-      connect(p, now);
-      onSignal({ ...present(p, now), kind, signedAt: msg.at });
-    } else receipt(p, msg.type, msg.args, now);
+    receipt(p, msg.type, msg.args, now);
   }
 
   function raw(p, bytes) {
@@ -193,8 +253,11 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       p.lastState = ship.at;
       p.ship = { ...ship, received: now };
       if (ship.cargo && Math.hypot(ship.x, ship.z) >= PORT - 0.04) p.loaded = p.ship;
-      if (fresh(p, now)) confirmArrival(p, now);
-    } else if (bytes[0] === CONTROL && bytes.length <= 1024 && p.queued < 8) {
+      if (peers.size > LIMIT) rank(now);
+      deliver(p, now);
+      if (p.visible && fresh(p, now)) confirmArrival(p, now);
+    } else if (bytes[0] === CONTROL && bytes.length <= 1024) {
+      if (p.queued >= 8) { overflow++; return; }
       p.queued++;
       p.in = p.in.then(() => receive(p, bytes)).catch(report).finally(() => p.queued--);
     }
@@ -210,22 +273,26 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     const near = list.filter(n => typeof n?.id === 'string' && n.id !== id &&
       /^[A-Za-z0-9_-]{1,128}$/.test(n.id) && position(n) && distance(local, n) <= RANGE)
       .sort((a, b) => distance(local, a) - distance(local, b) || a.id.localeCompare(b.id))
-      .slice(0, LIMIT);
+      .slice(0, KEEP);
     const ids = new Set(near.map(n => n.id));
     for (const key of peers.keys()) if (!ids.has(key)) peers.delete(key);
-    for (const key of ids) {
+    for (const n of near) {
+      const key = n.id;
       if (!peers.has(key)) peers.set(key, {
-        id: key, tag: soundTag(key), stamp: 0, lastState: 0, lastSignal: 0, expires: 0,
+        id: key, tag: soundTag(key), stamp: 0, lastState: 0, expires: 0, changes: [],
         hello: -Infinity, banked: 0, in: Promise.resolve(), out: Promise.resolve(), queued: 0,
       });
+      peers.get(key).aoi = { x: n.x, z: n.z };
     }
+    rank(Date.now());
   }
 
   function handle(type, from, bytes) {
     if (!ready || closed) return;
     if (type === EVENT_AOI_NODES) select(bytes);
-    else if (type === EVENT_AOI_LEFT || type === EVENT_PEER_DISCONNECTED) peers.delete(from);
-    else if ([EVENT_ALL_CONNECTIONS_LOST, EVENT_ROOM_LEFT, EVENT_ROOM_JOIN_FAILED].includes(type)) {
+    else if (type === EVENT_AOI_LEFT || type === EVENT_PEER_DISCONNECTED) {
+      if (peers.delete(from)) rank(Date.now());
+    } else if ([EVENT_ALL_CONNECTIONS_LOST, EVENT_ROOM_LEFT, EVENT_ROOM_JOIN_FAILED].includes(type)) {
       peers.clear();
       report('船団との通信が途切れました');
     } else if (type === EVENT_RAW && peers.has(from)) raw(peers.get(from), bytes);
@@ -237,6 +304,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     const now = Date.now();
     const before = local;
     local = { ...state, tide: state.tide ?? state.voyages };
+    if (peers.size > LIMIT && now - lastSend >= 250) rank(now);
     const tideChanged = before?.tide !== local.tide;
     if (tideChanged) for (const p of peers.values()) {
       p.hello = now; event(p, 'hello', [local.tide]);
@@ -245,7 +313,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
         Math.hypot(state.x, state.z) <= PORT &&
         state.voyages === before.voyages + 1 && state.score === before.score + BOUNTY[before.cargo]) {
       for (const p of peers.values()) {
-        if (!fresh(p, now) || !p.pair) continue;
+        if (!p.visible || !fresh(p, now) || !p.pair) continue;
         const args = [...p.pair, state.voyages, state.score, before.cargo, state.x, state.z];
         p.pending = { at: now, args };
         event(p, 'bank', args);
@@ -254,11 +322,13 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     if (now - lastSend < 250) return;
     lastSend = now;
     for (const [key, at] of seen) if (now - at > WINDOW) seen.delete(key);
+    for (const [key, at] of heard) if (now - at > HOLD) heard.delete(key);
     try { node.updatePosition(state.x, 0, state.z, room); } catch (error) { report(error); }
     const bytes = encodeShip(state, seed, now, now - lastSignal < 1000 ? hint : 0);
     for (const p of peers.values()) {
-      fresh(p, now);
-      if (now - p.hello >= (p.expires > now ? 4000 : 1000)) {
+      const streaming = fresh(p, now) && now - p.ship.received <= HOLD;
+      deliver(p, now);
+      if (now - p.hello >= (streaming ? 4000 : 500)) {
         p.hello = now;
         event(p, 'hello', [local.tide]);
       }
@@ -274,27 +344,28 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     hint = kind;
     const { x, z } = local;
     for (const p of peers.values()) {
-      if (!fresh(p, now)) continue;
-      const at = event(p, 'signal', [kind, x, z]);
-      p.mine = { at, x, z };
-      connect(p, now);
+      if (!p.visible) continue;
+      p.call = { kind, x, z, at: now };
+      if (!fresh(p, now)) held++;
+      deliver(p, now);
     }
   }
 
   function ships() {
     const now = Date.now();
-    return Array.from(peers.values()).filter(p => fresh(p, now)).map(p => present(p, now));
+    return Array.from(peers.values()).filter(p => p.visible && fresh(p, now)).map(p => present(p, now));
   }
 
   // Snapshot the selection and verification stages separately from ships()
   // so an empty sea can be distinguished from a pending signed greeting.
   function contacts() {
     const now = Date.now();
-    return Array.from(peers.values(), p => [p.id, p.expires > now]);
+    return Array.from(peers.values()).filter(p => p.visible).map(p => [p.id, p.expires > now]);
   }
   function stats() {
     const list = ships();
-    return { peers: list.length, links: list.filter(s => s.linked).length, bonus, txBytes, rxBytes, aoi: peers.size, firstVerifiedAt };
+    return { peers: list.length, links: list.filter(s => s.linked).length, bonus, txBytes, rxBytes, aoi: Math.min(LIMIT, peers.size),
+      retained: peers.size, keep: KEEP, held, expired, overflow, firstVerifiedAt };
   }
 
   // Keep the sea room and earned points, but discard every previous-night
@@ -304,7 +375,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     epoch++;
     seed = newSeed;
     identity.seed = newSeed;
-    peers.clear(); seen.clear(); local = undefined; firstVerifiedAt = 0;
+    peers.clear(); seen.clear(); heard.clear(); local = undefined; firstVerifiedAt = 0;
     lastSend = lastSignal = -Infinity; hint = 0; lastError = undefined;
     return true;
   }
@@ -315,6 +386,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     off?.();
     peers.clear();
     seen.clear();
+    heard.clear();
     active.delete(node);
     if (node.isRoomJoined(room)) node.leaveRoom(room);
     if (node.isRoomJoined(link.room) && node.getConfig().aoiRange === RANGE) node.setConfig({ aoiRange });

@@ -21,7 +21,7 @@ const audit = installIceAudit(c => {
   c.addEventListener('close', () => channels.delete(c));
 });
 let vessel, joinedAt, sail, observation, signal, maxBuffered = 0, warnings = 0;
-const sent = [], samples = [], signals = [], heard = [], timings = [];
+const sent = [], samples = [], signals = [], heard = [], timings = [], targets = [];
 const decoder = new TextDecoder();
 let neighbors = new Set(), nearby = [], ownPeers = 0, ownPackets = 0, malformed = 0;
 const history = new Set(), late = new Map(), raw = new Map(), dropped = [];
@@ -87,24 +87,27 @@ window.start = async ({ index, invite, epoch }) => {
     previous = t;
     for (const c of channels) if (c.readyState === 'open') maxBuffered = Math.max(maxBuffered, c.bufferedAmount);
   }, 100);
-  return { version: await getVersion(), maxConnectionCount, hopCount, aoiRange, connectionMode };
+  return { version: await getVersion(), maxConnectionCount, hopCount, aoiRange, connectionMode, keep:vessel.fleet.stats().keep };
 };
 
 window.horn = time => {
   clearTimeout(signal);
   signal = setTimeout(() => {
-    signals.push(Date.now());
+    const now = Date.now();
+    signals.push(now);
+    targets.push([now, vessel.fleet.ships().map(s => [s.id, now - s.sentAt]), vessel.fleet.contacts()]);
     vessel.fleet.signal(1);
   }, Math.max(0, time - Date.now()));
 };
 
 window.report = async () => {
-  const { firstVerifiedAt, txBytes, rxBytes } = vessel.fleet.stats();
+  const { firstVerifiedAt, txBytes, rxBytes, overflow, held, expired } = vessel.fleet.stats();
   const ice = await audit.report();
   const row = { id: vessel.link.id, sent: sent.slice(), samples: samples.splice(0),
     signals: signals.splice(0), heard: heard.splice(0), timings: timings.splice(0),
     firstSeenMs: firstVerifiedAt ? firstVerifiedAt - joinedAt : null,
     ownPeers,ownPackets,malformed,dropped:dropped.splice(0),
+    overflow,held,expired,targets:targets.splice(0),
     txBytes, rxBytes, warnings, maxBuffered, ice };
   // Retain the last true position until the next update.
   sent.splice(0, Math.max(0, sent.length - 1));

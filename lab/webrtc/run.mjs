@@ -73,7 +73,7 @@ const result = { layout, stagesRequested: stages.filter(n => n <= limit), mode, 
   warmupMs: warmup, durationMs: 12000, peakWorkingSetMiB: 0, stages: [], errors };
 if (voyage) Object.assign(result, { aoiMeters:480, bytes:32, cap:null, hopCount:null,
   gapMeters:190, orbitMeters:20, sampleMs:100, selection:12, signalsPerNode:1,
-  gate:'mutual95-age500-signals100-ice100', keep:12 });
+  gate:'mutual95-age500-signals100-ice100', keep:null });
 const outDir = resolvePath(process.env.LAB_OUT || import.meta.dirname);
 await mkdir(outDir, { recursive: true });
 const file = join(outDir, (voyage ? 'voyage-' : 'run-') + epoch + '.json');
@@ -128,7 +128,8 @@ async function add(index) {
     if (policy && (ready.maxConnectionCount!==policy[0] || ready.hopCount!==policy[1])) throw Error('Overlay variant not applied');
     if (result.mistlib && (result.cap !== ready.maxConnectionCount || result.hopCount !== ready.hopCount ||
       result.mistlib !== ready.version)) throw Error('Inconsistent vessel configuration');
-    Object.assign(result, { connectionMode:ready.connectionMode, mistlib:ready.version, cap:ready.maxConnectionCount, hopCount:ready.hopCount });
+    Object.assign(result, { keep:ready.keep, connectionMode:ready.connectionMode, mistlib:ready.version,
+      cap:ready.maxConnectionCount, hopCount:ready.hopCount });
   } else result.mistlib = ready;
 }
 try {
@@ -182,13 +183,14 @@ try {
         forcedFlush:within.filter(([,type])=>type==='flush').length,
         workerDrops:within.filter(([,type])=>type==='drop').length,
         disconnects:rows.flatMap(r=>r.dropped).filter(([t])=>t>=start&&t<end).length,
+        overflow:sum('overflow'), held:sum('held'), expired:sum('expired'),
         malformed:sum('malformed'), ice, calls, warnings:sum('warnings'),
         totalApplicationTx:sum('txBytes'), totalApplicationRx:sum('rxBytes'),
         maxBuffered:Math.max(...rows.map(r=>r.maxBuffered)), jitterP95Ms:jitter[Math.ceil(.95*jitter.length)-1],
         jitterMaxMs:jitter.at(-1) });
       summary.passed &&= ice.passed && !errors.length && calls===count &&
         summary.signals.expected>0 && summary.signals.delivered===summary.signals.expected &&
-        !summary.malformed && !summary.crewPeers && !summary.crewMessages &&
+        !summary.overflow && !summary.malformed && !summary.crewPeers && !summary.crewMessages &&
         !summary.hello.missing && summary.minSamples >= 100 && summary.meanHz >= 3.6;
     }
     result.stages.push({ count, rampMs: start - ramp - result.warmupMs, start, end,
