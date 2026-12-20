@@ -57,7 +57,9 @@ impl Coast {
     pub fn new(device: &Device, ranges: &[Range<u32>]) -> Self {
         // One LOD per island. Capacity covers any camera or generated chart.
         let count: usize = ranges[ISLANDS]
-            .chunks_exact(3)
+            .as_chunks::<3>()
+            .0
+            .iter()
             .map(|lod| lod.iter().map(Range::len).max().unwrap())
             .sum();
         let buffer = device.create_buffer(&BufferDescriptor {

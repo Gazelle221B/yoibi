@@ -2,7 +2,11 @@ Release packaging
 
 Build and verify the Windows executable and WebGPU dist before packaging.
 Use a release executable compiled without the live-shaders feature.
-The packager copies existing inputs and performs no build or installation.
+The packager copies existing game builds and performs no installation.
+Use -Soundtrack to export a separate listening ZIP with the timed lyrics.
+This option requires FFmpeg and verifies that decoded audio is unchanged.
+Use -TrailerPath /path/to/yoibi.mp4 for the edited game movie. Both optional
+deliverables are included in the same checksum manifest.
 
 From the repository root, run in PowerShell 7 or later.
 

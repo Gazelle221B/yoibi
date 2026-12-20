@@ -1,0 +1,21 @@
+{
+  "joined": true,
+  "reload": {
+    "banks": 1,
+    "seats": [
+      0,
+      1
+    ]
+  },
+  "homeRestored": {
+    "seed": 7391,
+    "dimmed": 1,
+    "unlocks": 1
+  },
+  "vault": {
+    "bytes": 1362,
+    "wrongPasswordPreserved": true,
+    "corruptPreserved": true,
+    "validImport": true
+  }
+}

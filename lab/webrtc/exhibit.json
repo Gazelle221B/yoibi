@@ -2217,6 +2217,7 @@
       "cap": 16,
       "hopCount": 1,
       "signalCopies": 1,
+      "signalDelivery": 0,
       "sources": [
         "voyage-1797801200691.json",
         "voyage-1797802092076.json"

@@ -1,0 +1,4 @@
+NVIDIA GeForce RTX 4070 Ti SUPER  /  Vulkan  1366 x 768
+Resumed at tick 811
+Presented 400 frames, skipped 0, tick 1122, pictures true, audio true, 44.1 kHz・先行 36 ms・途切れ 0・曲 2・声 10/10
+present mode=hidden surface=1366x768 vsync=true samples=160 mean_ms=16.664 hz=60.01 p50_ms=18.097 p95_ms=18.851 p99_ms=20.282 max_ms=20.924

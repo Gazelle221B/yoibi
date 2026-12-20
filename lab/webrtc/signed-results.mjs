@@ -25,7 +25,7 @@ export function qualifies(report,stage) {
     report.layout==='split8x4' && report.framesPerPage===4 && report.keep===16 && report.selection===12 &&
     report.cap===16 && report.hopCount===1 && report.connectionMode==='node_list_aoi_guard' &&
     Number.isFinite(report.baseline?.at(-1)) && report.baseline.at(-1)<=10 &&
-    report.signalsPerNode===1 &&
+    report.signalsPerNode===1 && (report.signalDelivery??0)===0 &&
     report.aoiMeters===480 && report.gapMeters===190 && report.orbitMeters===20 &&
     report.tickMs===250 && report.sampleMs===100 && report.bytes===32 && report.helloDelivery===2 &&
     report.warmupMs===12000 && report.durationMs===12000 && report.errors.length===0 &&
@@ -51,14 +51,14 @@ export function bestPair(reports) {
     // interrupted or failed ramp in the same series breaks the streak.
     if(log.mode!=='voyage'||log.gate!==gate||log.failure==='Busy machine before launch')continue;
     const levels=log.stagesRequested, ships=levels.at(-1);
-    const key=JSON.stringify([levels,log.layout,log.cap,log.hopCount,log.keep,log.helloDelivery,log.signalCopies??1,log.mistlib,log.chrome]);
+    const key=JSON.stringify([levels,log.layout,log.cap,log.hopCount,log.keep,log.helloDelivery,log.signalCopies??1,log.signalDelivery??0,log.mistlib,log.chrome]);
     const complete=!log.failure && log.stages.length===levels.length && levels.length>0 &&
       log.stages.every((s,i)=>s.count===levels[i]&&levels[i]===8*(i+1)&&qualifies(log,s));
     if(!complete){previous.delete(key);continue;}
     const previousRun=previous.get(key);
     if(previousRun && previousRun.file!==log.file && (!best||best.ships<ships)){
       const runs=[previousRun,log];
-      best={ships,stages:levels,cap:log.cap,hopCount:log.hopCount,signalCopies:log.signalCopies??1,
+      best={ships,stages:levels,cap:log.cap,hopCount:log.hopCount,signalCopies:log.signalCopies??1,signalDelivery:log.signalDelivery??0,
         sources:runs.map(r=>r.file),results:runs.map(r=>{
           const s=r.stages.at(-1);
           return {coverage:s.mutual.recallPct,ageP95Ms:s.mutual.ageP95Ms,signals:s.signals.delivered,
@@ -79,6 +79,9 @@ function label(run) {
   if(s.workerDropsTotal||s.forcedFlushTotal)return '書込失敗または強制解放';
   if(!s.ice.passed)return '経路未確認';
   if(s.signals.expected!==s.signals.delivered)return '霧笛欠落';
+  if(s.lanes?.ordered)return '送信元で順序付き配送';
+  if(s.lanes?.unmatched)return '経路の対応が不明';
+  if(s.lanes?.rawMaxMs>=1000)return '霧笛の期限超過';
   if(run.failure)return '途中停止';
   return qualifies(run,s)?'通過':'比較用';
 }
@@ -92,7 +95,7 @@ export function table(reports) {
     const s=run.stages.at(-1);
     lines.push('| '+[
       '['+run.file.slice(7,-5)+']('+run.file+')',
-      run.mode==='voyage-trace'?'診断':run.mode!=='voyage'||run.gate!==gate?'比較':run.signalCopies===2?'再送あり':'再送なし',
+      run.mode==='voyage-unordered'?'順不同':run.mode==='voyage-trace'?'診断':run.mode!=='voyage'||run.gate!==gate?'比較':run.signalCopies===2?'再送あり':'再送なし',
       run.cap?run.cap+' / '+run.hopCount:'—',run.keep??(s?12:'—'),
       s?.count??'—',s?s.mutual.recallPct+'%':'—',
       s?(s.mutual.ageP95Ms===null?'∞':s.mutual.ageP95Ms+' ms'):'—',
@@ -112,7 +115,8 @@ export function trackRecord(reports,record) {
   for(const run of reports){
     if(run.mode!=='voyage'||run.gate!==gate||run.cap!==record.cap||run.hopCount!==record.hopCount||
       run.keep!==source.keep||run.mistlib!==source.mistlib||run.helloDelivery!==source.helloDelivery||
-      run.chrome!==source.chrome||run.layout!==source.layout||(run.signalCopies??1)!==record.signalCopies)continue;
+      run.chrome!==source.chrome||run.layout!==source.layout||(run.signalCopies??1)!==record.signalCopies||
+      (run.signalDelivery??0)!==(record.signalDelivery??0))continue;
     for(const s of run.stages){
       const row=counts.get(s.count)??{ships:s.count,passed:0,tried:0};
       row.tried++;

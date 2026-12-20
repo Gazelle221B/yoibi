@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const root = resolve(process.argv[2] ?? '');
@@ -8,7 +8,13 @@ const { harbour } = await import(pathToFileURL(join(root, 'tools/harbour.mjs')))
 const { WebSocket } = await import(pathToFileURL(join(root, 'node_modules/ws/wrapper.mjs')));
 const app = await harbour();
 try {
-  for (const path of ['/', '/pkg/yoibi_bg.wasm', '/bridge.js', '/companion.html', '/companion.js', '/assets/ship.woff2', '/assets/cinzel.woff2', '/assets/plates/book.mp4']) {
+  const songs=(await readdir(join(root,'dist/assets/songs'))).filter(n=>n.endsWith('.ogg'));
+  assert.equal(songs.length,22,'Expected 12 songs and 10 voice cues');
+  const assets=['/', '/pkg/yoibi_bg.wasm', '/pkg/yoibi.js', '/bridge.js', '/companion.html', '/companion.js',
+    '/assets/ship.woff2', '/assets/cinzel.woff2', '/assets/plates/book.mp4', '/assets/plates/stamp.png',
+    '/assets/plates/inn.png', '/assets/plates/flight.png', '/audio.js','/watch.js','/audio-worklet.js',
+    '/style.css','/mark.svg','/mistlib_wasm_bg.wasm',...songs.map(n=>'/assets/songs/'+n)];
+  for (const path of assets) {
     const response = await fetch(app.origin + path, { method: 'HEAD' });
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get('cross-origin-opener-policy'), 'same-origin');
@@ -16,6 +22,12 @@ try {
     assert.ok(Number(response.headers.get('content-length')) > 0);
   }
   assert.match((await fetch(app.origin + '/pkg/yoibi_bg.wasm', { method: 'HEAD' })).headers.get('content-type'), /application\/wasm/);
+  const rtc=await (await fetch(app.origin+'/webrtc.json')).json();
+  const overlay=await (await fetch(app.origin+'/overlay.json')).json();
+  assert.ok(rtc.record.ships>0 && rtc.voyage.record.ships>0 && overlay.joinProximityScale.length);
+  const part=await fetch(app.origin+'/assets/plates/book.mp4',{headers:{range:'bytes=0-15'}});
+  assert.equal(part.status,206);
+  assert.equal((await part.arrayBuffer()).byteLength,16);
   const relay = new WebSocket(app.origin.replace('http:', 'ws:') + '/relay', { origin: app.origin });
   try {
     await new Promise((yes, no) => { relay.once('open', yes); relay.once('error', no); });
@@ -24,6 +36,6 @@ try {
   } catch (error) { relay.close(); throw error; }
   for (const file of ['docs/third-party.md', 'docs/credits.md', 'README.txt']) assert.ok((await stat(join(root, file))).size);
   const credits = await readFile(join(root, 'docs/credits.md'), 'utf8');
-  assert.ok(credits.trim());
+  assert.match(credits,/MiniMax-Music3/);
   console.log('Extracted web package passed HTTP, COOP/COEP, Wasm MIME, WebSocket and notice checks');
 } finally { await app.close(); }

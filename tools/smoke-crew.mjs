@@ -1,10 +1,15 @@
 // Five independent WebGPU worlds. Test only through player controls and the
 // same UI a crew member gets, using the local relay and real browser WebRTC.
 import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { fixture } from './browser-fixture.mjs';
 const lab=await fixture(),players=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const roleNames=['port','starboard','keeper'];
+const trips=Number(process.env.YOIBI_TRIPS||1);
+assert.ok(Number.isInteger(trips) && trips>=1);
+const report={browser:lab.browser.version(),worlds:5,crew:4,otherShips:1,trips:[]};
 const spawn=async (name,hash='')=>{
   const p=await lab.player(name,{w:960,h:540,q:'workers=2&height=405',hash});
   players.push({...p,name});return p;
@@ -27,7 +32,7 @@ async function until(test,ms,what){
   const start=performance.now();
   do{
     const all=await Promise.all(players.map(p=>p.state()));
-    if (test(all))return;
+    if (test(all))return all;
     await sleep(300);
   }while(performance.now()-start<ms);
   throw Error('Timeout: '+what);
@@ -49,7 +54,8 @@ try{
   const here=(await c.state()).position,there=(await r.state()).position;
   assert.ok(Math.hypot(here[0]-there[0],here[1]-there[1])>=10,'separate berths');
   await c.press('KeyH');await sleep(650);await r.press('KeyH');
-  await until(s=>s.every(v=>v.network.links===1),9000,'mutual signal');
+  const ring=await until(s=>s.every(v=>v.network.links===1),9000,'mutual signal');
+  report.shipsLinked=[ring[0].network.links,ring.at(-1).network.links];
   await status();
   await c.shot('linked');
   async function sameSong(p){
@@ -59,7 +65,9 @@ try{
   }
   await Promise.all([sameSong(c),sameSong(r)]);
   await until(s=>s[0].position[25]&&s.at(-1).position[25],8500,'flotilla chorus');
-  await until(s=>s.slice(0,4).every(v=>v.position[11]===s[0].position[11]&&v.position[11]>=0),8000,'synchronised song');
+  const singers=await until(s=>s.slice(0,4).every(v=>v.position[11]===s[0].position[11]&&v.position[11]>=0),8000,'synchronised song');
+  report.chorus=true;
+  report.crewSong=singers[0].position[11]+1;
   await Promise.all(members.map(m=>m.press('KeyF')));
   await c.press('KeyF');
   const gun=(await Promise.all(members.map(async p=>({p,seat:(await p.state()).network.seat})))).find(a=>a.seat===1).p;
@@ -79,14 +87,18 @@ try{
   const result=await c.state();
   assert.ok(result.network.count>=1);
   await c.press('Escape');
-  for(let turn=1;turn<=Number(process.env.YOIBI_TRIPS||1);turn++){
-    await until(s=>s.every(v=>v.position[8]>=turn&&v.network.count>=turn)&&s.slice(0,4).every(v=>v.network.verified===4),180000,'signed trip '+turn);
-    const a=(await c.state()).position,b=(await r.state()).position;
+  for(let turn=1;turn<=trips;turn++){
+    const arrival=await until(s=>s.every(v=>v.position[8]>=turn&&v.network.count>=turn)&&s.slice(0,4).every(v=>v.network.verified===4),180000,'signed trip '+turn);
+    const a=arrival[0].position,b=arrival.at(-1).position;
     assert.equal(a[20],b[20],'same tide');
     assert.deepEqual(a.slice(23,25),b.slice(23,25),'shared first station');
     const err=Math.hypot(a[21]-b[21],a[22]-b[22]);
     console.log('signed trip',turn,'tide',a[20],'storm distance',err.toFixed(3),'metres');
     assert.ok(err<10,'shared storm at return');
+    report.trips.push({turn,tide:a[20],sameFirstStation:true,stormDifferenceM:+err.toFixed(3),
+      proofs:arrival.slice(0,4).map(s=>s.network.verified),
+      bonuses:[arrival[0].network.bonus,arrival.at(-1).network.bonus],
+      records:arrival.map(s=>s.network.count)});
     await status();
   }
   await gun.press('KeyN');await gun.page.locator('#leave').click();
@@ -96,6 +108,9 @@ try{
   assert.equal(back.position[8],0);
   assert.ok(back.position[15]>=1,'retained crew achievements');
   await status();assert.equal(lab.errors.length,0);
+  report.seatsAfterDeparture=(await c.state()).network.seats.length;
+  report.homePreserved=true;report.errors=lab.errors.length;
+  await writeFile(join(lab.results,'crew-results.json'),JSON.stringify(report,null,2)+'\n');
 } catch(e){
   await status();
   for(const p of players){await p.shot('failure');console.error(p.name,await p.page.locator('#notice').textContent());}

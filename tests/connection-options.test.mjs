@@ -1,7 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { iceServersFromForm, checkedIceServers } from '../web/mist/connection-options.js';
+import { iceServersFromForm, checkedIceServers, bundledRelay, inviteHint, missingCaptain } from '../web/mist/connection-options.js';
 import { createShipNode } from '../web/mist/crew-node.js';
+
+test('invite and timeout notices follow the connected relay even on a loopback page', () => {
+  for (const host of ['localhost:7319','127.0.0.1:8092']) {
+    assert.equal(bundledRelay(new URL('ws://'+host+'/relay'),host),true);
+    for (const url of ['wss://'+host+'/relay','ws://'+host+'/other','ws://localhost:9000/relay','wss://relay.example/relay']) {
+      assert.equal(bundledRelay(new URL(url),host),false);
+    }
+  }
+  assert.equal(bundledRelay(new URL('ws://example.net/relay'),'example.net'),false);
+  for (const copied of [true,false]) {
+    assert.match(inviteHint(true,copied),/この PC 専用.*別のウィンドウ/);
+    assert.doesNotMatch(inviteHint(false,copied),/専用/);
+    assert.match(inviteHint(false,copied),/通信先は別/);
+  }
+  assert.match(missingCaptain(true),/付属の中継は同じ PC/);
+  assert.doesNotMatch(missingCaptain(false),/付属/);
+});
 
 test('optional ICE servers preserve the no-server default and exact credentials', () => {
   assert.deepEqual(iceServersFromForm(), []);

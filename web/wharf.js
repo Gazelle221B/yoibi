@@ -1,4 +1,4 @@
-import { iceServersFromForm } from './mist/connection-options.js';
+import { iceServersFromForm, inviteHint } from './mist/connection-options.js';
 import { runCourse } from './course.js';
 import { nightLabel } from './mist/voyage-night.js';
 const select = id => document.getElementById(id);
@@ -17,7 +17,12 @@ async function exhibit() {
   div.replaceChildren();
   try{
     const [rtc,overlay]=await Promise.all(['webrtc','overlay'].map(n=>fetch('./'+n+'.json').then(r=>r.json())));
-    item(div,'p','実通信　'+rtc.headline,'accent');
+    if(rtc.voyage?.record){
+      item(div,'p','本編の船団通信　'+rtc.voyage.headline,'accent');
+      item(div,'p',rtc.voyage.observations);
+      item(div,'p',rtc.voyage.conditions,'hint');
+    }
+    item(div,'p','位置更新のみ（24 B）　'+rtc.headline,'accent');
     item(div,'p',rtc.observations[0]);
     item(div,'p',rtc.limits,'hint');
     const result=Object.values(overlay.motion).flat().find(x=>x.nodes===100000&&x.cap===20);
@@ -27,7 +32,7 @@ async function exhibit() {
       item(div,'p','接続上限20で移動中に最大の網に含まれた割合は '+(result.lcc_share*100).toFixed(2)+'%。関心範囲内を直接カバーした割合は '+(result.aoi_recall*100).toFixed(2)+'%。');
     }
     if(sweep)item(div,'p','静止100万ノードへの参加は '+sweep.exactOf100+' / 100 回成功。MistLib の接続選択を使った仮想実験です。','hint');
-    const d=item(div,'details','');item(d,'summary','通信試験の条件');item(d,'p',rtc.conditions,'hint');item(d,'p',rtc.criteria,'hint');
+    const d=item(div,'details','');item(d,'summary','位置更新のみの試験条件');item(d,'p',rtc.conditions,'hint');item(d,'p',rtc.criteria,'hint');
   } catch {item(div,'p','計測記録を読み込めませんでした。');}
 }
 function shortDid(did){return did.slice(0,13)+'…'+did.slice(-7);}
@@ -172,9 +177,9 @@ export async function wharf(game, startSound) {
   for (const onboard of [true,false]){
     select(onboard?'copyCrew':'copyFleet').onclick=async()=>{
       try{
-        const value=course.inviteUrl(onboard);
-        try{await navigator.clipboard.writeText(value);notice('招待をコピーしました。仲間だけに渡してください。');}
-        catch{const field=select('invite');show('joinArea');field.value=value;field.select();notice('選択されたリンクをコピーしてください');}
+        const value=course.inviteUrl(onboard),local=course.status().localRelay;
+        try{await navigator.clipboard.writeText(value);notice(inviteHint(local,true));}
+        catch{const field=select('invite');show('joinArea');field.value=value;field.select();notice(inviteHint(local,false));}
       }catch(e){error(e);}
     };
   }

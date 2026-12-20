@@ -32,6 +32,27 @@ function numeric(name,fallback,min,max){
   return n;
 }
 
+// Hooks are installed only in the measured browser by Playwright. Observe the
+// adapter the game actually uses and successful submissions without waiting on
+// GPU work, which would serialize the frame pipeline.
+function instrument(){
+  const sample={adapter:null,submissions:0};
+  window.gpuMeter=sample;
+  const request=GPUAdapter.prototype.requestDevice;
+  GPUAdapter.prototype.requestDevice=async function(...args){
+    const device=await request.apply(this,args);
+    const info=this.info;
+    sample.adapter={vendor:info.vendor,isFallback:info.isFallbackAdapter??this.isFallbackAdapter};
+    return device;
+  };
+  const submit=GPUQueue.prototype.submit;
+  GPUQueue.prototype.submit=function(...args){
+    const result=submit.apply(this,args);
+    sample.submissions++;
+    return result;
+  };
+}
+
 async function run(){
   const seconds=numeric('YOIBI_MEASURE_SECONDS',15,2,300);
   const width=numeric('YOIBI_MEASURE_WIDTH',1920,640,3840);
@@ -44,7 +65,7 @@ async function run(){
   const lab=await fixture();
   try{
     const {page,press,state}=await lab.player('meter',{w:width,h:height,
-      q:`workers=${workers}&height=${height}`});
+      instrument,q:`workers=${workers}&height=${height}`});
     // Fixture blocks DNS. Routing also prevents literal-IP external requests.
     await page.context().route('**/*',route=>{
       const u=new URL(route.request().url());
@@ -59,14 +80,16 @@ async function run(){
     assert.equal(initial.isolated,true);
     assert.ok(initial.metrics.length>=23,'Rebuild Wasm with light/job/clock readout fields');
     assert.ok(!/swiftshader|llvmpipe|software/i.test(initial.adapter),'Hardware WebGPU required');
-    const report={schema:1,viewport:{width,height},render:{width:initial.width,height:initial.height,scale:1},
+    const adapter=await page.evaluate(()=>window.gpuMeter.adapter);
+    assert.equal(adapter?.isFallback,false,'Hardware GPU must be confirmed on the active adapter');
+    const report={schema:2,adapter,browser:lab.browser.version(),viewport:{width,height},render:{width:initial.width,height:initial.height,scale:1},
       requestedWorkers:workers,clock:'foreground requestAnimationFrame',
       note:'One isolated browser on one computer. Frame intervals include presentation and browser scheduling.',
-      sailing:null,battle:null,fleet:null,stability:{errors:0,hiddenFrames:0,resizeFrames:0},
+      sailing:null,battle:null,fleet:null,stability:{errors:0,hiddenFrames:0,resizeFrames:0,stalledFrames:0,noSubmission:0},
       checks:{hardwareWebGPU:true,crossOriginIsolated:true,signalRetainsFleet:false,returnToVoyage:false}};
     async function measure(duration,fleet=false){
       const raw=await page.evaluate(async ({duration,fields,fleet,width,height})=>{
-        const samples=[];let hidden=0,resized=0;
+        const samples=[];let hidden=0,resized=0,stalled=0,noSubmission=0,priorFrame=0,priorSubmit=0;
         const start=performance.now();let last=0;
         return await new Promise((done,reject)=>{
           const timeout=setTimeout(()=>reject(Error('No foreground animation frames')),duration*1000+15000);
@@ -75,18 +98,23 @@ async function run(){
             if(document.hidden)hidden++;
             if(s.width!==width||s.height!==height)resized++;
             if(last){
+              if(s.frame<=priorFrame)stalled++;
+              if(window.gpuMeter.submissions<=priorSubmit)noSubmission++;
               const item={dt:now-last,shot:fleet?Math.floor(s.metrics[22]/12)%4:0};
               for(const [name,index]of Object.entries(fields))item[name]=s.metrics[index];
               samples.push(item);
             }
-            last=now;
+            last=now;priorFrame=s.frame;priorSubmit=window.gpuMeter.submissions;
             if(now-start<duration*1000)requestAnimationFrame(frame);
-            else{clearTimeout(timeout);done({samples,hidden,resized});}
+            else{clearTimeout(timeout);done({samples,hidden,resized,stalled,noSubmission});}
           }
           requestAnimationFrame(frame);
         });
       },{duration,fields,fleet,width,height});
       report.stability.hiddenFrames+=raw.hidden;report.stability.resizeFrames+=raw.resized;
+      report.stability.stalledFrames+=raw.stalled;report.stability.noSubmission+=raw.noSubmission;
+      assert.equal(raw.stalled,0,'Sampler advanced without a game frame');
+      assert.equal(raw.noSubmission,0,'Game frame advanced without a WebGPU submission');
       assert.equal(raw.hidden,0,'Measurement must remain in foreground');
       assert.equal(raw.resized,0,'Render size changed');
       assert.ok(raw.samples.every(s=>Object.keys(fields).every(k=>Number.isFinite(s[k]))),'Invalid readout');

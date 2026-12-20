@@ -247,6 +247,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
         game_ui.elapsed = intro;
         game_ui.stress = stress;
         game_ui.crowd = crowd;
+        // Capture includes GPU readback and encoder stalls. Keep the local
+        // ship count visible without advertising encode time as live FPS.
+        game_ui.hidden = crowd > 0 && recording && !game_ui.show_perf;
         if flag("--hud") {
             for (i, name) in ["inn", "stamp", "flight", "stamp"].iter().enumerate() {
                 if let Ok(bytes) = std::fs::read(format!("assets/plates/{name}.png")) {
@@ -368,7 +371,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             }
             if i >= warmup {
                 times.push(at.elapsed().as_secs_f64() * 1000.);
-                if flag("--hud") && times.len() >= 12 && times.len() % 12 == 0 {
+                if flag("--hud") && !recording && times.len() >= 12 && times.len() % 12 == 0 {
                     let mut window: Vec<_> = times.iter().rev().take(120).copied().collect();
                     window.sort_by(f64::total_cmp);
                     game_ui.meter.fps =

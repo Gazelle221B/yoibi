@@ -1,0 +1,239 @@
+{
+  "ffmpeg": "8.1.2-full_build-www.gyan.dev",
+  "sampleRate": 48000,
+  "codec": "Vorbis",
+  "files": [
+    {
+      "name": "heave.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 1914240,
+      "bytes": 576575,
+      "lufs": -16.15,
+      "truePeakDbtp": -2.42,
+      "lyricMarkers": 11,
+      "sha256": "b69f7ba6d6a8ddd08c6afbfd25ff19e0aaa953e9daf35b415c58a865e3ee3229"
+    },
+    {
+      "name": "home.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2263200,
+      "bytes": 770414,
+      "lufs": -16.03,
+      "truePeakDbtp": -2.32,
+      "lyricMarkers": 7,
+      "sha256": "4d33d25d2df31f72863bc3a54fab02ea14167202f2089fc1f43ec10f1f67c733"
+    },
+    {
+      "name": "tavern.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2464800,
+      "bytes": 802320,
+      "lufs": -16.08,
+      "truePeakDbtp": -2.29,
+      "lyricMarkers": 20,
+      "sha256": "f3b54db54f2b2c6f0460b1f6a29ea852b3aa05bd66bd4623061f3db171f28ef0"
+    },
+    {
+      "name": "thread.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2456640,
+      "bytes": 778057,
+      "lufs": -16.07,
+      "truePeakDbtp": -2.36,
+      "lyricMarkers": 9,
+      "sha256": "36528e3f8012618045e466f4743a456d8223236ffc9499739b6c3941c39f70ad"
+    },
+    {
+      "name": "gulls.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2739840,
+      "bytes": 869658,
+      "lufs": -16.25,
+      "truePeakDbtp": -2.22,
+      "lyricMarkers": 14,
+      "sha256": "f7f8b034c04cf3ebdeba846d27ab1a6f7ee695dab7f50b633b5966e10204e17f"
+    },
+    {
+      "name": "hammer.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2421600,
+      "bytes": 794948,
+      "lufs": -16.04,
+      "truePeakDbtp": -2.36,
+      "lyricMarkers": 14,
+      "sha256": "95f221afd649ac3376702b7197d22e6eb1ca8fbab64cdc32d6629e2ae4bb1ff6"
+    },
+    {
+      "name": "embers.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2137440,
+      "bytes": 696088,
+      "lufs": -16.03,
+      "truePeakDbtp": -2.34,
+      "lyricMarkers": 9,
+      "sha256": "65bd02c52279bfc98baebf305612688a2381ed1a9c4fa9c8d3983f9477fbddf4"
+    },
+    {
+      "name": "glass.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 1947840,
+      "bytes": 619643,
+      "lufs": -16.1,
+      "truePeakDbtp": -2.41,
+      "lyricMarkers": 15,
+      "sha256": "5b09c9468471a5cf6546f1732a031ea70ea1db8567d141081d96879c4a81a4f5"
+    },
+    {
+      "name": "hush.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2589600,
+      "bytes": 892674,
+      "lufs": -16.04,
+      "truePeakDbtp": -2.44,
+      "lyricMarkers": 12,
+      "sha256": "d049cfc6a147956df6759c34aaf4d7660ef4f3e1084a76bb697e1ed03681b7e1"
+    },
+    {
+      "name": "whale.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2585280,
+      "bytes": 846563,
+      "lufs": -16.02,
+      "truePeakDbtp": -2.37,
+      "lyricMarkers": 16,
+      "sha256": "cd6c97a6517878dc4bd8b6889f9d49af406282444480b278fd7ba78b6d33becd"
+    },
+    {
+      "name": "return.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2861760,
+      "bytes": 925279,
+      "lufs": -16.12,
+      "truePeakDbtp": -1.83,
+      "lyricMarkers": 13,
+      "sha256": "84a53ebfed5bbdc77b342798ad73c63f7cc37e297da55dbb33935d7914c9a1e5"
+    },
+    {
+      "name": "red.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2413920,
+      "bytes": 714114,
+      "lufs": -16.24,
+      "truePeakDbtp": -2.32,
+      "lyricMarkers": 15,
+      "sha256": "1e0c3633919b617e4de5dab749449c9f90d2d04918571637ca6108492aecafd1"
+    },
+    {
+      "name": "start.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 144511,
+      "bytes": 31090,
+      "lufs": -18.54,
+      "truePeakDbtp": -2.68,
+      "sha256": "2ab0c80a799e342a726947dd4f28178b03d1b8179c5f4e07a537cfeb94239ab4"
+    },
+    {
+      "name": "land.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 122431,
+      "bytes": 25361,
+      "lufs": -18.42,
+      "truePeakDbtp": -2.47,
+      "sha256": "098f346955e36ae10612d498b950524c3d6526b8ea2c109b1bc2ba01a0af2277"
+    },
+    {
+      "name": "sail.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 101818,
+      "bytes": 20687,
+      "lufs": -17.9,
+      "truePeakDbtp": -3.99,
+      "sha256": "e80993c292cc677f6946e5bfe20311e7d1c28c06c2121780d50e0d45be8a450f"
+    },
+    {
+      "name": "gun.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 66328,
+      "bytes": 15737,
+      "lufs": -17.9,
+      "truePeakDbtp": -3.46,
+      "sha256": "86302c4d1a1467c5756fbd94ea2bb5e02b700c7874c09f365e7b68b3b3e72d55"
+    },
+    {
+      "name": "loot.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 98601,
+      "bytes": 19371,
+      "lufs": -18.32,
+      "truePeakDbtp": -2.54,
+      "sha256": "39d0edcdc31a55543ec76073577a551d795f3830339a4a2d21c73b5754dd6a38"
+    },
+    {
+      "name": "port.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 94068,
+      "bytes": 18064,
+      "lufs": -18.56,
+      "truePeakDbtp": -2.38,
+      "sha256": "448e3c4ccde81aa733c81f4383c05e8e464905aa0cd1594342aaa58759a15e97"
+    },
+    {
+      "name": "storm.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 122890,
+      "bytes": 27418,
+      "lufs": -18.02,
+      "truePeakDbtp": -2.85,
+      "sha256": "862dec0d8e65aa4cbc6426b4318bbd75faa4d3b4582773a418ae05ea1b41adc4"
+    },
+    {
+      "name": "leak.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 153655,
+      "bytes": 32477,
+      "lufs": -18.06,
+      "truePeakDbtp": -2.65,
+      "sha256": "37afd720b8c0729f6a50234eef08c9ccc59bddfca7c7807b2cbc9743f58559aa"
+    },
+    {
+      "name": "fire.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 102457,
+      "bytes": 20409,
+      "lufs": -18.17,
+      "truePeakDbtp": -2.72,
+      "sha256": "f3b35c5565aad984dffc48c2e1f94b33805f15f76298acc48c94525bae454254"
+    },
+    {
+      "name": "lost.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 144788,
+      "bytes": 30685,
+      "lufs": -18.85,
+      "truePeakDbtp": -2.53,
+      "sha256": "f5bb1ef5baf960e9a5d98a24df7a56c00b3434d2cd45e3575d4c3a6aee6f6476"
+    }
+  ]
+}

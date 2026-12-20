@@ -24,7 +24,16 @@ try{
   await shot('stats');await press('F3');await press('KeyN');
   await page.locator('#wharf').waitFor({state:'visible'});
   await shot('crew');await page.locator('[data-tab=exhibit]').click();await page.waitForTimeout(550);
-  await shot('exhibit');await press('Escape');
+  await page.locator('#observed details').waitFor({state:'attached'});
+  const records=await page.locator('#observed').innerText();
+  assert.match(records,/本編の船団通信/);
+  assert.match(records,/位置更新のみ/);
+  assert.match(records,/空間シミュレーション/);
+  await shot('exhibit');
+  await page.locator('#observed summary').click();
+  await page.locator('#observed').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#wharf .paper').evaluate(node=>node.scrollWidth<=node.clientWidth+1),true);
+  await shot('records');await press('Escape');
   await press('F4');await press('F4');await press('F4');
   await page.waitForFunction(()=>window.observeYoibi().metrics[6]>=100000,undefined,{timeout:20000});
   await shot('fleet');console.log('fleet',JSON.stringify(await state()));

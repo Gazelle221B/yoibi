@@ -12,7 +12,10 @@ index.html の直接オープンでは動作しません。
 
 このローカルサーバーはWasmの並列処理に必要なCOOP/COEPヘッダーと、
 同じPC内のブラウザー間の接続用WebSocketを提供します。
-別PCとのインターネット接続には別途到達可能なシグナリング経路が必要です。
+同じPCで乗船を試すには、start-web.cmd で起動し、N → この船に仲間を招く
+→ 乗船の招待をコピー。船長の画面を開いたまま、別のウィンドウでリンクを開きます。
+別のPCからの参加には共通の配信元と、信頼できる wss 中継が必要です。
+インターネット越しの通信は未計測です。
 ブラウザーの保存データはオリジンに属するため、同じホスト名とポートを使ってください。
 初めてなら N で埠頭を開き「僚船を呼ぶ」を選び、霧笛に H で応えてください。
 このPCだけで独立した自動操船の3隻と合唱し、帰港時に船団点を受け取れます。
@@ -25,9 +28,11 @@ Open the displayed localhost URL in a WebGPU capable Chrome or Edge browser.
 An optional port can be passed as "node tools/harbour.mjs 7320". Stop with Ctrl+C.
 No npm install or additional downloads are needed to start the package.
 Open the localhost URL through the server. Opening index.html directly cannot run the game.
-The server provides COOP/COEP and a loopback signalling relay. Internet play
-between separate computers needs a reachable signalling route configured separately.
+The built-in relay is local to this computer. To test boarding, use N to invite a crew member,
+copy the boarding link and open it in a second window. Leave the captain's window open.
+Use a common host and a trusted wss relay for separate computers. WAN play has not been measured.
 Use the same host and port to retain access to browser-local saved voyages.
 
+AI music generated with MiniMax-Music3. Crew calls and illustrations were generated with Ming.
 Third-party notices and generated media credits are in docs/third-party.md,
 docs/licenses/, docs/credits.md and dist/assets/licenses/. Keep these with the game.

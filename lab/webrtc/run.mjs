@@ -9,6 +9,7 @@ import { attachRelay } from '../../tools/relay.mjs';
 import { launch } from './browser.mjs';
 import { summarize } from './metrics.mjs';
 import { summarizeVoyage } from './voyage-metrics.mjs';
+import { collectHornLanes, pilotPass } from './horn-lane.mjs';
 import { summarizeIce } from './voyage-ice.mjs';
 
 const stages = (process.argv[5] ?? '8,16,32,64').split(',').map(Number);
@@ -20,7 +21,8 @@ const policies = new Map([
   ['voyage16',[16,1]], ['voyage30',[30,1]], ['voyage16-hop2',[16,2]], ['voyage20',[20,1]],
 ]);
 const policy=policies.get(mode);
-const voyage=mode==='voyage'||mode==='voyage-trace'||!!policy;
+const unordered=mode==='voyage-unordered';
+const voyage=mode==='voyage'||mode==='voyage-trace'||unordered||!!policy;
 const warmup=Number(process.argv[6]??12000);
 if(![12000,24000].includes(warmup))throw Error('Use 12000 or 24000 ms warmup');
 if (!voyage && !['aoi', 'broadcast', 'compact'].includes(mode)) throw Error('Unknown benchmark mode');
@@ -46,7 +48,17 @@ const overlay = { name:'isolated-overlay', setup(builder) {
     return { contents:contents.replace(anchor, `maxConnectionCount: ${policy[0]}, hopCount: ${policy[1]},`) };
   });
 } };
-const script = (await build({ plugins:policy?[overlay]:[], entryPoints: [voyage ? 'lab/webrtc/voyage.mjs' : 'lab/webrtc/captain.mjs'], write: false, bundle: true,
+// Experimental lane selection is confined to this in-memory browser bundle.
+const signalLane = { name:'isolated-signal', setup(builder) {
+  builder.onLoad({filter:/[\\/]mist[\\/]fleet\.js$/}, async ({path}) => {
+    const contents = await readFile(path,'utf8');
+    const anchor = 'export const SIGNAL_DELIVERY = DELIVERY_RELIABLE;';
+    if (contents.split(anchor).length !== 2) throw Error('Unknown signal selection');
+    return { contents:"import { DELIVERY_RELIABLE_UNORDERED } from '@tik-choco/mistlib-web';\n"+
+      contents.replace(anchor,'export const SIGNAL_DELIVERY = DELIVERY_RELIABLE_UNORDERED;') };
+  });
+} };
+const script = (await build({ plugins:policy?[overlay]:unordered?[signalLane]:[], entryPoints: [voyage ? 'lab/webrtc/voyage.mjs' : 'lab/webrtc/captain.mjs'], write: false, bundle: true,
   format: 'esm', platform: 'browser' })).outputFiles[0].contents;
 const wasm = await readFile('node_modules/@tik-choco/mistlib/mistlib_wasm_bg.wasm');
 const routes = new Map([
@@ -125,10 +137,12 @@ async function add(index) {
   await page.waitForFunction(() => typeof window.start === 'function');
   const ready = await page.evaluate(options => window.start(options), { index, invite, epoch, cap, mode });
   if (voyage) {
+    if (unordered && ready.signalDelivery!==3) throw Error('Unordered pilot not applied');
     if (policy && (ready.maxConnectionCount!==policy[0] || ready.hopCount!==policy[1])) throw Error('Overlay variant not applied');
     if (result.mistlib && (result.cap !== ready.maxConnectionCount || result.hopCount !== ready.hopCount ||
       result.mistlib !== ready.version)) throw Error('Inconsistent vessel configuration');
     Object.assign(result, { keep:ready.keep, helloDelivery:ready.helloDelivery, signalCopies:ready.signalCopies,
+      signalDelivery:ready.signalDelivery,
       connectionMode:ready.connectionMode, mistlib:ready.version,
       cap:ready.maxConnectionCount, hopCount:ready.hopCount });
   } else result.mistlib = ready;
@@ -192,6 +206,10 @@ try {
         totalApplicationTx:sum('txBytes'), totalApplicationRx:sum('rxBytes'),
         maxBuffered:Math.max(...rows.map(r=>r.maxBuffered)), jitterP95Ms:jitter[Math.ceil(.95*jitter.length)-1],
         jitterMaxMs:jitter.at(-1) });
+      if (unordered) {
+        summary.lanes = collectHornLanes(rows);
+        summary.passed &&= pilotPass(summary);
+      }
       summary.passed &&= summary.load.samples>0 && !summary.load.saturated &&
         ice.passed && !errors.length && calls===count &&
         summary.signals.expected>0 && summary.signals.delivered===summary.signals.expected &&

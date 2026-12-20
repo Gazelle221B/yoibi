@@ -1,0 +1,31 @@
+{
+  "render": [
+    1920,
+    1080
+  ],
+  "workers": 4,
+  "humans": 1,
+  "autonomousNodes": 3,
+  "linkedMs": 13669,
+  "links": 3,
+  "bonus": 150,
+  "onDeck": 1,
+  "signatures": 1,
+  "rAF_ms": {
+    "count": 4113,
+    "p50": 16.665,
+    "p95": 16.73,
+    "p99": 16.765,
+    "max": 33.37,
+    "over33ms": 1
+  },
+  "callback_ms": {
+    "count": 4113,
+    "p50": 16.665,
+    "p95": 17.035,
+    "p99": 17.335,
+    "max": 33.8,
+    "over33ms": 1
+  },
+  "detachWaitMs": 30
+}

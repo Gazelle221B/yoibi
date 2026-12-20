@@ -33,6 +33,7 @@ test('a pilot, one missed horn, overload or one unconfirmed endpoint disqualifie
     {mutual:{...last.mutual,recallPct:100}},
   ])assert.equal(qualifies(sample,{...last,...patch}),false);
   assert.equal(qualifies({...sample,mode:'voyage16'},last),false);
+  assert.equal(qualifies({...sample,signalDelivery:3},last),false);
   assert.equal(qualifies({...sample,baseline:[12,10.01]},last),false);
   assert.equal(qualifies({...sample,connectionMode:'arbitrary'},last),false);
   assert.equal(qualifies({...sample,cap:30},last),false);
@@ -43,6 +44,7 @@ test('a failed launch or a different overlay cannot be folded into a repeat',()=
   assert.equal(bestPair([sample]),null);
   assert.equal(bestPair([sample,sample]),null);
   assert.equal(bestPair([sample,{...copy,hopCount:2}]),null);
+  assert.equal(bestPair([sample,{...copy,signalDelivery:3}]),null);
   assert.equal(bestPair([sample,{...copy,failure:'test stopped'},copy]),null);
   assert.equal(bestPair([sample,{...copy,failure:'Busy machine before launch',stages:[]},copy]).ships,24);
   assert.equal(bestPair([sample,copy]).ships,24);

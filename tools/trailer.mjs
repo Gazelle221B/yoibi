@@ -2,11 +2,10 @@
 // menu inserts. The score is built by crates/sound/examples/overture.rs.
 // Usage: node tools/trailer.mjs <new-output-dir> <path/to/yoibi.exe> <mix.wav>
 // Append --proof to render small individual frames without encoding a movie.
-import { mkdir, readFile, writeFile, stat } from 'node:fs/promises';
+import { mkdir, writeFile, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { root, songbook } from './songbook.mjs';
 import { spawnSync } from 'node:child_process';
-const root = fileURLToPath(new URL('../', import.meta.url));
 const [folder, bin, track, flag] = process.argv.slice(2);
 if (!folder || !bin || !track || (flag && flag !== '--proof')) {
   throw Error('Expected output folder, native program and stereo WAV, optionally --proof');
@@ -40,16 +39,15 @@ function run(program,args,cwd=root){
 // Keep subtitles optional. Reuse the exact Japanese and English timed text
 // presented in the songbook, so edits cannot leave two sets of lyrics behind.
 async function subtitles(dir) {
-  const songbook = await readFile(join(root,'src/songs.rs'),'utf8');
-  const theme = songbook.split('name: "宵火航路",')[1]?.split('    Song {')[0];
-  const rows = [...(theme??'').matchAll(/\(\s*(\d+),\s*"([^"]*)",\s*"([^"]*)",?\s*\)/g)];
-  if (rows.length!==9 || +rows[0][1]!==12460 || +rows.at(-1)[1]!==49940) {
+  const theme=(await songbook()).find(song=>song.id==='thread');
+  const rows=theme?.lyrics??[];
+  if (rows.length!==9 || rows[0][0]!==12460 || rows.at(-1)[0]!==49940) {
     throw Error('Please align the edit with the current theme vocal markers.');
   }
   const time=ms=>new Date(+ms).toISOString().slice(11,23).replace('.',',');
-  for (const [column,language] of [[2,'jpn'],[3,'eng']]) {
+  for (const [column,language] of [[1,'jpn'],[2,'eng']]) {
     const text=rows.slice(0,-1).map((line,i)=>[
-      i+1, time(line[1])+' --> '+time(rows[i+1][1]),line[column],'',
+      i+1, time(line[0])+' --> '+time(rows[i+1][0]),line[column],'',
     ].join('\n')).join('\n');
     await writeFile(join(dir, language+'.srt'),text,{flag:'wx'});
   }
@@ -74,6 +72,8 @@ if(!proof){
   run('ffmpeg',['-nostdin','-hide_banner','-loglevel','warning','-n','-f','concat','-safe','1','-i','shots.txt',
     '-i',audio,'-i','jpn.srt','-i','eng.srt','-map','0:v:0','-map','1:a:0','-map','2:0','-map','3:0',
     '-map_metadata','-1','-metadata','title=宵火航路 | YOIBI','-c:s','mov_text',
+    '-metadata','artist=YOIBI / AI music generated with MiniMax-Music3',
+    '-metadata','comment=Original game footage. AI vocals and accompaniment by MiniMax-Music3. Crew calls and illustrations generated with Ming.',
     '-metadata:s:s:0','language=jpn','-metadata:s:s:1','language=eng',
     '-disposition:s:0','0','-disposition:s:1','0',
     '-vf','fade=t=in:st=0:d=0.4,fade=t=out:st=51.36:d=0.64',

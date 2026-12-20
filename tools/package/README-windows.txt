@@ -15,5 +15,6 @@ A DirectX 12 or Vulkan capable GPU and current graphics drivers are required.
 The voyage and its previous backup are saved beside the executable.
 Use F1 for controls and Escape for the menu. F3 displays performance and F4 opens the fleet exhibition.
 
+AI music generated with MiniMax-Music3. Crew calls and illustrations were generated with Ming.
 Third-party notices and generated media credits are in docs/third-party.md,
 docs/licenses/, docs/credits.md and assets/licenses/. Keep these with the game.

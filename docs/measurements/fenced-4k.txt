@@ -1,0 +1,8 @@
+NVIDIA GeForce RTX 4070 Ti SUPER Vulkan 3840x2160
+834812 triangles / 1478068 verts, ready 0.73s
+GPU ready 0.80s
+scene=start tick=419 mode=fenced frames=420 fps=677.63 p50_ms=1.444 p95_ms=1.669 p99_ms=1.971 draws=20 triangles=599275 particles=1406 modeled=0 visible=0 workers=0 lights=0 job_ms=0.000
+scene=way tick=1073 mode=fenced frames=420 fps=666.14 p50_ms=1.473 p95_ms=1.687 p99_ms=1.901 draws=20 triangles=662489 particles=1354 modeled=0 visible=0 workers=0 lights=0 job_ms=0.000
+scene=battle tick=651 mode=fenced frames=420 fps=499.76 p50_ms=1.960 p95_ms=2.257 p99_ms=2.628 draws=27 triangles=659360 particles=17953 modeled=0 visible=0 workers=0 lights=0 job_ms=0.000
+scene=storm tick=504 mode=fenced frames=420 fps=473.44 p50_ms=2.044 p95_ms=2.477 p99_ms=2.846 draws=28 triangles=724255 particles=17376 modeled=0 visible=0 workers=0 lights=0 job_ms=0.000
+scene=fleet tick=479 mode=fenced frames=420 fps=293.22 p50_ms=3.387 p95_ms=3.772 p99_ms=3.986 draws=12 triangles=1050747 particles=52 modeled=100000 visible=4299 workers=21 lights=100000 job_ms=0.939

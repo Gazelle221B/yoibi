@@ -2,6 +2,7 @@
 // advances physics. Peers exchange orders, small cues and witnessed receipts.
 import { callEscorts, ESCORTS } from './escort.js';
 import { embark } from './mist/crew.js';
+import { bundledRelay, missingCaptain } from './mist/connection-options.js';
 import { checkInvite, validDid } from './mist/crew-protocol.js';
 import { openLogbook } from './mist/logbook.js';
 import { manifests } from './mist/manifest.js';
@@ -196,7 +197,7 @@ export async function runCourse(game, {changed, notice, signed}) {
     const id=++generation;
     const guest=options.role==='guest';
     const trip=room={...options,guest,signals:new Map(),joined:false,wasOn:attempt>0,
-      attempt,missingSince:performance.now(),invite,relay,iceServers,
+      attempt,missingSince:performance.now(),invite,relay,iceServers,localRelay:bundledRelay(dest,location.host),
       restorable:!options.escorted&&!invite&&!guest&&dest.protocol==='ws:'&&dest.pathname==='/relay'&&iceServers.length===0};
     lastState=lastCrew=lastProxy=lastTraffic=lastFleet=-Infinity;
     changed();
@@ -269,7 +270,7 @@ export async function runCourse(game, {changed, notice, signed}) {
     const t=room?.link?.stats();
     const contacts=room?.fleet?.contacts();
     return {selected:contacts?.length??0,verifiedShips:contacts?.filter(([,ok])=>ok).length??0,
-      connected:!!linked(),escorts:room?.escorted?ESCORTS:0,role:room?.role??'solo',seat:room?.seat??0,pending:!!room&&!linked(),
+      localRelay:!!room?.localRelay,connected:!!linked(),escorts:room?.escorted?ESCORTS:0,role:room?.role??'solo',seat:room?.seat??0,pending:!!room&&!linked(),
       seats:room?.link?.crew.map(m=>m.seat)??[],links,bonus,neighbors:remote.length,
       tx:t?.sentBytes??0,rx:t?.receivedBytes??0,bytesPerSecond:total,
       sent:t?.sent??0,received:t?.received??0,peers:t?.peers??0};
@@ -290,7 +291,7 @@ export async function runCourse(game, {changed, notice, signed}) {
         if(room.wasOn&&elapsed>6000&&room.attempt<2){retry(room);return;}
         if(elapsed>22000&&!room.warned){
           room.warned=true;
-          notice('船長に届きません。N で下船し、招待と時計の設定を確認してください');
+          notice(missingCaptain(room.localRelay));
         }
       }
       return;

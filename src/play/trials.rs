@@ -216,6 +216,65 @@ fn four_seats_share_song_and_chorus_through_real_datagrams() {
 }
 
 #[test]
+fn a_first_voyage_can_reach_dawn_save_and_sail_into_a_new_evening() {
+    // Use the normal helm for the entire night. Never place the ship at a
+    // station, award lamps directly, or force the clock to the final watch.
+    let mut v = Voyage::new(2026);
+    press(&mut v, Key::KeyG);
+    assert!(v.self_steer);
+    let mut returned = 0;
+    let mut previous = 0;
+    let mut deliveries = 0;
+    for _ in 0..(60 * 60 * 4) {
+        v.advance(0.25, 16. / 9.);
+        v.sounds.clear();
+        for receipt in v.docked.drain(..) {
+            assert_eq!(receipt.voyage, deliveries + 1);
+            assert!(receipt.tick > previous);
+            previous = receipt.tick;
+            returned += u32::from(receipt.cargo);
+            deliveries += 1;
+        }
+        if v.display.dawn() {
+            break;
+        }
+    }
+    let f = v.live.frame();
+    assert!(
+        f.dawn(),
+        "stuck at tick {}, after {} lamps and {} losses at {:?}",
+        f.tick,
+        f.night_lamps,
+        f.losses,
+        f.ship.pos()
+    );
+    assert_eq!(v.songs.id, Some(3));
+    assert_eq!(v.collected, returned);
+    assert!(returned >= 20 && previous > 0);
+    assert_eq!(f.voyages, deliveries);
+    assert!((0..LIST.len() as u8).all(|id| v.song_open(id)));
+    let save = v.save_game().unwrap();
+    let mut resumed = Voyage::new(17);
+    assert!(resumed.load_game(&save));
+    assert_eq!(resumed.live.frame(), v.live.frame());
+    assert!(resumed.display.dawn());
+    assert_eq!(resumed.collected, returned);
+    resumed.key(Key::KeyE, true);
+    advance(&mut resumed, 90);
+    resumed.key(Key::KeyE, false);
+    let next = &resumed.display;
+    assert_ne!(next.seed, 2026);
+    assert_eq!((next.night_lamps, next.night_score), (0, 0));
+    assert_eq!(next.voyages, deliveries);
+    assert_eq!(resumed.collected, returned);
+    assert!((0..LIST.len() as u8).all(|id| resumed.song_open(id)));
+    eprintln!(
+        "{} deliveries, {} lights, {} ticks to dawn",
+        deliveries, returned, previous
+    );
+}
+
+#[test]
 fn real_route_returns_lights_and_updates_every_guests_chart() {
     let mut captain = Voyage::new(77);
     captain.link(Role::Captain, 0, 15, 77);
