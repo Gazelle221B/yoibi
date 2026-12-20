@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve as resolvePath } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { baseline, monitor } from './monitor.mjs';
+import { baseline, monitor, stageLoad } from './monitor.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { build } from 'esbuild';
 import { attachRelay } from '../../tools/relay.mjs';
@@ -41,9 +41,9 @@ const invite = randomUUID(), epoch = Date.now(), cap = mode === 'compact' ? 12 :
 const overlay = { name:'isolated-overlay', setup(builder) {
   builder.onLoad({ filter:/[\\/]mist[\\/]crew-node\.js$/ }, async ({path}) => {
     const contents = await readFile(path,'utf8');
-    const anchor = 'return new ShipNode(id, {';
+    const anchor = 'maxConnectionCount: 16, hopCount: 1,';
     if (contents.split(anchor).length !== 2) throw Error('Unknown ship configuration');
-    return { contents:contents.replace(anchor, anchor + ` maxConnectionCount:${policy[0]}, hopCount:${policy[1]},`) };
+    return { contents:contents.replace(anchor, `maxConnectionCount: ${policy[0]}, hopCount: ${policy[1]},`) };
   });
 } };
 const script = (await build({ plugins:policy?[overlay]:[], entryPoints: [voyage ? 'lab/webrtc/voyage.mjs' : 'lab/webrtc/captain.mjs'], write: false, bundle: true,
@@ -73,7 +73,7 @@ const result = { layout, stagesRequested: stages.filter(n => n <= limit), mode, 
   warmupMs: warmup, durationMs: 12000, peakWorkingSetMiB: 0, stages: [], errors };
 if (voyage) Object.assign(result, { aoiMeters:480, bytes:32, cap:null, hopCount:null,
   gapMeters:190, orbitMeters:20, sampleMs:100, selection:12, signalsPerNode:1,
-  gate:'mutual95-age500-signals100-ice100', keep:null });
+  gate:'mutual95-age500-signals100-ice100-noqueue-host', keep:null });
 const outDir = resolvePath(process.env.LAB_OUT || import.meta.dirname);
 await mkdir(outDir, { recursive: true });
 const file = join(outDir, (voyage ? 'voyage-' : 'run-') + epoch + '.json');
@@ -128,7 +128,8 @@ async function add(index) {
     if (policy && (ready.maxConnectionCount!==policy[0] || ready.hopCount!==policy[1])) throw Error('Overlay variant not applied');
     if (result.mistlib && (result.cap !== ready.maxConnectionCount || result.hopCount !== ready.hopCount ||
       result.mistlib !== ready.version)) throw Error('Inconsistent vessel configuration');
-    Object.assign(result, { keep:ready.keep, connectionMode:ready.connectionMode, mistlib:ready.version,
+    Object.assign(result, { keep:ready.keep, helloDelivery:ready.helloDelivery,
+      connectionMode:ready.connectionMode, mistlib:ready.version,
       cap:ready.maxConnectionCount, hopCount:ready.hopCount });
   } else result.mistlib = ready;
 }
@@ -179,18 +180,23 @@ try {
       const calls = rows.filter(r => r.signals.filter(t => t>=start && t<end).length === 1).length;
       const sum = key => rows.reduce((n,r)=>n+r[key],0);
       const within = warnings.filter(([at]) => at>=start&&at<end);
+      summary.load = stageLoad(result.resources, start, end);
       Object.assign(summary, { relay:relay.metrics(),crewPeers:sum('ownPeers'),crewMessages:sum('ownPackets'),
         forcedFlush:within.filter(([,type])=>type==='flush').length,
         workerDrops:within.filter(([,type])=>type==='drop').length,
+        forcedFlushTotal:warnings.filter(([,type])=>type==='flush').length,
+        workerDropsTotal:warnings.filter(([,type])=>type==='drop').length,
         disconnects:rows.flatMap(r=>r.dropped).filter(([t])=>t>=start&&t<end).length,
         overflow:sum('overflow'), held:sum('held'), expired:sum('expired'),
         malformed:sum('malformed'), ice, calls, warnings:sum('warnings'),
         totalApplicationTx:sum('txBytes'), totalApplicationRx:sum('rxBytes'),
         maxBuffered:Math.max(...rows.map(r=>r.maxBuffered)), jitterP95Ms:jitter[Math.ceil(.95*jitter.length)-1],
         jitterMaxMs:jitter.at(-1) });
-      summary.passed &&= ice.passed && !errors.length && calls===count &&
+      summary.passed &&= summary.load.samples>0 && !summary.load.saturated &&
+        ice.passed && !errors.length && calls===count &&
         summary.signals.expected>0 && summary.signals.delivered===summary.signals.expected &&
-        !summary.overflow && !summary.malformed && !summary.crewPeers && !summary.crewMessages &&
+        !summary.overflow && !summary.forcedFlushTotal && !summary.workerDropsTotal &&
+        !summary.malformed && !summary.crewPeers && !summary.crewMessages &&
         !summary.hello.missing && summary.minSamples >= 100 && summary.meanHz >= 3.6;
     }
     result.stages.push({ count, rampMs: start - ramp - result.warmupMs, start, end,
@@ -198,6 +204,7 @@ try {
     console.log(count, JSON.stringify({ ...summary, nodes: undefined, diagnostics: undefined }), errors);
     await save();
     if (voyage) {
+      if (!summary.load.samples || summary.load.saturated) throw Error('Host CPU saturated or unobserved');
       if (!summary.ice.passed) throw Error('Production transport validation failed');
       if (!summary.passed) throw Error('Production quality gate missed');
     } else if (!summary.activeNodes || summary.invalid || summary.loopback !== summary.connectedPCs)

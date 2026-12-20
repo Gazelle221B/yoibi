@@ -40,6 +40,7 @@ export function createShipNode(id, sea, relay = DEFAULT_NOSTR_RELAY_URL, iceServ
   }
 
   return new ShipNode(id, {
+    maxConnectionCount: 16, hopCount: 1,
     signalingUrl: url.href,
     signaling: {
       mode: 'nostr',

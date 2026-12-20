@@ -20,6 +20,17 @@ export async function baseline() {
   await delay(5000);
   return busyPercent(before, cpuTotals());
 }
+// Saturated hosts may run unrelated jobs during a stage. Retain the full
+// observation for diagnosis, but exclude it from reproducible fleet records.
+export function stageLoad(samples, start, end) {
+  const rows=samples.filter(s=>s.at>=start && s.at<end && Number.isFinite(s.systemBusyPct));
+  const peak=rows.reduce((m,s)=>Math.max(m,s.systemBusyPct),0);
+  const high=rows.filter(s=>s.systemBusyPct>=95).length;
+  const chrome=rows.map(s=>s.chromeCores).filter(Number.isFinite);
+  return { samples:rows.length, high, peak, saturated:rows.length>0&&2*high>=rows.length,
+    averageCores:chrome.length?+(chrome.reduce((a,b)=>a+b,0)/chrome.length).toFixed(2):null };
+}
+
 export function memoryLimits(stages) {
   const maxShips = stages?.at(-1);
   if (!Number.isInteger(maxShips) || maxShips < 1) throw Error('Missing ship count for memory guard');

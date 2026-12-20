@@ -4,7 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { createDidIdentity, didSignerFromIdentity } from '@tik-choco/mistseed/identity/core';
 import {
   EVENT_RAW, EVENT_AOI_NODES, EVENT_AOI_LEFT, EVENT_PEER_DISCONNECTED, EVENT_ALL_CONNECTIONS_LOST,
-  DELIVERY_RELIABLE, DELIVERY_UNRELIABLE_ORDERED,
+  DELIVERY_RELIABLE, DELIVERY_UNRELIABLE, DELIVERY_UNRELIABLE_ORDERED,
 } from '@tik-choco/mistlib-web';
 import { createShipNode, subscribe } from '../web/mist/crew-node.js';
 import { joinFleet } from '../web/mist/fleet.js';
@@ -128,7 +128,8 @@ test('private sea, room-bound captain, AOI nearest 12, throttled traffic and tea
   assert.equal(a.link.node.getConfig().aoiRange, 480);
   assert.ok(packets.every(p => p.room === room && p.to && !Buffer.from(p.bytes).includes(sea)));
   assert.ok(packets.every(p => p.bytes[0] === STATE ?
-    p.bytes.length === 32 && p.delivery === DELIVERY_UNRELIABLE_ORDERED : p.delivery === DELIVERY_RELIABLE));
+    p.bytes.length === 32 && p.delivery === DELIVERY_UNRELIABLE_ORDERED :
+    control(p)[0] === 'hello' && p.delivery === DELIVERY_UNRELIABLE));
   const previous = packets.length;
   for (let i = 0; i < 249; i++) step(1);
   assert.equal(packets.length, previous);
@@ -175,6 +176,7 @@ test('mutual 300m and 6s inclusive, signed bank at 44m, duplicated packets pay a
   a.fleet.signal(4);
   await until(() => b.signals.length === 1);
   const signal = packets.at(-1);
+  assert.equal(signal.delivery, DELIVERY_RELIABLE);
   assert.equal(b.signals[0].tag, b.fleet.ships()[0].tag);
   assert.equal(b.signals[0].id, a.id);
   assert.equal(b.signals[0].kind, 4);
@@ -190,6 +192,7 @@ test('mutual 300m and 6s inclusive, signed bank at 44m, duplicated packets pay a
   step(250);
   await until(() => a.fleet.stats().bonus === 50 && b.fleet.stats().bonus === 50);
   for (const p of packets.slice().filter(p => p.bytes[0] === CONTROL && ['bank', 'ack'].includes(control(p)[0]))) {
+    assert.equal(p.delivery, DELIVERY_RELIABLE);
     (p.to === b.id ? b : a).emit(EVENT_RAW, p.from, p.bytes);
   }
   step(250);
@@ -264,6 +267,34 @@ test('room loss invalidates in-flight verification and sound', async t => {
   await delay(20);
   assert.equal(b.signals.length, 0);
   assert.equal(b.fleet.stats().peers, 0);
+});
+
+test('an unordered hello can pass an ordered bank without suppressing it or rolling back the lease', async t => {
+  const { a, b, step } = await harness(t);
+  a.fleet.signal();
+  b.fleet.signal();
+  await until(() => a.fleet.stats().links && b.fleet.stats().links);
+  let bank;
+  const original = a.link.node.sendMessage;
+  a.link.node.sendMessage = (to,bytes,delivery,room) => {
+    if (bytes[0] === CONTROL && control({ bytes })[0] === 'bank') {
+      bank = { bytes, delivery };
+      return;
+    }
+    original(to,bytes,delivery,room);
+  };
+  a.state = { ...ship(43), score: 100, voyages: 1, tide: 1 };
+  step(10);
+  await until(() => bank);
+  assert.equal(bank.delivery, DELIVERY_RELIABLE);
+  const old = await signEvent(a.identity, ['hello', seed, b.id, Date.now(), 2]);
+  a.state.tide = 5;
+  step(250);
+  await until(() => b.fleet.ships()[0]?.tide === 5);
+  b.emit(EVENT_RAW, a.id, old);
+  b.emit(EVENT_RAW, a.id, bank.bytes);
+  await until(() => a.fleet.stats().bonus === 50 && b.fleet.stats().bonus === 50);
+  assert.equal(b.fleet.ships()[0].tide, 5);
 });
 
 test('signed bank waits for matching post-unload state on the independent channel', async t => {

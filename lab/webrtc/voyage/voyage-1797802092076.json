@@ -1,0 +1,2212 @@
+{
+  "layout": "split8x4",
+  "stagesRequested": [
+    8,
+    16,
+    24
+  ],
+  "mode": "voyage",
+  "hopCount": 1,
+  "framesPerPage": 4,
+  "started": "2026-12-20T21:28:12.076Z",
+  "cap": 16,
+  "aoiMeters": 480,
+  "tickMs": 250,
+  "bytes": 32,
+  "warmupMs": 12000,
+  "durationMs": 12000,
+  "peakWorkingSetMiB": 2744,
+  "stages": [
+    {
+      "count": 8,
+      "rampMs": 2466,
+      "start": 1797802111965,
+      "end": 1797802123965,
+      "peakSoFarMiB": 970,
+      "passed": true,
+      "activeNodes": 8,
+      "meanHz": 3.906,
+      "durationMs": 12000,
+      "sampleCount": 960,
+      "minSamples": 120,
+      "missingSampleNodes": 0,
+      "invalid": 0,
+      "hello": {
+        "observed": 8,
+        "missing": 0,
+        "p95Ms": 2585
+      },
+      "mutual": {
+        "expected": 3120,
+        "delivered": 3120,
+        "recallPct": 100,
+        "ageP95Ms": 256
+      },
+      "oneWay": {
+        "expected": 3120,
+        "delivered": 3120,
+        "recallPct": 100,
+        "ageP95Ms": 256
+      },
+      "all": {
+        "expected": 3120,
+        "delivered": 3120,
+        "recallPct": 100,
+        "ageP95Ms": 256
+      },
+      "signals": {
+        "expected": 26,
+        "delivered": 26,
+        "recallPct": 100
+      },
+      "missedHorns": {
+        "sender": {
+          "unobserved": 0,
+          "outside": 0,
+          "unverified": 0,
+          "noPosition": 0,
+          "ready": 0
+        },
+        "receiver": {
+          "unobserved": 0,
+          "outside": 0,
+          "unverified": 0,
+          "noPosition": 0,
+          "ready": 0
+        }
+      },
+      "absent": {
+        "notSelected": 0,
+        "unverified": 0,
+        "noPosition": 0,
+        "unclassified": 0
+      },
+      "paths": {
+        "pending": 0,
+        "disconnected": 0,
+        "outside": 0,
+        "rank": 0,
+        "lease": 0,
+        "expiredHello": 0,
+        "position": 0,
+        "rejected": 0,
+        "unknown": 0
+      },
+      "reverse": {
+        "unobserved": 0,
+        "notSelected": 0,
+        "unverified": 0,
+        "verified": 0
+      },
+      "expectedDirect": 3120,
+      "missingOnIndirectPct": null,
+      "load": {
+        "samples": 16,
+        "high": 0,
+        "peak": 12.8,
+        "saturated": false,
+        "averageCores": 0.23
+      },
+      "relay": {
+        "accepted": 16,
+        "denied": 0,
+        "forced": 0,
+        "events": 190,
+        "deliveries": 429,
+        "scopes": 9,
+        "scopeLimit": 256,
+        "dominant": {
+          "events": 182,
+          "deliveries": 421,
+          "discovery": 8,
+          "signaling": 174
+        },
+        "other": {
+          "events": 8,
+          "deliveries": 8
+        },
+        "unclassified": {
+          "events": 0,
+          "deliveries": 0
+        },
+        "dominantSharePct": 95.789,
+        "otherSharePct": 4.211,
+        "unclassifiedSharePct": 0,
+        "dominantDeliverySharePct": 98.135,
+        "otherDeliverySharePct": 1.865
+      },
+      "crewPeers": 0,
+      "crewMessages": 0,
+      "forcedFlush": 0,
+      "workerDrops": 0,
+      "forcedFlushTotal": 0,
+      "workerDropsTotal": 0,
+      "disconnects": 0,
+      "overflow": 0,
+      "held": 0,
+      "expired": 0,
+      "malformed": 0,
+      "ice": {
+        "passed": true,
+        "unavailable": {
+          "closed": 0,
+          "local": 0,
+          "remote": 0,
+          "mirror": 0,
+          "ports": 0
+        },
+        "active": 42,
+        "direct": 42,
+        "paired": 0,
+        "missing": 0,
+        "other": 0,
+        "portMissing": 0,
+        "inlineCandidates": 0,
+        "trickleCandidates": 42,
+        "filtered": 42,
+        "candidateResults": {
+          "ok": 42,
+          "filtered": 42
+        },
+        "retryP95Ms": null,
+        "retryMaxMs": null,
+        "rttP95Ms": 1,
+        "bytesSent": 4113077,
+        "bytesReceived": 4113077
+      },
+      "calls": 8,
+      "warnings": 0,
+      "totalApplicationTx": 125441,
+      "totalApplicationRx": 120938,
+      "maxBuffered": 712,
+      "jitterP95Ms": 4,
+      "jitterMaxMs": 6
+    },
+    {
+      "count": 16,
+      "rampMs": 2263,
+      "start": 1797802139269,
+      "end": 1797802151269,
+      "peakSoFarMiB": 1850,
+      "passed": true,
+      "activeNodes": 16,
+      "meanHz": 3.891,
+      "durationMs": 12000,
+      "sampleCount": 1918,
+      "minSamples": 119,
+      "missingSampleNodes": 0,
+      "invalid": 0,
+      "hello": {
+        "observed": 16,
+        "missing": 0,
+        "p95Ms": 3038
+      },
+      "mutual": {
+        "expected": 14384,
+        "delivered": 14384,
+        "recallPct": 100,
+        "ageP95Ms": 256
+      },
+      "oneWay": {
+        "expected": 14384,
+        "delivered": 14384,
+        "recallPct": 100,
+        "ageP95Ms": 256
+      },
+      "all": {
+        "expected": 14384,
+        "delivered": 14384,
+        "recallPct": 100,
+        "ageP95Ms": 256
+      },
+      "signals": {
+        "expected": 120,
+        "delivered": 120,
+        "recallPct": 100
+      },
+      "missedHorns": {
+        "sender": {
+          "unobserved": 0,
+          "outside": 0,
+          "unverified": 0,
+          "noPosition": 0,
+          "ready": 0
+        },
+        "receiver": {
+          "unobserved": 0,
+          "outside": 0,
+          "unverified": 0,
+          "noPosition": 0,
+          "ready": 0
+        }
+      },
+      "absent": {
+        "notSelected": 0,
+        "unverified": 0,
+        "noPosition": 0,
+        "unclassified": 0
+      },
+      "paths": {
+        "pending": 0,
+        "disconnected": 0,
+        "outside": 0,
+        "rank": 0,
+        "lease": 0,
+        "expiredHello": 0,
+        "position": 0,
+        "rejected": 0,
+        "unknown": 0
+      },
+      "reverse": {
+        "unobserved": 0,
+        "notSelected": 0,
+        "unverified": 0,
+        "verified": 0
+      },
+      "expectedDirect": 13860,
+      "missingOnIndirectPct": null,
+      "load": {
+        "samples": 16,
+        "high": 0,
+        "peak": 20.1,
+        "saturated": false,
+        "averageCores": 1.64
+      },
+      "relay": {
+        "accepted": 32,
+        "denied": 0,
+        "forced": 0,
+        "events": 499,
+        "deliveries": 1584,
+        "scopes": 17,
+        "scopeLimit": 256,
+        "dominant": {
+          "events": 483,
+          "deliveries": 1568,
+          "discovery": 16,
+          "signaling": 467
+        },
+        "other": {
+          "events": 16,
+          "deliveries": 16
+        },
+        "unclassified": {
+          "events": 0,
+          "deliveries": 0
+        },
+        "dominantSharePct": 96.794,
+        "otherSharePct": 3.206,
+        "unclassifiedSharePct": 0,
+        "dominantDeliverySharePct": 98.99,
+        "otherDeliverySharePct": 1.01
+      },
+      "crewPeers": 0,
+      "crewMessages": 0,
+      "forcedFlush": 0,
+      "workerDrops": 0,
+      "forcedFlushTotal": 0,
+      "workerDropsTotal": 0,
+      "disconnects": 0,
+      "overflow": 0,
+      "held": 0,
+      "expired": 0,
+      "malformed": 0,
+      "ice": {
+        "passed": true,
+        "unavailable": {
+          "closed": 0,
+          "local": 0,
+          "remote": 0,
+          "mirror": 0,
+          "ports": 0
+        },
+        "active": 166,
+        "direct": 166,
+        "paired": 0,
+        "missing": 0,
+        "other": 0,
+        "portMissing": 0,
+        "inlineCandidates": 2,
+        "trickleCandidates": 169,
+        "filtered": 169,
+        "candidateResults": {
+          "ok": 169,
+          "filtered": 169
+        },
+        "retryP95Ms": null,
+        "retryMaxMs": null,
+        "rttP95Ms": 3,
+        "bytesSent": 32777841,
+        "bytesReceived": 32777841
+      },
+      "calls": 16,
+      "warnings": 0,
+      "totalApplicationTx": 725116,
+      "totalApplicationRx": 706816,
+      "maxBuffered": 1798,
+      "jitterP95Ms": 4,
+      "jitterMaxMs": 7
+    },
+    {
+      "count": 24,
+      "rampMs": 2455,
+      "start": 1797802166880,
+      "end": 1797802178880,
+      "peakSoFarMiB": 2744,
+      "passed": true,
+      "activeNodes": 24,
+      "meanHz": 3.885,
+      "durationMs": 12000,
+      "sampleCount": 2881,
+      "minSamples": 119,
+      "missingSampleNodes": 0,
+      "invalid": 0,
+      "hello": {
+        "observed": 24,
+        "missing": 0,
+        "p95Ms": 2585
+      },
+      "mutual": {
+        "expected": 29051,
+        "delivered": 29050,
+        "recallPct": 99.997,
+        "ageP95Ms": 257
+      },
+      "oneWay": {
+        "expected": 30011,
+        "delivered": 29051,
+        "recallPct": 96.801,
+        "ageP95Ms": 259
+      },
+      "all": {
+        "expected": 30971,
+        "delivered": 30011,
+        "recallPct": 96.9,
+        "ageP95Ms": 259
+      },
+      "signals": {
+        "expected": 243,
+        "delivered": 243,
+        "recallPct": 100
+      },
+      "missedHorns": {
+        "sender": {
+          "unobserved": 0,
+          "outside": 0,
+          "unverified": 0,
+          "noPosition": 0,
+          "ready": 0
+        },
+        "receiver": {
+          "unobserved": 0,
+          "outside": 0,
+          "unverified": 0,
+          "noPosition": 0,
+          "ready": 0
+        }
+      },
+      "absent": {
+        "notSelected": 1,
+        "unverified": 0,
+        "noPosition": 0,
+        "unclassified": 0
+      },
+      "paths": {
+        "pending": 0,
+        "disconnected": 0,
+        "outside": 0,
+        "rank": 1,
+        "lease": 0,
+        "expiredHello": 0,
+        "position": 0,
+        "rejected": 0,
+        "unknown": 0
+      },
+      "reverse": {
+        "unobserved": 0,
+        "notSelected": 0,
+        "unverified": 0,
+        "verified": 0
+      },
+      "expectedDirect": 24128,
+      "missingOnIndirectPct": 0,
+      "load": {
+        "samples": 16,
+        "high": 0,
+        "peak": 27,
+        "saturated": false,
+        "averageCores": 4.24
+      },
+      "relay": {
+        "accepted": 48,
+        "denied": 0,
+        "forced": 0,
+        "events": 913,
+        "deliveries": 3624,
+        "scopes": 25,
+        "scopeLimit": 256,
+        "dominant": {
+          "events": 889,
+          "deliveries": 3600,
+          "discovery": 24,
+          "signaling": 865
+        },
+        "other": {
+          "events": 24,
+          "deliveries": 24
+        },
+        "unclassified": {
+          "events": 0,
+          "deliveries": 0
+        },
+        "dominantSharePct": 97.371,
+        "otherSharePct": 2.629,
+        "unclassifiedSharePct": 0,
+        "dominantDeliverySharePct": 99.338,
+        "otherDeliverySharePct": 0.662
+      },
+      "crewPeers": 0,
+      "crewMessages": 0,
+      "forcedFlush": 0,
+      "workerDrops": 0,
+      "forcedFlushTotal": 0,
+      "workerDropsTotal": 0,
+      "disconnects": 8,
+      "overflow": 0,
+      "held": 0,
+      "expired": 0,
+      "malformed": 0,
+      "ice": {
+        "passed": true,
+        "unavailable": {
+          "closed": 0,
+          "local": 0,
+          "remote": 0,
+          "mirror": 0,
+          "ports": 0
+        },
+        "active": 294,
+        "direct": 294,
+        "paired": 0,
+        "missing": 0,
+        "other": 0,
+        "portMissing": 0,
+        "inlineCandidates": 3,
+        "trickleCandidates": 332,
+        "filtered": 332,
+        "candidateResults": {
+          "ok": 332,
+          "filtered": 332
+        },
+        "retryP95Ms": null,
+        "retryMaxMs": null,
+        "rttP95Ms": 7,
+        "bytesSent": 94657318,
+        "bytesReceived": 94657956
+      },
+      "calls": 24,
+      "warnings": 0,
+      "totalApplicationTx": 2036599,
+      "totalApplicationRx": 1990611,
+      "maxBuffered": 1798,
+      "jitterP95Ms": 4,
+      "jitterMaxMs": 9
+    }
+  ],
+  "errors": [],
+  "gapMeters": 190,
+  "orbitMeters": 20,
+  "sampleMs": 100,
+  "selection": 12,
+  "signalsPerNode": 1,
+  "gate": "mutual95-age500-signals100-ice100-noqueue-host",
+  "keep": 16,
+  "baseline": [
+    7.23
+  ],
+  "sampler": "chrome-process-info-windows-rss",
+  "memoryLimits": {
+    "maxWorkingSetMiB": 4624,
+    "minFreeMiB": 32768
+  },
+  "resources": [
+    {
+      "at": 1797802097498,
+      "rssMiB": 158,
+      "freeMiB": 96945,
+      "processes": 0,
+      "chromeCores": null,
+      "chromeCoresByType": null,
+      "systemBusyPct": null
+    },
+    {
+      "at": 1797802097950,
+      "rssMiB": 355,
+      "freeMiB": 96827,
+      "processes": 4,
+      "chromeCores": 0,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0,
+        "network": 0,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 32.3
+    },
+    {
+      "at": 1797802098710,
+      "rssMiB": 652,
+      "freeMiB": 96694,
+      "processes": 7,
+      "chromeCores": 1.61,
+      "chromeCoresByType": {
+        "browser": 1.31,
+        "renderer": 0,
+        "network": 0.13,
+        "gpu": 0.17,
+        "other": 0.01
+      },
+      "systemBusyPct": 14.6
+    },
+    {
+      "at": 1797802099468,
+      "rssMiB": 835,
+      "freeMiB": 96589,
+      "processes": 9,
+      "chromeCores": 0.65,
+      "chromeCoresByType": {
+        "browser": 0.23,
+        "renderer": 0.31,
+        "network": 0.1,
+        "gpu": 0.02,
+        "other": 0
+      },
+      "systemBusyPct": 11.6
+    },
+    {
+      "at": 1797802100227,
+      "rssMiB": 873,
+      "freeMiB": 96475,
+      "processes": 9,
+      "chromeCores": 0.65,
+      "chromeCoresByType": {
+        "browser": 0.08,
+        "renderer": 0.48,
+        "network": 0.09,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 15.9
+    },
+    {
+      "at": 1797802100960,
+      "rssMiB": 890,
+      "freeMiB": 96524,
+      "processes": 9,
+      "chromeCores": 0.53,
+      "chromeCoresByType": {
+        "browser": 0.04,
+        "renderer": 0.42,
+        "network": 0.07,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 14.9
+    },
+    {
+      "at": 1797802101706,
+      "rssMiB": 899,
+      "freeMiB": 96518,
+      "processes": 9,
+      "chromeCores": 0.39,
+      "chromeCoresByType": {
+        "browser": 0.03,
+        "renderer": 0.31,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.2
+    },
+    {
+      "at": 1797802102452,
+      "rssMiB": 907,
+      "freeMiB": 96518,
+      "processes": 9,
+      "chromeCores": 0.4,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 0.33,
+        "network": 0.06,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 7.9
+    },
+    {
+      "at": 1797802103204,
+      "rssMiB": 911,
+      "freeMiB": 96511,
+      "processes": 9,
+      "chromeCores": 0.28,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 0.22,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.4
+    },
+    {
+      "at": 1797802103955,
+      "rssMiB": 913,
+      "freeMiB": 96499,
+      "processes": 9,
+      "chromeCores": 0.25,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 0.2,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 4.4
+    },
+    {
+      "at": 1797802104703,
+      "rssMiB": 912,
+      "freeMiB": 96466,
+      "processes": 9,
+      "chromeCores": 0.24,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 0.19,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.7
+    },
+    {
+      "at": 1797802105456,
+      "rssMiB": 915,
+      "freeMiB": 96475,
+      "processes": 9,
+      "chromeCores": 0.28,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.23,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.5
+    },
+    {
+      "at": 1797802106209,
+      "rssMiB": 917,
+      "freeMiB": 96514,
+      "processes": 9,
+      "chromeCores": 0.24,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.2,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.1
+    },
+    {
+      "at": 1797802106955,
+      "rssMiB": 920,
+      "freeMiB": 96717,
+      "processes": 9,
+      "chromeCores": 0.25,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.2,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.6
+    },
+    {
+      "at": 1797802107726,
+      "rssMiB": 923,
+      "freeMiB": 96622,
+      "processes": 9,
+      "chromeCores": 0.21,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.16,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 8.8
+    },
+    {
+      "at": 1797802108453,
+      "rssMiB": 925,
+      "freeMiB": 96525,
+      "processes": 9,
+      "chromeCores": 0.32,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 0.24,
+        "network": 0.06,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 15.7
+    },
+    {
+      "at": 1797802109212,
+      "rssMiB": 929,
+      "freeMiB": 96620,
+      "processes": 9,
+      "chromeCores": 0.24,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.19,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.1
+    },
+    {
+      "at": 1797802109956,
+      "rssMiB": 910,
+      "freeMiB": 96654,
+      "processes": 9,
+      "chromeCores": 0.26,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.2,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.8
+    },
+    {
+      "at": 1797802110702,
+      "rssMiB": 912,
+      "freeMiB": 96658,
+      "processes": 9,
+      "chromeCores": 0.21,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.17,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.8
+    },
+    {
+      "at": 1797802111458,
+      "rssMiB": 913,
+      "freeMiB": 96647,
+      "processes": 9,
+      "chromeCores": 0.23,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.3
+    },
+    {
+      "at": 1797802112223,
+      "rssMiB": 916,
+      "freeMiB": 96618,
+      "processes": 9,
+      "chromeCores": 0.22,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.17,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.4
+    },
+    {
+      "at": 1797802112954,
+      "rssMiB": 919,
+      "freeMiB": 96624,
+      "processes": 9,
+      "chromeCores": 0.24,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.19,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 7.9
+    },
+    {
+      "at": 1797802113716,
+      "rssMiB": 922,
+      "freeMiB": 96605,
+      "processes": 9,
+      "chromeCores": 0.22,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.7
+    },
+    {
+      "at": 1797802114458,
+      "rssMiB": 927,
+      "freeMiB": 96569,
+      "processes": 9,
+      "chromeCores": 0.24,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.2,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.3
+    },
+    {
+      "at": 1797802115213,
+      "rssMiB": 931,
+      "freeMiB": 96554,
+      "processes": 9,
+      "chromeCores": 0.21,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.17,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.4
+    },
+    {
+      "at": 1797802115958,
+      "rssMiB": 933,
+      "freeMiB": 96543,
+      "processes": 9,
+      "chromeCores": 0.23,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.3
+    },
+    {
+      "at": 1797802116721,
+      "rssMiB": 935,
+      "freeMiB": 96524,
+      "processes": 9,
+      "chromeCores": 0.22,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.17,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.8
+    },
+    {
+      "at": 1797802117463,
+      "rssMiB": 939,
+      "freeMiB": 97062,
+      "processes": 9,
+      "chromeCores": 0.23,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.1
+    },
+    {
+      "at": 1797802118213,
+      "rssMiB": 942,
+      "freeMiB": 96738,
+      "processes": 9,
+      "chromeCores": 0.21,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 0.16,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.5
+    },
+    {
+      "at": 1797802118965,
+      "rssMiB": 946,
+      "freeMiB": 96644,
+      "processes": 9,
+      "chromeCores": 0.23,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 7.1
+    },
+    {
+      "at": 1797802119722,
+      "rssMiB": 951,
+      "freeMiB": 96619,
+      "processes": 9,
+      "chromeCores": 0.23,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.4
+    },
+    {
+      "at": 1797802120465,
+      "rssMiB": 954,
+      "freeMiB": 96582,
+      "processes": 9,
+      "chromeCores": 0.24,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.19,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 6.8
+    },
+    {
+      "at": 1797802121216,
+      "rssMiB": 956,
+      "freeMiB": 96546,
+      "processes": 9,
+      "chromeCores": 0.2,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.16,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 8
+    },
+    {
+      "at": 1797802121973,
+      "rssMiB": 958,
+      "freeMiB": 96461,
+      "processes": 9,
+      "chromeCores": 0.28,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.22,
+        "network": 0.06,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 12.8
+    },
+    {
+      "at": 1797802122708,
+      "rssMiB": 960,
+      "freeMiB": 96533,
+      "processes": 9,
+      "chromeCores": 0.24,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.19,
+        "network": 0.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 10.5
+    },
+    {
+      "at": 1797802123469,
+      "rssMiB": 962,
+      "freeMiB": 96513,
+      "processes": 9,
+      "chromeCores": 0.23,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 7
+    },
+    {
+      "at": 1797802124214,
+      "rssMiB": 965,
+      "freeMiB": 96496,
+      "processes": 9,
+      "chromeCores": 0.21,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.16,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 5.9
+    },
+    {
+      "at": 1797802124984,
+      "rssMiB": 970,
+      "freeMiB": 96646,
+      "processes": 9,
+      "chromeCores": 0.23,
+      "chromeCoresByType": {
+        "browser": 0,
+        "renderer": 0.18,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 8.4
+    },
+    {
+      "at": 1797802125241,
+      "rssMiB": 1164,
+      "freeMiB": 96554,
+      "processes": 13,
+      "chromeCores": 0.34,
+      "chromeCoresByType": {
+        "browser": 0.05,
+        "renderer": 0.25,
+        "network": 0.04,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 31.9
+    },
+    {
+      "at": 1797802125756,
+      "rssMiB": 1423,
+      "freeMiB": 96401,
+      "processes": 16,
+      "chromeCores": 2.31,
+      "chromeCoresByType": {
+        "browser": 1.5,
+        "renderer": 0.38,
+        "network": 0.23,
+        "gpu": 0.19,
+        "other": 0.02
+      },
+      "systemBusyPct": 19.9
+    },
+    {
+      "at": 1797802126556,
+      "rssMiB": 1636,
+      "freeMiB": 96253,
+      "processes": 18,
+      "chromeCores": 1.19,
+      "chromeCoresByType": {
+        "browser": 0.25,
+        "renderer": 0.74,
+        "network": 0.18,
+        "gpu": 0.01,
+        "other": 0
+      },
+      "systemBusyPct": 12.9
+    },
+    {
+      "at": 1797802127284,
+      "rssMiB": 1683,
+      "freeMiB": 96215,
+      "processes": 18,
+      "chromeCores": 2.14,
+      "chromeCoresByType": {
+        "browser": 0.19,
+        "renderer": 1.61,
+        "network": 0.33,
+        "gpu": 0.01,
+        "other": 0
+      },
+      "systemBusyPct": 12.7
+    },
+    {
+      "at": 1797802128047,
+      "rssMiB": 1717,
+      "freeMiB": 96192,
+      "processes": 19,
+      "chromeCores": 1.24,
+      "chromeCoresByType": {
+        "browser": 0.07,
+        "renderer": 0.95,
+        "network": 0.21,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.3
+    },
+    {
+      "at": 1797802128781,
+      "rssMiB": 1714,
+      "freeMiB": 96183,
+      "processes": 18,
+      "chromeCores": 1.52,
+      "chromeCoresByType": {
+        "browser": 0.08,
+        "renderer": 1.15,
+        "network": 0.29,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.1
+    },
+    {
+      "at": 1797802129517,
+      "rssMiB": 1724,
+      "freeMiB": 96175,
+      "processes": 18,
+      "chromeCores": 1.49,
+      "chromeCoresByType": {
+        "browser": 0.04,
+        "renderer": 1.12,
+        "network": 0.33,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 10.5
+    },
+    {
+      "at": 1797802130276,
+      "rssMiB": 1732,
+      "freeMiB": 96175,
+      "processes": 18,
+      "chromeCores": 1.48,
+      "chromeCoresByType": {
+        "browser": 0.03,
+        "renderer": 1.12,
+        "network": 0.33,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.5
+    },
+    {
+      "at": 1797802131021,
+      "rssMiB": 1735,
+      "freeMiB": 96398,
+      "processes": 18,
+      "chromeCores": 1.4,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 1.05,
+        "network": 0.33,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 10.9
+    },
+    {
+      "at": 1797802131779,
+      "rssMiB": 1739,
+      "freeMiB": 96200,
+      "processes": 18,
+      "chromeCores": 1.48,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 1.12,
+        "network": 0.34,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.3
+    },
+    {
+      "at": 1797802132554,
+      "rssMiB": 1744,
+      "freeMiB": 96148,
+      "processes": 18,
+      "chromeCores": 1.25,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 0.94,
+        "network": 0.3,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 10.5
+    },
+    {
+      "at": 1797802133293,
+      "rssMiB": 1753,
+      "freeMiB": 96099,
+      "processes": 18,
+      "chromeCores": 1.82,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.38,
+        "network": 0.43,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 15.8
+    },
+    {
+      "at": 1797802134024,
+      "rssMiB": 1762,
+      "freeMiB": 96135,
+      "processes": 18,
+      "chromeCores": 1.41,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.06,
+        "network": 0.34,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 11
+    },
+    {
+      "at": 1797802134777,
+      "rssMiB": 1770,
+      "freeMiB": 96128,
+      "processes": 18,
+      "chromeCores": 1.25,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 0.95,
+        "network": 0.3,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.2
+    },
+    {
+      "at": 1797802135538,
+      "rssMiB": 1780,
+      "freeMiB": 96105,
+      "processes": 18,
+      "chromeCores": 1.42,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 1.05,
+        "network": 0.35,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 10.4
+    },
+    {
+      "at": 1797802136292,
+      "rssMiB": 1785,
+      "freeMiB": 96061,
+      "processes": 18,
+      "chromeCores": 1.52,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.16,
+        "network": 0.35,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 11.8
+    },
+    {
+      "at": 1797802137035,
+      "rssMiB": 1793,
+      "freeMiB": 96052,
+      "processes": 18,
+      "chromeCores": 1.38,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.04,
+        "network": 0.33,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9
+    },
+    {
+      "at": 1797802137787,
+      "rssMiB": 1801,
+      "freeMiB": 96026,
+      "processes": 18,
+      "chromeCores": 1.35,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.01,
+        "network": 0.33,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.8
+    },
+    {
+      "at": 1797802138564,
+      "rssMiB": 1800,
+      "freeMiB": 96033,
+      "processes": 18,
+      "chromeCores": 1.43,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.08,
+        "network": 0.34,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 11.8
+    },
+    {
+      "at": 1797802139297,
+      "rssMiB": 1803,
+      "freeMiB": 95967,
+      "processes": 18,
+      "chromeCores": 1.83,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.38,
+        "network": 0.44,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 18.6
+    },
+    {
+      "at": 1797802140056,
+      "rssMiB": 1806,
+      "freeMiB": 96020,
+      "processes": 18,
+      "chromeCores": 1.82,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.39,
+        "network": 0.42,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 18.4
+    },
+    {
+      "at": 1797802140844,
+      "rssMiB": 1808,
+      "freeMiB": 95963,
+      "processes": 18,
+      "chromeCores": 1.42,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.09,
+        "network": 0.33,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 17.2
+    },
+    {
+      "at": 1797802141552,
+      "rssMiB": 1817,
+      "freeMiB": 95931,
+      "processes": 18,
+      "chromeCores": 1.78,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.35,
+        "network": 0.41,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 16.5
+    },
+    {
+      "at": 1797802142309,
+      "rssMiB": 1819,
+      "freeMiB": 95915,
+      "processes": 18,
+      "chromeCores": 1.77,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.35,
+        "network": 0.42,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 17.7
+    },
+    {
+      "at": 1797802143038,
+      "rssMiB": 1820,
+      "freeMiB": 95907,
+      "processes": 18,
+      "chromeCores": 1.65,
+      "chromeCoresByType": {
+        "browser": 0.03,
+        "renderer": 1.25,
+        "network": 0.38,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 14.4
+    },
+    {
+      "at": 1797802143790,
+      "rssMiB": 1821,
+      "freeMiB": 95882,
+      "processes": 18,
+      "chromeCores": 1.48,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.12,
+        "network": 0.34,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 11.6
+    },
+    {
+      "at": 1797802144554,
+      "rssMiB": 1824,
+      "freeMiB": 95869,
+      "processes": 18,
+      "chromeCores": 1.46,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.1,
+        "network": 0.34,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 11.7
+    },
+    {
+      "at": 1797802145298,
+      "rssMiB": 1827,
+      "freeMiB": 95823,
+      "processes": 18,
+      "chromeCores": 1.7,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.3,
+        "network": 0.39,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 13.8
+    },
+    {
+      "at": 1797802146074,
+      "rssMiB": 1831,
+      "freeMiB": 95826,
+      "processes": 18,
+      "chromeCores": 1.57,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.19,
+        "network": 0.37,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.1
+    },
+    {
+      "at": 1797802146811,
+      "rssMiB": 1840,
+      "freeMiB": 95826,
+      "processes": 18,
+      "chromeCores": 1.62,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.23,
+        "network": 0.38,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 9.5
+    },
+    {
+      "at": 1797802147552,
+      "rssMiB": 1840,
+      "freeMiB": 95860,
+      "processes": 18,
+      "chromeCores": 1.62,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.25,
+        "network": 0.36,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 11.4
+    },
+    {
+      "at": 1797802148286,
+      "rssMiB": 1842,
+      "freeMiB": 95848,
+      "processes": 18,
+      "chromeCores": 1.58,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.21,
+        "network": 0.37,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 10
+    },
+    {
+      "at": 1797802149062,
+      "rssMiB": 1845,
+      "freeMiB": 95808,
+      "processes": 18,
+      "chromeCores": 1.48,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.13,
+        "network": 0.35,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 14.5
+    },
+    {
+      "at": 1797802149805,
+      "rssMiB": 1848,
+      "freeMiB": 95735,
+      "processes": 18,
+      "chromeCores": 1.7,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.31,
+        "network": 0.38,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 14.2
+    },
+    {
+      "at": 1797802150542,
+      "rssMiB": 1848,
+      "freeMiB": 95729,
+      "processes": 18,
+      "chromeCores": 1.79,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.37,
+        "network": 0.41,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 15.9
+    },
+    {
+      "at": 1797802151314,
+      "rssMiB": 1850,
+      "freeMiB": 95777,
+      "processes": 18,
+      "chromeCores": 1.49,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.14,
+        "network": 0.35,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 11.8
+    },
+    {
+      "at": 1797802152092,
+      "rssMiB": 1850,
+      "freeMiB": 95730,
+      "processes": 18,
+      "chromeCores": 1.83,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 1.41,
+        "network": 0.41,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 23.5
+    },
+    {
+      "at": 1797802152793,
+      "rssMiB": 2065,
+      "freeMiB": 95611,
+      "processes": 22,
+      "chromeCores": 2.11,
+      "chromeCoresByType": {
+        "browser": 0.09,
+        "renderer": 1.63,
+        "network": 0.39,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 35
+    },
+    {
+      "at": 1797802153629,
+      "rssMiB": 2364,
+      "freeMiB": 95533,
+      "processes": 25,
+      "chromeCores": 4.13,
+      "chromeCoresByType": {
+        "browser": 1.27,
+        "renderer": 2.01,
+        "network": 0.67,
+        "gpu": 0.16,
+        "other": 0.01
+      },
+      "systemBusyPct": 21.5
+    },
+    {
+      "at": 1797802154373,
+      "rssMiB": 2552,
+      "freeMiB": 95463,
+      "processes": 27,
+      "chromeCores": 3.94,
+      "chromeCoresByType": {
+        "browser": 0.39,
+        "renderer": 2.78,
+        "network": 0.75,
+        "gpu": 0.02,
+        "other": 0
+      },
+      "systemBusyPct": 20.6
+    },
+    {
+      "at": 1797802155146,
+      "rssMiB": 2597,
+      "freeMiB": 95428,
+      "processes": 27,
+      "chromeCores": 3.55,
+      "chromeCoresByType": {
+        "browser": 0.15,
+        "renderer": 2.7,
+        "network": 0.69,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 22.1
+    },
+    {
+      "at": 1797802155881,
+      "rssMiB": 2614,
+      "freeMiB": 95387,
+      "processes": 27,
+      "chromeCores": 4.05,
+      "chromeCoresByType": {
+        "browser": 0.16,
+        "renderer": 3.06,
+        "network": 0.83,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.6
+    },
+    {
+      "at": 1797802156647,
+      "rssMiB": 2633,
+      "freeMiB": 95370,
+      "processes": 27,
+      "chromeCores": 3.69,
+      "chromeCoresByType": {
+        "browser": 0.06,
+        "renderer": 2.83,
+        "network": 0.8,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.6
+    },
+    {
+      "at": 1797802157405,
+      "rssMiB": 2645,
+      "freeMiB": 96105,
+      "processes": 27,
+      "chromeCores": 4.53,
+      "chromeCoresByType": {
+        "browser": 0.08,
+        "renderer": 3.49,
+        "network": 0.96,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 24.6
+    },
+    {
+      "at": 1797802158206,
+      "rssMiB": 2656,
+      "freeMiB": 95754,
+      "processes": 27,
+      "chromeCores": 4.49,
+      "chromeCoresByType": {
+        "browser": 0.07,
+        "renderer": 3.44,
+        "network": 0.98,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 31.8
+    },
+    {
+      "at": 1797802158897,
+      "rssMiB": 2660,
+      "freeMiB": 95594,
+      "processes": 27,
+      "chromeCores": 5.29,
+      "chromeCoresByType": {
+        "browser": 0.05,
+        "renderer": 4.09,
+        "network": 1.15,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 31.5
+    },
+    {
+      "at": 1797802159633,
+      "rssMiB": 2668,
+      "freeMiB": 95576,
+      "processes": 27,
+      "chromeCores": 4.19,
+      "chromeCoresByType": {
+        "browser": 0.04,
+        "renderer": 3.21,
+        "network": 0.94,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 19
+    },
+    {
+      "at": 1797802160371,
+      "rssMiB": 2679,
+      "freeMiB": 95609,
+      "processes": 27,
+      "chromeCores": 4.36,
+      "chromeCoresByType": {
+        "browser": 0.03,
+        "renderer": 3.35,
+        "network": 0.98,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 23.3
+    },
+    {
+      "at": 1797802161116,
+      "rssMiB": 2687,
+      "freeMiB": 95592,
+      "processes": 27,
+      "chromeCores": 4.05,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.11,
+        "network": 0.92,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 22
+    },
+    {
+      "at": 1797802161889,
+      "rssMiB": 2696,
+      "freeMiB": 95544,
+      "processes": 27,
+      "chromeCores": 3.89,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 2.99,
+        "network": 0.89,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.8
+    },
+    {
+      "at": 1797802162649,
+      "rssMiB": 2699,
+      "freeMiB": 95550,
+      "processes": 27,
+      "chromeCores": 3.75,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 2.89,
+        "network": 0.85,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 23.6
+    },
+    {
+      "at": 1797802163398,
+      "rssMiB": 2706,
+      "freeMiB": 95532,
+      "processes": 27,
+      "chromeCores": 4.08,
+      "chromeCoresByType": {
+        "browser": 0.03,
+        "renderer": 3.11,
+        "network": 0.94,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 19.9
+    },
+    {
+      "at": 1797802164159,
+      "rssMiB": 2712,
+      "freeMiB": 95463,
+      "processes": 27,
+      "chromeCores": 4.23,
+      "chromeCoresByType": {
+        "browser": 0.04,
+        "renderer": 3.2,
+        "network": 0.99,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 24.7
+    },
+    {
+      "at": 1797802164905,
+      "rssMiB": 2716,
+      "freeMiB": 95395,
+      "processes": 27,
+      "chromeCores": 4.56,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.54,
+        "network": 1,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 28.1
+    },
+    {
+      "at": 1797802165631,
+      "rssMiB": 2719,
+      "freeMiB": 95492,
+      "processes": 27,
+      "chromeCores": 4.56,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.5,
+        "network": 1.03,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 22.5
+    },
+    {
+      "at": 1797802166389,
+      "rssMiB": 2721,
+      "freeMiB": 95477,
+      "processes": 27,
+      "chromeCores": 4.25,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.29,
+        "network": 0.95,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 23
+    },
+    {
+      "at": 1797802167130,
+      "rssMiB": 2725,
+      "freeMiB": 95473,
+      "processes": 27,
+      "chromeCores": 3.85,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 2.93,
+        "network": 0.9,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 17.8
+    },
+    {
+      "at": 1797802167886,
+      "rssMiB": 2724,
+      "freeMiB": 95470,
+      "processes": 27,
+      "chromeCores": 4.15,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.18,
+        "network": 0.95,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.3
+    },
+    {
+      "at": 1797802168656,
+      "rssMiB": 2726,
+      "freeMiB": 95459,
+      "processes": 27,
+      "chromeCores": 3.93,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.02,
+        "network": 0.89,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.2
+    },
+    {
+      "at": 1797802169403,
+      "rssMiB": 2726,
+      "freeMiB": 95418,
+      "processes": 27,
+      "chromeCores": 4.17,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 3.2,
+        "network": 0.95,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 19.4
+    },
+    {
+      "at": 1797802170148,
+      "rssMiB": 2724,
+      "freeMiB": 95383,
+      "processes": 27,
+      "chromeCores": 4.73,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.66,
+        "network": 1.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 24.1
+    },
+    {
+      "at": 1797802170884,
+      "rssMiB": 2727,
+      "freeMiB": 95452,
+      "processes": 27,
+      "chromeCores": 4.61,
+      "chromeCoresByType": {
+        "browser": 0.06,
+        "renderer": 3.52,
+        "network": 1.03,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 27
+    },
+    {
+      "at": 1797802171642,
+      "rssMiB": 2728,
+      "freeMiB": 95444,
+      "processes": 27,
+      "chromeCores": 3.84,
+      "chromeCoresByType": {
+        "browser": 0.03,
+        "renderer": 2.93,
+        "network": 0.88,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 22.2
+    },
+    {
+      "at": 1797802172399,
+      "rssMiB": 2732,
+      "freeMiB": 95440,
+      "processes": 27,
+      "chromeCores": 4.49,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.47,
+        "network": 1,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 21.7
+    },
+    {
+      "at": 1797802173114,
+      "rssMiB": 2736,
+      "freeMiB": 95408,
+      "processes": 27,
+      "chromeCores": 4.52,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.45,
+        "network": 1.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 24.4
+    },
+    {
+      "at": 1797802173881,
+      "rssMiB": 2737,
+      "freeMiB": 95390,
+      "processes": 27,
+      "chromeCores": 4.14,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.21,
+        "network": 0.92,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 19.2
+    },
+    {
+      "at": 1797802174621,
+      "rssMiB": 2737,
+      "freeMiB": 95385,
+      "processes": 27,
+      "chromeCores": 4.09,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.14,
+        "network": 0.93,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.6
+    },
+    {
+      "at": 1797802175384,
+      "rssMiB": 2740,
+      "freeMiB": 95369,
+      "processes": 27,
+      "chromeCores": 4.11,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 3.16,
+        "network": 0.93,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 16.7
+    },
+    {
+      "at": 1797802176152,
+      "rssMiB": 2744,
+      "freeMiB": 95349,
+      "processes": 27,
+      "chromeCores": 4.02,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 3.07,
+        "network": 0.93,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 24.6
+    },
+    {
+      "at": 1797802176910,
+      "rssMiB": 2692,
+      "freeMiB": 95380,
+      "processes": 27,
+      "chromeCores": 4.25,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.3,
+        "network": 0.94,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 22.5
+    },
+    {
+      "at": 1797802177636,
+      "rssMiB": 2696,
+      "freeMiB": 95365,
+      "processes": 27,
+      "chromeCores": 4.24,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.25,
+        "network": 0.97,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 20.7
+    },
+    {
+      "at": 1797802178359,
+      "rssMiB": 2697,
+      "freeMiB": 95321,
+      "processes": 27,
+      "chromeCores": 4.71,
+      "chromeCoresByType": {
+        "browser": 0.02,
+        "renderer": 3.65,
+        "network": 1.05,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 23.3
+    },
+    {
+      "at": 1797802179153,
+      "rssMiB": 2699,
+      "freeMiB": 95327,
+      "processes": 27,
+      "chromeCores": 3.72,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 2.84,
+        "network": 0.87,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 19.2
+    },
+    {
+      "at": 1797802179897,
+      "rssMiB": 2703,
+      "freeMiB": 95289,
+      "processes": 27,
+      "chromeCores": 4.11,
+      "chromeCoresByType": {
+        "browser": 0.01,
+        "renderer": 3.16,
+        "network": 0.94,
+        "gpu": 0,
+        "other": 0
+      },
+      "systemBusyPct": 22.7
+    }
+  ],
+  "chrome": "159.0.8154.112",
+  "helloDelivery": 2,
+  "connectionMode": "node_list_aoi_guard",
+  "mistlib": "0.8.0-beta.6"
+}

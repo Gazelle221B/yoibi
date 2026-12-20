@@ -1,5 +1,5 @@
 import {
-  DELIVERY_RELIABLE, DELIVERY_UNRELIABLE_ORDERED, EVENT_RAW, EVENT_AOI_NODES,
+  DELIVERY_RELIABLE, DELIVERY_UNRELIABLE, DELIVERY_UNRELIABLE_ORDERED, EVENT_RAW, EVENT_AOI_NODES,
   EVENT_AOI_LEFT, EVENT_PEER_DISCONNECTED, EVENT_ALL_CONNECTIONS_LOST,
   EVENT_ROOM_LEFT, EVENT_ROOM_JOIN_FAILED,
 } from '@tik-choco/mistlib-web';
@@ -11,6 +11,7 @@ import {
 
 const LIMIT = 12, KEEP = 16, RANGE = 480, LEASE = 12000, BONUS = 50;
 const HOLD = 1000;
+export const HELLO_DELIVERY = DELIVERY_UNRELIABLE;
 const decoder = new TextDecoder();
 const active = new WeakSet();
 
@@ -40,7 +41,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
   if (!Number.isFinite(aoiRange) || !node.setConfig({ aoiRange: RANGE })) throw new Error('海域のAOI設定に失敗しました');
   active.add(node);
   const identity = { sea, room, id, seed, signer: book.signer };
-  const peers = new Map(), seen = new Map(), heard = new Map();
+  const peers = new Map(), seen = new Map(), heard = new Map(), greeted = new Map();
   let overflow = 0, held = 0, expired = 0;
   let epoch = 0;
   let local, closed = false, ready = false, off, lastSend = -Infinity;
@@ -76,7 +77,9 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       const bytes = await signEvent(signing, message);
       if (epoch !== version || (type === 'signal' && Date.now() - at > HOLD)) return;
       if ((type === 'bank' || type === 'ack') && !p.visible) return;
-      return send(p, bytes, DELIVERY_RELIABLE);
+      // A new signed lease supersedes an old one. Never let a missed
+      // discovery beacon hold ordered calls and receipts behind a gap.
+      return send(p, bytes, type === 'hello' ? HELLO_DELIVERY : DELIVERY_RELIABLE);
     }).catch(report);
     return at;
   }
@@ -225,8 +228,8 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       deliver(p, now);
       return;
     }
-    if (msg.at <= (seen.get(p.id) ?? 0)) return;
     if (msg.type === 'hello') {
+      if (msg.at <= (greeted.get(p.id) ?? 0)) return;
       for (const other of peers.values()) {
         if (other !== p && other.did === msg.did && other.expires > now) return;
       }
@@ -234,10 +237,10 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
       p.did = msg.did;
       firstVerifiedAt ||= now;
       p.expires = now + LEASE;
-      seen.set(p.id, msg.at);
+      greeted.set(p.id, msg.at);
       return;
     }
-    if (!p.visible || !fresh(p, now)) return;
+    if (msg.at <= (seen.get(p.id) ?? 0) || !p.visible || !fresh(p, now)) return;
     seen.set(p.id, msg.at);
     receipt(p, msg.type, msg.args, now);
   }
@@ -323,6 +326,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     lastSend = now;
     for (const [key, at] of seen) if (now - at > WINDOW) seen.delete(key);
     for (const [key, at] of heard) if (now - at > HOLD) heard.delete(key);
+    for (const [key, at] of greeted) if (now - at > WINDOW) greeted.delete(key);
     try { node.updatePosition(state.x, 0, state.z, room); } catch (error) { report(error); }
     const bytes = encodeShip(state, seed, now, now - lastSignal < 1000 ? hint : 0);
     for (const p of peers.values()) {
@@ -375,7 +379,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     epoch++;
     seed = newSeed;
     identity.seed = newSeed;
-    peers.clear(); seen.clear(); heard.clear(); local = undefined; firstVerifiedAt = 0;
+    peers.clear(); seen.clear(); heard.clear(); greeted.clear(); local = undefined; firstVerifiedAt = 0;
     lastSend = lastSignal = -Infinity; hint = 0; lastError = undefined;
     return true;
   }
@@ -387,6 +391,7 @@ export async function joinFleet({ link, sea, book, seed, onStatus = () => {}, on
     peers.clear();
     seen.clear();
     heard.clear();
+    greeted.clear();
     active.delete(node);
     if (node.isRoomJoined(room)) node.leaveRoom(room);
     if (node.isRoomJoined(link.room) && node.getConfig().aoiRange === RANGE) node.setConfig({ aoiRange });

@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { memoryLimits, cpuUsage } from './monitor.mjs';
+import { memoryLimits, cpuUsage, stageLoad } from './monitor.mjs';
+
+test('saturation only counts valid samples captured in the stage', () => {
+  const samples=[null,0,95,100,12].map((systemBusyPct,at)=>({at,systemBusyPct,chromeCores:at+0.5}));
+  assert.deepEqual(stageLoad(samples,0,3),{samples:2,high:1,peak:95,saturated:true,averageCores:2});
+  assert.equal(stageLoad(samples,1,5).saturated,true);
+  assert.equal(stageLoad(samples,1,2).saturated,false);
+  assert.equal(stageLoad(samples,0,1).samples,0);
+});
 
 test('memory guards follow the largest requested stage', () => {
   assert.deepEqual(memoryLimits([8,16,48,64]), {maxWorkingSetMiB:10624,minFreeMiB:32768});

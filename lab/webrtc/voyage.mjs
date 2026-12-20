@@ -3,6 +3,7 @@
 import { EVENT_AOI_NODES, EVENT_NEIGHBORS, EVENT_PEER_CONNECTED, EVENT_PEER_DISCONNECTED,
   EVENT_RAW, getVersion, setLogLevel } from '@tik-choco/mistlib-web';
 import { openVessel } from '../../web/mist/companion.js';
+import { HELLO_DELIVERY } from '../../web/mist/fleet.js';
 import { installIceAudit } from './voyage-ice.mjs';
 
 import { CONTROL, STATE, WINDOW } from '../../web/mist/fleet-protocol.js';
@@ -87,7 +88,8 @@ window.start = async ({ index, invite, epoch }) => {
     previous = t;
     for (const c of channels) if (c.readyState === 'open') maxBuffered = Math.max(maxBuffered, c.bufferedAmount);
   }, 100);
-  return { version: await getVersion(), maxConnectionCount, hopCount, aoiRange, connectionMode, keep:vessel.fleet.stats().keep };
+  return { version: await getVersion(), maxConnectionCount, hopCount, aoiRange, connectionMode,
+    helloDelivery:HELLO_DELIVERY, keep:vessel.fleet.stats().keep };
 };
 
 window.horn = time => {
