@@ -42,7 +42,7 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --release --locked
 npm.cmd test
-node --test lab/webrtc/*.test.mjs
+node --test lab/webrtc/*.test.mjs lab/webrtc/harbour/*.test.mjs
 node tools/notices.mjs --check
 ```
 
@@ -60,7 +60,9 @@ node tools/smoke-crew.mjs
 node tools/measure-web.mjs
 ```
 
-船の数を増やす試験は [WebRTC](../lab/webrtc) と [仮想オーバーレイ](../lab/overlay) の各手順に分けています。ゲーム描画のテストとは別に行ってください。
+[公開版を一晩通して遊ぶ試験](performance.md#公開版で一灯から二十灯まで)、[4K の描画試験](performance.md#公開版の高解像度描画)、[海図ごとの操船試験](performance.md#手続き生成した海図を最後まで走る) にそれぞれの実行手順を載せています。
+
+船を増やす試験は、[同じ画面での僚船](../lab/webrtc/harbour/README.md)、[WebRTC の位置同期](../lab/webrtc/README.md)、[署名付きの霧笛](../lab/webrtc/voyage/README.md)、[仮想オーバーレイ](../lab/overlay) に分けています。描画や音声の性能を測るときは一度に一つずつ実行してください。
 
 ## ゲームのカメラで撮る
 

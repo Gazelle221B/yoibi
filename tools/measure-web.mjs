@@ -1,5 +1,5 @@
-// Real foreground requestAnimationFrame measurements, using the isolated
-// loopback browser fixture. Run after rebuilding dist with the current Wasm.
+// Foreground requestAnimationFrame measurements. Use --pages for the published
+// build. Otherwise rebuild dist and run against the isolated loopback fixture.
 // YOIBI_MEASURE_SECONDS=15, YOIBI_MEASURE_WIDTH=1920,
 // YOIBI_MEASURE_HEIGHT=1080, YOIBI_MEASURE_WORKERS=4,
 // YOIBI_MEASURE_OUTPUT=artifacts/browser/performance.json.
@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { measurePageGpu } from './pages-gpu.mjs';
 
 const fields={draws:3,triangles:4,particles:5,simulated:6,visible:7,
   activeWorkers:8,configuredWorkers:10,lights:20,job_ms:21};
@@ -32,25 +33,31 @@ function numeric(name,fallback,min,max){
   return n;
 }
 
-// Hooks are installed only in the measured browser by Playwright. Observe the
-// adapter the game actually uses and successful submissions without waiting on
-// GPU work, which would serialize the frame pipeline.
-function instrument(){
-  const sample={adapter:null,submissions:0};
-  window.gpuMeter=sample;
-  const request=GPUAdapter.prototype.requestDevice;
-  GPUAdapter.prototype.requestDevice=async function(...args){
-    const device=await request.apply(this,args);
-    const info=this.info;
-    sample.adapter={vendor:info.vendor,isFallback:info.isFallbackAdapter??this.isFallbackAdapter};
-    return device;
-  };
-  const submit=GPUQueue.prototype.submit;
-  GPUQueue.prototype.submit=function(...args){
-    const result=submit.apply(this,args);
-    sample.submissions++;
-    return result;
-  };
+async function openMeter(width,height,workers){
+  const q=`workers=${workers}&height=${height}`;
+  if(process.argv.includes('--pages')){
+    const base=new URL('https://gazelle221b.github.io/yoibi/');
+    const {openHarbour}=await import('./pages-escort-fixture.mjs');
+    const session=await openHarbour(base,null,{width,height});
+    try{
+      await session.page.goto(base.href+'?instrument=on&'+q,{waitUntil:'domcontentloaded',timeout:90000});
+      await session.ready();
+      return {...session,source:base.href,close:()=>session.browser.close()};
+    }catch(error){await session.browser.close();throw error;}
+  }
+  const {fixture}=await import('./browser-fixture.mjs');
+  const lab=await fixture();
+  try{
+    const player=await lab.player('meter',{w:width,h:height,instrument:measurePageGpu,q});
+    // The fixture blocks DNS. Also reject external literal-IP requests.
+    await player.page.context().route('**/*',route=>{
+      const u=new URL(route.request().url());
+      return u.origin===lab.origin||['data:','blob:'].includes(u.protocol)
+        ?route.continue():route.abort();
+    });
+    return {...player,browser:lab.browser,close:lab.close,source:'loopback',
+      checkNetwork:()=>assert.equal(lab.errors.length,0,'Browser errors occurred')};
+  }catch(error){await lab.close();throw error;}
 }
 
 async function run(){
@@ -61,17 +68,9 @@ async function run(){
   for(const n of [width,height,workers])assert.ok(Number.isInteger(n));
   const output=resolve(process.env.YOIBI_MEASURE_OUTPUT||'artifacts/browser/performance.json');
   assert.ok(!/^c:/i.test(output),'Measurement output must stay outside C drive');
-  const { fixture }=await import('./browser-fixture.mjs');
-  const lab=await fixture();
+  const lab=await openMeter(width,height,workers);
   try{
-    const {page,press,state}=await lab.player('meter',{w:width,h:height,
-      instrument,q:`workers=${workers}&height=${height}`});
-    // Fixture blocks DNS. Routing also prevents literal-IP external requests.
-    await page.context().route('**/*',route=>{
-      const u=new URL(route.request().url());
-      return u.origin===lab.origin||['data:','blob:'].includes(u.protocol)
-        ?route.continue():route.abort();
-    });
+    const {page,press,state}=lab;
     await page.bringToFront();
     await press('KeyG'); // Manual input dismisses the title and prevents idle tour.
     await page.waitForTimeout(2500);
@@ -80,9 +79,9 @@ async function run(){
     assert.equal(initial.isolated,true);
     assert.ok(initial.metrics.length>=23,'Rebuild Wasm with light/job/clock readout fields');
     assert.ok(!/swiftshader|llvmpipe|software/i.test(initial.adapter),'Hardware WebGPU required');
-    const adapter=await page.evaluate(()=>window.gpuMeter.adapter);
+    const adapter=await page.evaluate(()=>window.pagesGpu.adapter);
     assert.equal(adapter?.isFallback,false,'Hardware GPU must be confirmed on the active adapter');
-    const report={schema:2,adapter,browser:lab.browser.version(),viewport:{width,height},render:{width:initial.width,height:initial.height,scale:1},
+    const report={schema:2,source:lab.source,adapter,browser:lab.browser.version(),viewport:{width,height},render:{width:initial.width,height:initial.height,scale:1},
       requestedWorkers:workers,clock:'foreground requestAnimationFrame',
       note:'One isolated browser on one computer. Frame intervals include presentation and browser scheduling.',
       sailing:null,battle:null,fleet:null,stability:{errors:0,hiddenFrames:0,resizeFrames:0,stalledFrames:0,noSubmission:0},
@@ -99,12 +98,12 @@ async function run(){
             if(s.width!==width||s.height!==height)resized++;
             if(last){
               if(s.frame<=priorFrame)stalled++;
-              if(window.gpuMeter.submissions<=priorSubmit)noSubmission++;
+              if(window.pagesGpu.submissions<=priorSubmit)noSubmission++;
               const item={dt:now-last,shot:fleet?Math.floor(s.metrics[22]/12)%4:0};
               for(const [name,index]of Object.entries(fields))item[name]=s.metrics[index];
               samples.push(item);
             }
-            last=now;priorFrame=s.frame;priorSubmit=window.gpuMeter.submissions;
+            last=now;priorFrame=s.frame;priorSubmit=window.pagesGpu.submissions;
             if(now-start<duration*1000)requestAnimationFrame(frame);
             else{clearTimeout(timeout);done({samples,hidden,resized,stalled,noSubmission});}
           }
@@ -142,10 +141,9 @@ async function run(){
     assert.equal(returned.metrics[6],0);assert.equal(returned.metrics[20],0);
     assert.ok(returned.position[9]>=before[9]);
     report.checks.returnToVoyage=true;
-    report.stability.errors=lab.errors.length;
+    await lab.checkNetwork();
     await mkdir(dirname(output),{recursive:true});
     await writeFile(output,JSON.stringify(report,null,2)+'\n');
-    assert.equal(lab.errors.length,0,'Browser errors occurred');
     console.log('Foreground performance report written',output);
   }finally{await lab.close();}
 }

@@ -7,6 +7,27 @@ import { tmpdir } from 'node:os';
 import { chromium } from 'playwright-core';
 import { measurePageGpu } from './pages-gpu.mjs';
 
+// Only linked neighbours can acknowledge a delivery. An acknowledgement can
+// follow the captain's ledger signature, but must arrive before the next port.
+// This checks a settled recording, never a prediction from the initial fleet.
+export function verifyFleetAwards(events) {
+  const returns=events.filter(e=>e.name==='port');
+  const save=events.find(e=>e.name==='save');
+  assert.ok(returns.length&&save,'Need both a return and a closing score');
+  let points=0;
+  for(const [i,{links,bonus,voyages}] of returns.entries()){
+    assert.equal(voyages,i+1);
+    assert.ok(Number.isInteger(links)&&links>=0&&links<=3);
+    assert.ok(bonus>=points&&bonus%50===0,'Missing or fractional prior award');
+    points+=links*50;
+    assert.ok(bonus<=points,'Award for an unlinked escort');
+  }
+  assert.ok(points>0,'No linked deliveries');
+  assert.equal(save.voyages,returns.length);
+  assert.equal(save.bonus,points,'One award per linked ship at each return');
+  return points;
+}
+
 // Run the watchdog outside the renderer. If a hidden or stalled page stops
 // requesting frames, the caller can still close it and save the failed stage.
 export async function sampleWithin(observation,limitMs) {
