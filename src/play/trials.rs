@@ -799,17 +799,17 @@ fn every_song_is_reachable_by_arrows_and_pointer_and_hotkeys_stay() {
         paint(&mut v, w, h);
         let size = v.ink.size();
         let row = |i: usize, dy: f32| {
-            let y = size.y * 0.5 - 328. + 136. + i as f32 * 34. + dy;
+            let y = size.y * 0.5 - 328. + 136. + i as f32 * 32. + dy;
             (0.68, y / size.y)
         };
         for i in 0..LIST.len() {
-            for dy in [-16.5, 0., 16.5] {
+            for dy in [-15.5, 0., 15.5] {
                 let (x, y) = row(i, dy);
                 assert_eq!(v.pointer(x, y, true), 3);
                 assert_eq!(v.selected as usize, i, "{w}x{h} row {i} {dy}");
             }
         }
-        assert_eq!(v.songs.id, Some(music::DAWN));
+        assert_eq!(v.songs.id, Some(LIST.len() as u8 - 1));
         paint(&mut v, w, h);
     }
 }

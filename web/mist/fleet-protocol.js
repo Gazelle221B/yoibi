@@ -73,7 +73,7 @@ async function digest(parts) {
 
 export async function seaRoom(sea) {
   checkInvite(sea);
-  return 'yoibi-sea-' + await digest(['yoibi/sea/v2', sea]);
+  return 'yoibi-sea-' + await digest(['yoibi/sea/v3', sea]);
 }
 
 // Include the private invitation in the digest, never in the packet. The SDK

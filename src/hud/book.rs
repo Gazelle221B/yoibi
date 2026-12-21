@@ -93,7 +93,7 @@ fn band(u: &mut Ink, p: Vec2, width: f32, selected: bool, tall: f32) {
     }
 }
 /// Height of a row in the songbook. Each row is exactly as tall as the zone that answers a click.
-const SONG_ROW: f32 = 34.;
+const SONG_ROW: f32 = 32.;
 /// Where the first song row of the songbook is centered, below the top of its column.
 const FIRST_SONG: f32 = 136.;
 /// Where the controls under the songbook are centered, below the top of its column.
@@ -536,7 +536,7 @@ mod tests {
             assert!(!line.contains("MiniMax"), "{}", song.name);
         }
         let ace = LIST.iter().filter(|s| s.maker == "ACE Music").count();
-        assert_eq!(ace, 14, "every song is ACE Music");
+        assert_eq!(ace, 15, "every song is ACE Music");
         // The rows, the rule above them and the controls below them never share a point.
         let last = FIRST_SONG + (LIST.len() - 1) as f32 * SONG_ROW;
         assert!(last + SONG_ROW * 0.5 <= SONG_CONTROLS - 18.);

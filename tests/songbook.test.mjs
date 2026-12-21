@@ -7,10 +7,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-test('songbook mirrors all 14 game files, excluding the 14 shorter crew cues',async()=>{
+test('songbook mirrors all 15 game files, excluding the 14 shorter crew cues',async()=>{
   const songs=await songbook();
-  assert.equal(songs.length,14);
-  assert.equal(new Set(songs.map(s=>s.name)).size,14);
+  assert.equal(songs.length,15);
+  assert.equal(new Set(songs.map(s=>s.name)).size,15);
   assert.equal(songs.slice(0,12).reduce((n,s)=>n+Math.round(s.seconds*1000),0),587220);
   for(const item of songs) {
     assert.ok((await stat(new URL('../assets/songs/'+item.id+'.ogg',import.meta.url))).size>1024);
@@ -98,7 +98,7 @@ test('the first 12 tracks keep their recast original and translated LRC bytes',a
 });
 test('ACE tracks include the vocal and instrumental in appended positions',async()=>{
   const songs=await songbook();
-  assert.deepEqual(songs.slice(12).map(s=>s.id),['count','dawn']);
+  assert.deepEqual(songs.slice(12).map(s=>s.id),['count','dawn','capstan']);
   assert.deepEqual(songs[13].lyrics,[[0,'','']]);
 });
 
@@ -108,13 +108,13 @@ test('songbook reads model credits and instrumental cues and rejects missing att
   await mkdir(join(dir,'tools'));await mkdir(join(dir,'src'));
   await copyFile(new URL('../tools/songbook.mjs',import.meta.url),join(dir,'tools/songbook.mjs'));
   const {songbook:read}=await import(pathToFileURL(join(dir,'tools/songbook.mjs')));
-  const ids=['heave','home','tavern','thread','gulls','hammer','embers','glass','hush','whale','return','red','count','dawn'];
-  const source='pub const FILES: [&str; 14] = ['+ids.map(id=>JSON.stringify(id+'.ogg')).join(',')+'];\n'+
-    'pub static LIST: [Song; 14] = [\n'+ids.map((id,i)=>'Song { name: "'+id+'", category: "folk", maker: "ACE Music", words: &[(0, "", "")], },').join('\n')+'\n];\npub const LENGTH: [f32;14] = [5.;14];';
+  const ids=['heave','home','tavern','thread','gulls','hammer','embers','glass','hush','whale','return','red','count','dawn','capstan'];
+  const source='pub const FILES: [&str; 15] = ['+ids.map(id=>JSON.stringify(id+'.ogg')).join(',')+'];\n'+
+    'pub static LIST: [Song; 15] = [\n'+ids.map((id,i)=>'Song { name: "'+id+'", category: "folk", maker: "ACE Music", words: &[(0, "", "")], },').join('\n')+'\n];\npub const LENGTH: [f32;15] = [5.;15];';
   await writeFile(join(dir,'src/songs.rs'),source);
   await writeFile(join(dir,'tools/mix.json'),JSON.stringify({songs:ids.map(id=>[id,id+'.flac',0,5])}));
   const songs=await read();
-  assert.equal(songs.length,14);
+  assert.equal(songs.length,15);
   assert.equal(songs[12].maker,'ACE Music');
   assert.equal(lrc(songs[13],1),'[al:宵火航路　YOIBI]\n[ar:AI music generated with ACE Music]\n[ti:dawn]\n[00:00.00]\n');
   await writeFile(join(dir,'src/songs.rs'),source.replace('maker: "ACE Music"','maker: "unknown"'));

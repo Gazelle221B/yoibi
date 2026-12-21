@@ -268,12 +268,12 @@ mod tests {
     fn expanded_songbook_preserves_the_save_format_and_bounds_song_ids() {
         let game = tide::Game::new(2026);
         assert_eq!(FORMAT, u32::from_le_bytes(*b"YB04"));
-        for song in [0, 1, 12, 13, 14] {
+        for song in [0, 1, 12, 13, 14, 15] {
             let restored = unseal(&snapshot(game.frame(), song, 0, 0)).unwrap();
             assert_eq!(restored.song, song);
             assert_eq!(&restored.state, game.frame());
         }
-        assert!(unseal(&snapshot(game.frame(), 15, 0, 0)).is_none());
+        assert!(unseal(&snapshot(game.frame(), 16, 0, 0)).is_none());
         assert!(unseal(&snapshot(game.frame(), u8::MAX, 0, 0)).is_none());
     }
     #[test]

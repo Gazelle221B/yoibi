@@ -1,6 +1,6 @@
 //! The songbook numbers are also the identifiers used by the crew protocol.
 //! Game time is authoritative. A link never transfers songs or voice clips.
-pub const FILES: [&str; 28] = [
+pub const FILES: [&str; 29] = [
     "heave.ogg",
     "home.ogg",
     "tavern.ogg",
@@ -15,6 +15,7 @@ pub const FILES: [&str; 28] = [
     "red.ogg",
     "count.ogg",
     "dawn.ogg",
+    "capstan.ogg",
     "start.ogg",
     "land.ogg",
     "sail.ogg",
@@ -42,7 +43,7 @@ pub struct Song {
     beats: &'static [u16],
     words: &'static [(u16, &'static str, &'static str)],
 }
-pub static LIST: [Song; 14] = [
+pub static LIST: [Song; 15] = [
     Song {
         name: "Haul Her High",
         maker: "ACE Music",
@@ -904,11 +905,79 @@ pub static LIST: [Song; 14] = [
         ],
         words: &[(0, "", "")],
     },
+    Song {
+        name: "Walk Her Round",
+        maker: "ACE Music",
+        category: "錨巻き唄",
+        unlock: 5,
+        beats: &[
+            18, 597, 1173, 1750, 2323, 2905, 3480, 4058, 4628, 5207, 5770, 6348, 6924, 7506, 8077,
+            8659, 9230, 9808, 10384, 10960, 11540, 12113, 12697, 13272, 13848, 14424, 14996, 15580,
+            16153, 16735, 17305, 17887, 18453, 19031, 19611, 20191, 20761, 21341, 21922, 22498,
+            23074, 23652, 24230, 24804, 25382, 25958, 26534, 27108, 27688, 28268, 28842, 29418,
+            29994, 30572, 31148, 31722, 32300, 32881, 33458, 34036, 34610, 35188, 35766, 36342,
+            36917, 37494, 38060, 38639, 39218, 39800, 40378, 40953, 41531, 42112, 42689, 43271,
+            43842, 44422, 44999, 45579,
+        ],
+        words: &[
+            (
+                3668,
+                "錨は冷たい黒泥で眠ってる　回せ、回せ",
+                "The anchor sleeps in the cold black mud, walk her round!",
+            ),
+            (
+                9048,
+                "足を踏み鳴らして叩き起こせ　回せ、回せ",
+                "Wake her up with a stamp and a thud, walk her round!",
+            ),
+            (
+                13046,
+                "回れ、みんな、船倉に灯をのせて",
+                "Round, crew, round, with a lamp in the hold",
+            ),
+            (
+                15738,
+                "回れ、みんな、闇と寒さを抜けて",
+                "Round, crew, round, through the dark and the cold",
+            ),
+            (
+                17908,
+                "古い灯台へ、灯をもうひとつ",
+                "One more light for the lighthouse old",
+            ),
+            (
+                22388,
+                "船尾に影、航跡を嗅ぎまわってる　回せ、回せ",
+                "There's a shadow astern and it's sniffing our wake, walk her round!",
+            ),
+            (
+                26908,
+                "灯はふたつ、帰る港が待っている　回せ、回せ",
+                "Two lights aboard and a home to make, walk her round!",
+            ),
+            (
+                31828,
+                "回れ、みんな、船倉に灯をのせて",
+                "Round, crew, round, with a lamp in the hold",
+            ),
+            (
+                34628,
+                "回れ、みんな、闇と寒さを抜けて",
+                "Round, crew, round, through the dark and the cold",
+            ),
+            (
+                36348,
+                "灯が二十で、夜明けは金色",
+                "Twenty lights and the dawn turns gold",
+            ),
+            (39703, "", ""),
+        ],
+    },
 ];
 
-pub const LENGTH: [f32; 14] = [
+pub const LENGTH: [f32; 15] = [
     39.69, 46.06, 59.35, 47.07, 48.36, 42.10, 53.66, 51.77, 57.78, 51.25, 46.04, 44.09, 54.74,
-    50.02,
+    50.02, 46.11,
 ];
 pub fn line(id: usize, sec: f32) -> (&'static str, &'static str) {
     let words = LIST[id].words;

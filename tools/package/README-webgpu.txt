@@ -38,12 +38,12 @@ copy the boarding link and open it in a second window. Leave the captain's windo
 Use a common host and a trusted wss relay for separate computers. WAN play has not been measured.
 Use the same host and port to retain access to browser-local saved voyages.
 
-AI music generated with ACE Music (https://acemusic.ai); all 14 songs.
+AI music generated with ACE Music (https://acemusic.ai); all 15 songs.
 Built with Fish Audio. All crew calls use Fish Audio Drama 3, with six roles
 cloned from reference voices that Fish Audio Drama 3 itself generated.
 The illustrations were generated with Ming-Image-0.2-Design.
-Open the tavern with T and use F10 for the full 14-track preview.
-Press 1 and then Up once for the dawn instrumental, or twice for the counting song.
+Open the tavern with T and use F10 for the full 15-track preview.
+Press 1 and then Up once for the capstan song, twice for the dawn instrumental, or three times for the counting song.
 Press Enter to play and Space to clap.
 Third-party notices and generated media credits are in docs/third-party.md,
 docs/licenses/, docs/credits.md and dist/assets/licenses/. Keep these with the game.

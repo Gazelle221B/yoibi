@@ -3,9 +3,9 @@ import { signPeerProof, verifyPeerProof } from '@tik-choco/mistseed/peer';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
-// Version 2 adds two song IDs. Keep old clients in separate rooms.
-export const INVITE_VERSION = '2';
-export const SONG_COUNT = 14;
+// Version 3 adds one song ID. Keep old clients in separate rooms.
+export const INVITE_VERSION = '3';
+export const SONG_COUNT = 15;
 export const CONTROL = 128;
 export const TIMEOUT = 12_000;
 const CLOCK_SKEW = 30_000;
@@ -32,7 +32,7 @@ async function digest(value) {
 
 export async function shipRoom(code) {
   checkInvite(code);
-  return 'yoibi-ship-' + await digest(['yoibi/room/v2', code]);
+  return 'yoibi-ship-' + await digest(['yoibi/room/v3', code]);
 }
 
 export function frame(kind, payload) {
@@ -45,7 +45,7 @@ export function frame(kind, payload) {
 // A room name may be visible to the fleet. Bind the *private* invitation as
 // well as the full control message to the proof, without sending the code.
 async function context(code, role, message) {
-  return 'yoibi/crew/v2/' + role + '/' + await digest([code, message]);
+  return 'yoibi/crew/v3/' + role + '/' + await digest([code, message]);
 }
 
 export async function signedControl({ code, room, id, role, signer }, action, to, at, crew) {

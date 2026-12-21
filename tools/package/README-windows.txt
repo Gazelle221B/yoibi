@@ -19,12 +19,12 @@ A DirectX 12 or Vulkan capable GPU and current graphics drivers are required.
 The voyage and its previous backup are saved beside the executable.
 Use F1 for controls and Escape for the menu. F3 displays performance and F4 opens the fleet exhibition.
 
-AI music generated with ACE Music (https://acemusic.ai); all 14 songs.
+AI music generated with ACE Music (https://acemusic.ai); all 15 songs.
 Built with Fish Audio. All crew calls use Fish Audio Drama 3, with six roles
 cloned from reference voices that Fish Audio Drama 3 itself generated.
 The illustrations were generated with Ming-Image-0.2-Design.
-Open the tavern with T and use F10 for the full 14-track preview.
-Press 1 and then Up once for the dawn instrumental, or twice for the counting song.
+Open the tavern with T and use F10 for the full 15-track preview.
+Press 1 and then Up once for the capstan song, twice for the dawn instrumental, or three times for the counting song.
 Press Enter to play and Space to clap.
 Third-party notices and generated media credits are in docs/third-party.md,
 docs/licenses/, docs/credits.md and assets/licenses/. Keep these with the game.

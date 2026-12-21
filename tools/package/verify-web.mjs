@@ -9,7 +9,7 @@ const { WebSocket } = await import(pathToFileURL(join(root, 'node_modules/ws/wra
 const app = await harbour();
 try {
   const songs=(await readdir(join(root,'dist/assets/songs'))).filter(n=>n.endsWith('.ogg'));
-  assert.equal(songs.length,28,'Expected 14 songs and 14 voice cues');
+  assert.equal(songs.length,29,'Expected 15 songs and 14 voice cues');
   const assets=['/', '/pkg/yoibi_bg.wasm', '/pkg/yoibi.js', '/bridge.js', '/companion.html', '/companion.js',
     '/assets/ship.woff2', '/assets/cinzel.woff2', '/assets/plates/book.mp4', '/assets/plates/stamp.png',
     '/assets/plates/inn.png', '/assets/plates/flight.png', '/audio.js','/watch.js','/audio-worklet.js',
