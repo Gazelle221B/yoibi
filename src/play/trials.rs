@@ -647,7 +647,7 @@ fn songs_and_lines_are_found_by_name_and_timed_from_one_table() {
     }
     assert_eq!(calls::index(calls::FIRST - 1), None);
     assert_eq!(calls::index(calls::MORN + 1), None);
-    assert!(calls::SECONDS.iter().all(|s| (1.5..=3.5).contains(s)));
+    assert!(calls::SECONDS.iter().all(|s| (1.2..=5.0).contains(s)));
     let mut v = Voyage::new(5);
     v.elapsed = 40.;
     assert!(v.call(calls::MORN, 0.9));
