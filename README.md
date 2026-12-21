@@ -1,6 +1,6 @@
 # 宵火航路　YOIBI
 
-**[▶ ブラウザーで遊ぶ](https://gazelle221b.github.io/yoibi/)**　·　[実機で一灯から二十灯まで（86 秒）](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-pages-voyage.mp4)　·　[船長の手引き](docs/how-to-play.md)　·　[起動に困ったら](docs/pages.md#起動に困ったら)
+**[▶ ブラウザーで遊ぶ](https://gazelle221b.github.io/yoibi/)**　·　[実機で一灯から二十灯まで（86 秒）](https://www.youtube.com/watch?v=np0Lt7fx1gI)　·　[イメージ映像・CM（33 秒）](https://www.youtube.com/watch?v=jo_Gn26tBQA)　·　[船長の手引き](docs/how-to-play.md)　·　[起動に困ったら](docs/pages.md#起動に困ったら)
 
 ![夕陽を背に、紅い帆で岬を抜ける](docs/media/yoibi.webp)
 
@@ -8,7 +8,7 @@
 
 海に浮かぶ火を拾い、二十灯を港に届けると夜が明けます。船に積めるのは四灯まで。灯を積み増すほど報酬も増えますが、遠くの追手にも見つかります。近くの船の霧笛に応じ、同じ歌を歌えば、少し速く帰れます。
 
-[Windows 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-windows-x64.zip) · [WebGPU 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-webgpu.zip) · [紹介映像と日英字幕（初版・52 秒）](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi.mp4) · [サウンドトラックと歌詞](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-soundtrack.zip) · [配布物と SHA-256](https://github.com/Gazelle221B/yoibi/releases/tag/v0.2.0)
+[Windows 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.3.0/yoibi-0.3.0-windows-x64.zip) · [WebGPU 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.3.0/yoibi-0.3.0-webgpu.zip) · [実機映像と日英字幕](docs/footage.md) · [サウンドトラックと歌詞](https://github.com/Gazelle221B/yoibi/releases/download/v0.3.0/yoibi-0.3.0-soundtrack.zip) · [配布物と SHA-256](https://github.com/Gazelle221B/yoibi/releases/tag/v0.3.0)
 
 全 15 曲の音楽は [ACE Music](https://acemusic.ai) で AI 生成しました。船員の掛け声は Fish Audio Drama 3、挿絵は Ming で制作しています。Built with Fish Audio. [制作クレジット](docs/credits.md)
 
@@ -41,7 +41,7 @@
 ## 技術展示を巡る
 
 - **F2** で展示航海へ。**F3** でフレーム時間、描画量、通信の計器を重ねられます。
-- **F4** で船団を増やし、**H** で光の波紋を送ります。最大 10 万隻の位置と灯を端末内で生成し、近くの船体に描画を割り当てます。[万灯の船団を実機で見る（43 秒）](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-pages-armada.mp4)
+- **F4** で船団を増やし、**H** で光の波紋を送ります。最大 10 万隻の位置と灯を端末内で生成し、近くの船体に描画を割り当てます。[万灯の船団を実機で見る（43 秒）](https://www.youtube.com/watch?v=bmXVcXWTKV0)
 - **N → 技術展示** で、実際の近傍船、署名の確認状況、同じ歌を歌う船、船団点が分かります。僚船はこの PC で動く三つの独立した MistLib ノードです。霧笛、演奏中の曲番号と再生位置、帰港の確認が WebRTC で届きます。
 - 同じ船に乗れるのは船長、左右の砲手、灯守の四人。付属の中継はこの PC 専用です。別端末からの参加には共通の配信元と通信先が必要です。
 
