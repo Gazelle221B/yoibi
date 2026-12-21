@@ -1,7 +1,7 @@
 宵火航路 / YOIBI — Windows x64
 
 ブラウザーで今すぐ遊ぶ  https://gazelle221b.github.io/yoibi/
-酒場 T → 全曲試聴 F10 → 1 → ↑ で「暁の引き潮」、もう一度 ↑ で「五更かぞえ唄」。
+酒場 T → 全曲試聴 F10 → 1 → ↑ で新曲「Walk Her Round」、もう一度 ↑ で「暁の引き潮」、さらに ↑ で「五更かぞえ唄」。
 Enter で演奏、Space で杯拍子。
 
 ZIPをすべて書き込み可能なフォルダーへ展開し、start.cmd または yoibi.exe を開きます。

@@ -101,8 +101,8 @@ v0.1.0 の検証では、Git の登録ファイルだけを別フォルダーに
 両方をビルドした後に実行します。WebGPU の ZIP には一時中継と必要な ws パッケージを含めています。配布先での npm install は不要です。
 
 ```powershell
-./tools/package.ps1 -Version 0.2.0 -OutputDirectory ./releases/0.2.0 -Soundtrack
-Expand-Archive ./releases/0.2.0/yoibi-0.2.0-webgpu.zip -DestinationPath ./artifacts/check-web
+./tools/package.ps1 -Version 0.3.0 -OutputDirectory ./releases/0.3.0 -Soundtrack
+Expand-Archive ./releases/0.3.0/yoibi-0.3.0-webgpu.zip -DestinationPath ./artifacts/check-web
 node tools/package/verify-web.mjs ./artifacts/check-web
 ```
 
