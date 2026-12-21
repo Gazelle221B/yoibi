@@ -21,7 +21,7 @@ function include(source, target = source) {
   return path;
 }
 
-const songs = 'embers fire glass gulls gun hammer heave home hush land leak loot lost port red return sail start storm tavern thread whale count dawn sunk mend full morn';
+const songs = 'embers fire glass gulls gun hammer heave home hush land leak loot lost port red return sail start storm tavern thread whale count dawn capstan sunk mend full morn';
 for (const name of [
   'index.html', 'style.css', 'mark.svg', 'audio.js', 'audio-worklet.js', 'watch.js', 'companion.html',
   'mistlib_wasm_bg.wasm', 'overlay.json', 'webrtc.json', 'pkg/yoibi.js', 'pkg/yoibi_bg.wasm',

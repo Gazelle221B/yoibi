@@ -17,10 +17,10 @@ fn shipped_recordings_are_playable_and_match_the_songbook() {
             );
         } else {
             let duration = clip.duration();
-            assert!((0.6..=4.0).contains(&duration), "{name} voice");
+            assert!((0.6..=5.0).contains(&duration), "{name} voice");
             let caption = calls::SECONDS[calls::index(index as u8).unwrap()];
-            // Short barks can hold a little longer for readability. The four
-            // longer lookout lines are timed to the next tenth of a second.
+            // Short barks can hold a little longer for readability. The last
+            // four lines (sunk, mend, full, morn) end on the next tenth of a second.
             let padding = if index >= calls::SUNK as usize {
                 0.1
             } else {

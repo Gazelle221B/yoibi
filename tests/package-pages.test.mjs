@@ -29,7 +29,7 @@ function fixture(t) {
   group('dist/', 'index.html audio.js audio-worklet.js companion.html mark.svg mistlib_wasm_bg.wasm overlay.json style.css watch.js webrtc.json');
   group('dist/pkg/', 'yoibi.js yoibi_bg.wasm ' + worker);
   group('dist/assets/', 'cinzel.woff2 ship.woff2 licenses/Cinzel.txt licenses/NotoSerifJP.txt plates/book.mp4 plates/flight.png plates/inn.png plates/stamp.png');
-  group('dist/assets/songs/', 'embers fire glass gulls gun hammer heave home hush land leak loot lost port red return sail start storm tavern thread whale count dawn sunk mend full morn', '.ogg');
+  group('dist/assets/songs/', 'embers fire glass gulls gun hammer heave home hush land leak loot lost port red return sail start storm tavern thread whale count dawn capstan sunk mend full morn', '.ogg');
   group('web/', 'pages-start.js yoibi-sw.js pages.css');
   group('docs/', 'credits.md third-party.md');
   group('docs/licenses/', 'inventory.json mist-sources.json upstream.json ' + notices.join(' '));

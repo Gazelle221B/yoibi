@@ -106,4 +106,4 @@ Expand-Archive ./releases/0.2.0/yoibi-0.2.0-webgpu.zip -DestinationPath ./artifa
 node tools/package/verify-web.mjs ./artifacts/check-web
 ```
 
-`-Soundtrack` を付けると、歌本の 14 曲、原語と翻訳の LRC、プレイリストを別の ZIP にまとめます。FFmpeg を使って曲名などの情報を加え、復号した全サンプルがゲームの音源に一致するか確認します。`-TrailerPath artifacts/reel/yoibi.mp4` を付けると映像も出力先にコピーします。各配布物のバイト数と SHA-256 が JSON に出力されます。バージョンごとに新しい出力先を選んでください。ソフトウェアの出典、ライセンスと生成素材の情報は [制作クレジット](credits.md) にあります。
+`-Soundtrack` を付けると、歌本の 15 曲、原語と翻訳の LRC、プレイリストを別の ZIP にまとめます。FFmpeg を使って曲名などの情報を加え、復号した全サンプルがゲームの音源に一致するか確認します。`-TrailerPath artifacts/reel/yoibi.mp4` を付けると映像も出力先にコピーします。各配布物のバイト数と SHA-256 が JSON に出力されます。バージョンごとに新しい出力先を選んでください。ソフトウェアの出典、ライセンスと生成素材の情報は [制作クレジット](credits.md) にあります。

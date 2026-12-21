@@ -9,7 +9,7 @@ const { WebSocket } = await import(pathToFileURL(join(root, 'node_modules/ws/wra
 const app = await harbour();
 try {
   const songs=(await readdir(join(root,'dist/assets/songs'))).filter(n=>n.endsWith('.ogg'));
-  assert.equal(songs.length,28,'Expected 14 songs and 14 voice cues');
+  assert.equal(songs.length,29,'Expected 15 songs and 14 voice cues');
   const assets=['/', '/pkg/yoibi_bg.wasm', '/pkg/yoibi.js', '/bridge.js', '/companion.html', '/companion.js',
     '/assets/ship.woff2', '/assets/cinzel.woff2', '/assets/plates/book.mp4', '/assets/plates/stamp.png',
     '/assets/plates/inn.png', '/assets/plates/flight.png', '/audio.js','/watch.js','/audio-worklet.js',
@@ -36,8 +36,9 @@ try {
   } catch (error) { relay.close(); throw error; }
   for (const file of ['docs/third-party.md', 'docs/credits.md', 'README.txt']) assert.ok((await stat(join(root, file))).size);
   const credits = await readFile(join(root, 'docs/credits.md'), 'utf8');
-  assert.match(credits,/MiniMax-Music3/);
+  assert.doesNotMatch(credits,/MiniMax/);
   assert.match(credits,/ACE Music/);
+  assert.match(credits,/Fish Audio Drama 3/);
   assert.match(credits,/Built with Fish Audio/);
   console.log('Extracted web package passed HTTP, COOP/COEP, Wasm MIME, WebSocket and notice checks');
 } finally { await app.close(); }

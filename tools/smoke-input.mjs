@@ -29,13 +29,13 @@ try{
     else await press('KeyT');
     await wait('Tavern');
     const pick=async n=>{
-      await select(1100,258+34*(n-1));
+      await select(1100,258+32*(n-1));
       assert.equal((await state()).position[11],n-1,'Preview song '+n);
-      assert.equal(await page.locator('#ace').isVisible(),n>=13,'Credit for song '+n);
+      assert.equal(await page.locator('#ace').isVisible(),true,'Credit for song '+n);
     };
     await pick(2);
     await select(1170,782);
-    await pick(12);await pick(14);await pick(13);
+    await pick(12);await pick(15);await pick(14);await pick(13);
     await select(360,780);await shot('song');
     await select(1420,782);await wait('Sail');
     await press('Escape');await wait('Pause');await select(1005,429);await wait('Options');

@@ -2,75 +2,75 @@
   "songs": [
     [
       "heave",
-      "heave1.flac",
-      0,
-      39.88
+      "heave03.flac",
+      0.35,
+      39.69
     ],
     [
       "home",
-      "home2.flac",
-      3.58,
-      47.15
+      "home01.flac",
+      0.116,
+      46.06
     ],
     [
       "tavern",
-      "tavern2.flac",
-      0,
-      51.35
+      "tavern08.flac",
+      0.199,
+      59.35
     ],
     [
       "thread",
-      "thread2.flac",
-      0.44,
-      51.18
+      "thread01.flac",
+      0.452,
+      47.07
     ],
     [
       "gulls",
-      "gulls1.flac",
-      0,
-      57.08
+      "gulls02.flac",
+      9.785,
+      48.36
     ],
     [
       "hammer",
-      "hammer2.flac",
-      0,
-      50.45
+      "hammer03.flac",
+      7.122,
+      42.1
     ],
     [
       "embers",
-      "embers2.flac",
-      9.42,
-      44.53
+      "embers02.flac",
+      0.266,
+      53.66
     ],
     [
       "glass",
-      "glass1.flac",
-      0,
-      40.58
+      "glass03.flac",
+      0.228,
+      51.77
     ],
     [
       "hush",
-      "hush2.flac",
-      0,
-      53.95
+      "hush08.flac",
+      1.215,
+      57.78
     ],
     [
       "whale",
-      "whale2.flac",
-      0,
-      53.86
+      "whale07.flac",
+      8.747,
+      51.25
     ],
     [
       "return",
-      "return1.flac",
-      0,
-      59.62
+      "return01.flac",
+      0.067,
+      46.04
     ],
     [
       "red",
-      "red2.flac",
-      0,
-      50.29
+      "red02.flac",
+      0.437,
+      44.09
     ],
     [
       "count",
@@ -83,90 +83,96 @@
       "dawn06-s.flac",
       0.92,
       50.02
+    ],
+    [
+      "capstan",
+      "capstan03.flac",
+      7.252,
+      46.11
     ]
   ],
   "calls": [
     [
       "start",
-      "start3.wav",
+      "call-start.wav",
       0,
       null
     ],
     [
       "land",
-      "land3.wav",
+      "call-land.wav",
       0,
       null
     ],
     [
       "sail",
-      "sail2.wav",
+      "call-sail.wav",
       0,
       null
     ],
     [
       "gun",
-      "gun4.wav",
+      "call-gun.wav",
       0,
       null
     ],
     [
       "loot",
-      "loot.wav",
+      "call-loot.wav",
       0,
       null
     ],
     [
       "port",
-      "port.wav",
+      "call-port.wav",
       0,
       null
     ],
     [
       "storm",
-      "storm2.wav",
+      "call-storm.wav",
       0,
       null
     ],
     [
       "leak",
-      "leak2.wav",
+      "call-leak.wav",
       0,
       null
     ],
     [
       "fire",
-      "fire2.wav",
+      "call-fire.wav",
       0,
       null
     ],
     [
       "lost",
-      "lost2.wav",
+      "call-lost.wav",
       0,
       null
     ],
     [
       "sunk",
-      "sunk03.wav",
+      "call-sunk.wav",
       0,
       null
     ],
     [
       "mend",
-      "mend02.wav",
+      "call-mend.wav",
       0,
       null
     ],
     [
       "full",
-      "full04.wav",
-      0.075,
+      "call-full.wav",
+      0,
       null
     ],
     [
       "morn",
-      "morn09.wav",
+      "call-morn.wav",
       0,
       null
     ]

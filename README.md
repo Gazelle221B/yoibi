@@ -10,7 +10,7 @@
 
 [Windows 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-windows-x64.zip) · [WebGPU 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-webgpu.zip) · [紹介映像と日英字幕（初版・52 秒）](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi.mp4) · [サウンドトラックと歌詞](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-soundtrack.zip) · [配布物と SHA-256](https://github.com/Gazelle221B/yoibi/releases/tag/v0.2.0)
 
-全 14 曲の音楽は MiniMax-Music3 と [ACE Music](https://acemusic.ai) で AI 生成しました。船員の掛け声は Ming と Fish Audio Drama 3、挿絵は Ming で制作しています。Built with Fish Audio. [制作クレジット](docs/credits.md)
+全 15 曲の音楽は [ACE Music](https://acemusic.ai) で AI 生成しました。船員の掛け声は Fish Audio Drama 3、挿絵は Ming で制作しています。Built with Fish Audio. [制作クレジット](docs/credits.md)
 
 ## 遊ぶ
 
@@ -26,7 +26,7 @@
 
 **最初の合唱**　[ブラウザー版](https://gazelle221b.github.io/yoibi/) で **N → 僚船を呼ぶ**。設定なしで 3 隻が来ます。霧笛が聞こえたら 6 秒以内に **H** で応答し、**B** で歌い始め、拍に合わせて **F**。**G** で自動操舵に任せ、3 隻とつながったまま灯を持ち帰れば、船団点が 150 点入ります。
 
-**新曲を聴く**　**T** で酒場を開き、**F10 → 1** で曲目の先頭に移ります。そこから **↑** を 1 回で「暁の引き潮」、2 回で「五更かぞえ唄」を選び、**Enter** で演奏。歌い手に続いて **Space** で杯を鳴らしてみてください。
+**新曲を聴く**　**T** で酒場を開き、**F10 → 1** で曲目の先頭に移ります。そこから **↑** を 1 回で「Walk Her Round」、2 回で「暁の引き潮」、3 回で「五更かぞえ唄」を選び、**Enter** で演奏。歌い手に続いて **Space** で杯を鳴らしてみてください。
 
 **音だけ試す**　[航海の掛け合い「五更かぞえ唄」](https://gazelle221b.github.io/yoibi/assets/songs/count.ogg) · [夜明けの器楽曲「暁の引き潮」](https://gazelle221b.github.io/yoibi/assets/songs/dawn.ogg) · [酒場歌「酒のかわりに星を」](https://gazelle221b.github.io/yoibi/assets/songs/embers.ogg) · [撃沈を知らせる声](https://gazelle221b.github.io/yoibi/assets/songs/sunk.ogg) · [二十灯を迎える声](https://gazelle221b.github.io/yoibi/assets/songs/morn.ogg) （Ogg Vorbis）
 
