@@ -12,6 +12,10 @@
 <body>
   <main>
     <canvas id="sea" tabindex="0" aria-label="宵火航路。AとDで操舵、WとSで帆を操作。F1で手引きを開きます。"></canvas>
+    <aside id="musicCredit" hidden aria-label="音源の制作">
+      <span>Music generated with <span id="minimax">MiniMax-Music3</span><a id="ace" href="https://acemusic.ai" target="_blank" rel="noopener noreferrer" hidden>ACE Music</a></span>
+      <span>Built with Fish Audio</span>
+    </aside>
     <section id="loading" aria-live="polite">
       <div class="opening">
         <img class="rose" src="./mark.svg" alt="">
@@ -119,7 +123,8 @@
               <details><summary>この海を動かす技術</summary>
                 <p>Rust ・ wgpu ・ hecs ・ Rapier SIMD ・ glam ・ rkyv ・ wasm-bindgen-rayon</p>
                 <p>MistLib と MistSeed で船をつなぎ、帰港の記録に MistSign で署名。MistVault に保管します。Web 版は共有メモリ用の分離ヘッダーを使います。</p>
-                <p>全12曲の歌唱と伴奏は MiniMax-Music3、掛け声と挿絵は Ming で AI 生成しました。歌集の海は本作の映像です。</p>
+                <p>音楽14曲のうち12曲は MiniMax-Music3、「五更かぞえ唄」と「暁の引き潮」は <a href="https://acemusic.ai" target="_blank" rel="noopener noreferrer">ACE Music</a> で AI 生成。掛け声には Ming と Fish Audio Drama 3、挿絵には Ming を使いました。歌集の海は本作の映像です。</p>
+                <p lang="en">Built with Fish Audio</p>
               </details>
             </div>
           </div>

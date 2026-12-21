@@ -1,6 +1,6 @@
 // GitHub Pages cannot set the two headers required by shared Wasm memory.
-// Only change the game's own navigation and worker responses. In particular,
-// leave media range requests and other projects on the same origin alone.
+// Isolate the game's navigation and workers. Leave media Range requests
+// and other projects on the same origin alone.
 const root = new URL(self.registration.scope);
 const pages = new Set([root.pathname, root.pathname + 'index.html']);
 const workers = new Set(['worker', 'sharedworker', 'audioworklet']);
@@ -15,20 +15,25 @@ self.addEventListener('fetch', event => {
   if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return;
   const page = request.mode === 'navigate' && pages.has(url.pathname);
   if (page || workers.has(request.destination)) {
-    event.respondWith(isolate(request, page));
+    event.respondWith(revalidate(request, page ? 'page' : 'worker'));
   } else if (/\.(js|wasm|json|css)$/.test(url.pathname)) {
     // Revalidate the Wasm and its bindings together when a release changes.
-    event.respondWith(fetch(request, { cache:'no-cache' }));
+    event.respondWith(revalidate(request, 'asset'));
   }
 });
 
-async function isolate(request, page) {
+async function revalidate(request, kind) {
   const response = await fetch(request, { cache:'no-cache' });
   if (!response.ok || response.redirected || response.status === 206) return response;
   const headers = new Headers(response.headers);
-  headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
-  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
-  if (page) {
+  // The network fetch alone cannot evict a fresh entry in the renderer's
+  // memory cache. Ask it to revalidate these responses on the next load.
+  headers.set('Cache-Control', 'no-cache');
+  if (kind !== 'asset') {
+    headers.set('Cross-Origin-Embedder-Policy', 'require-corp');
+    headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  }
+  if (kind === 'page') {
     headers.set('Cross-Origin-Opener-Policy', 'same-origin');
     headers.set('Referrer-Policy', 'no-referrer');
     headers.set('Content-Security-Policy',
