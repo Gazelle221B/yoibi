@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { chromium } from 'playwright-core';
+import { measurePageGpu } from './pages-gpu.mjs';
 
 const base = new URL(process.argv[2] ?? 'https://gazelle221b.github.io/yoibi/');
 assert.ok(!base.username && !base.password && !base.search && !base.hash, 'Pass a base URL without credentials, query or fragment');
@@ -66,23 +67,7 @@ try {
     }
     requestFailures.push(new URL(request.url()).pathname+' '+request.failure()?.errorText);
   });
-  await context.addInitScript(() => {
-    const meter = window.pagesGpu = {submissions:0,adapter:null};
-    if (!self.GPUAdapter || !self.GPUQueue) return;
-    const request = GPUAdapter.prototype.requestDevice;
-    GPUAdapter.prototype.requestDevice = async function(...args) {
-      const device = await request.apply(this,args);
-      meter.adapter = {vendor:this.info.vendor,
-        isFallback:this.info.isFallbackAdapter ?? this.isFallbackAdapter};
-      return device;
-    };
-    const submit = GPUQueue.prototype.submit;
-    GPUQueue.prototype.submit = function(...args) {
-      const result = submit.apply(this,args);
-      meter.submissions++;
-      return result;
-    };
-  });
+  await context.addInitScript(measurePageGpu);
   page = await context.newPage();
   page.on('requestfinished', request => {
     const path = new URL(request.url()).pathname;

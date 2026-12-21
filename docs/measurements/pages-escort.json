@@ -1,0 +1,419 @@
+{
+  "url": "https://gazelle221b.github.io/yoibi/",
+  "ghPages": "b1e286cb06b9413fd7d0d405b470fa87858aedaf",
+  "sampleMs": 20000,
+  "static": {
+    "bytes": 39246298,
+    "files": 319,
+    "failed": [],
+    "wasm": [
+      {
+        "path": "mistlib_wasm_bg.wasm",
+        "bytes": 2086115,
+        "type": "application/wasm",
+        "encoding": "gzip",
+        "sha256": "f78bee8a8034b45ddce222847291faf7973952dc1135b905e30a73d5df6b588a"
+      },
+      {
+        "path": "pkg/yoibi_bg.wasm",
+        "bytes": 5356602,
+        "type": "application/wasm",
+        "encoding": "gzip",
+        "sha256": "53777067a58a72434d1e69c8e96bc1eb5983986d22bba315a471682b7781737d"
+      }
+    ],
+    "songs": 28,
+    "notices": 263
+  },
+  "chrome": {
+    "startup": {
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "startup": {
+        "milliseconds": 5455,
+        "navigations": 2,
+        "workers": 4,
+        "isolated": true,
+        "gpu": {
+          "vendor": "nvidia",
+          "isFallback": false
+        },
+        "submissions": 7
+      },
+      "song": {
+        "playing": true,
+        "audio": true,
+        "movingPainting": true,
+        "voices": 14,
+        "encore": [
+          "dawn",
+          "count"
+        ]
+      },
+      "exhibit": {
+        "generatedShips": 100000,
+        "records": true
+      },
+      "save": {
+        "resumed": true,
+        "tick": 99,
+        "restoredTick": 124
+      },
+      "range": 206,
+      "hardReload": true,
+      "interruptedAssetsVerified": 4,
+      "navigations": 5
+    },
+    "voyage": {
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "resolution": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "rAF_ms": {
+        "solo": {
+          "durationMs": 20016.5,
+          "count": 1201,
+          "p50": 16.665,
+          "p95": 16.805,
+          "p99": 16.87,
+          "over33ms": 0,
+          "frames": 1201,
+          "submissions": 1201
+        },
+        "escorts": {
+          "durationMs": 20016.7,
+          "count": 1199,
+          "p50": 16.665,
+          "p95": 16.775,
+          "p99": 16.82,
+          "over33ms": 1,
+          "frames": 1199,
+          "submissions": 1199
+        }
+      },
+      "linkedMs": 6616,
+      "transport": [
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        },
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        },
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        },
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        }
+      ],
+      "shared": [
+        {
+          "track": 14,
+          "ships": 3,
+          "within160m": 1
+        },
+        {
+          "track": 13,
+          "ships": 3,
+          "within160m": 1
+        }
+      ],
+      "chorus": true,
+      "homecoming": {
+        "bonus": 150,
+        "signatures": 1,
+        "records": 1
+      },
+      "storage": {
+        "databases": 1,
+        "keysBefore": 1,
+        "opfsRootEntries": 0
+      },
+      "recovery": {
+        "soloAfterReload": true,
+        "ledgerRetained": true,
+        "soloWithoutRtc": true,
+        "reservedRelayRejected": true
+      }
+    }
+  },
+  "edge": {
+    "startup": {
+      "browser": "159.0.4402.72",
+      "passed": true,
+      "startup": {
+        "milliseconds": 5060,
+        "navigations": 2,
+        "workers": 4,
+        "isolated": true,
+        "gpu": {
+          "vendor": "nvidia",
+          "isFallback": false
+        },
+        "submissions": 8
+      },
+      "song": {
+        "playing": true,
+        "audio": true,
+        "movingPainting": true,
+        "voices": 14,
+        "encore": [
+          "dawn",
+          "count"
+        ]
+      },
+      "exhibit": {
+        "generatedShips": 100000,
+        "records": true
+      },
+      "save": {
+        "resumed": true,
+        "tick": 101,
+        "restoredTick": 128
+      },
+      "range": 206,
+      "hardReload": true,
+      "interruptedAssetsVerified": 2,
+      "navigations": 5
+    },
+    "voyage": {
+      "browser": "159.0.4402.72",
+      "passed": true,
+      "resolution": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "rAF_ms": {
+        "solo": {
+          "durationMs": 20016.5,
+          "count": 1196,
+          "p50": 16.665,
+          "p95": 16.775,
+          "p99": 16.82,
+          "over33ms": 4,
+          "frames": 1196,
+          "submissions": 1196
+        },
+        "escorts": {
+          "durationMs": 20016.5,
+          "count": 1196,
+          "p50": 16.665,
+          "p95": 16.795,
+          "p99": 16.9,
+          "over33ms": 1,
+          "frames": 1196,
+          "submissions": 1196
+        }
+      },
+      "linkedMs": 5333,
+      "transport": [
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        },
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        },
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        },
+        {
+          "sockets": 0,
+          "iceServers": 0,
+          "connected": 3,
+          "live": 3,
+          "pairs": [
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            },
+            {
+              "local": "host",
+              "remote": "host"
+            }
+          ]
+        }
+      ],
+      "shared": [
+        {
+          "track": 14,
+          "ships": 3,
+          "within160m": 1
+        },
+        {
+          "track": 13,
+          "ships": 3,
+          "within160m": 1
+        }
+      ],
+      "chorus": true,
+      "homecoming": {
+        "bonus": 150,
+        "signatures": 1,
+        "records": 1
+      },
+      "storage": {
+        "databases": 1,
+        "keysBefore": 1,
+        "opfsRootEntries": 0
+      },
+      "recovery": {
+        "soloAfterReload": true,
+        "ledgerRetained": true,
+        "soloWithoutRtc": true,
+        "reservedRelayRejected": true
+      }
+    }
+  },
+  "localTLS": {
+    "players": 4,
+    "sockets": 5,
+    "escortsBefore": true,
+    "shared": [
+      14,
+      13
+    ],
+    "errors": 0,
+    "seats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "escortsAfter": true
+  }
+}

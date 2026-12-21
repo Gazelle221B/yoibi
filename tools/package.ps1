@@ -46,7 +46,7 @@ Copy-Item -LiteralPath $Executable -Destination "$windows/yoibi.exe"
 Copy-Item -LiteralPath "$repository/assets" -Destination "$windows/assets" -Recurse
 Copy-Item -LiteralPath $WebDirectory -Destination "$web/dist" -Recurse
 New-Item -ItemType Directory -Path "$web/tools", "$web/node_modules" -Force | Out-Null
-foreach ($file in @('harbour.mjs', 'relay.mjs')) { Copy-Item -LiteralPath "$repository/tools/$file" -Destination "$web/tools/$file" }
+foreach ($file in @('harbour.mjs', 'relay.mjs', 'relay-core.mjs')) { Copy-Item -LiteralPath "$repository/tools/$file" -Destination "$web/tools/$file" }
 Copy-Item -LiteralPath "$repository/node_modules/ws" -Destination "$web/node_modules/ws" -Recurse
 Copy-Item -LiteralPath "$repository/tools/package/start-web.cmd" -Destination "$web/start-web.cmd"
 Copy-Item -LiteralPath "$repository/tools/package/start-windows.cmd" -Destination "$windows/start.cmd"

@@ -33,7 +33,7 @@ npm.cmd run serve
 
 ## GitHub Pages
 
-[公開版](https://gazelle221b.github.io/yoibi/) では配布用の `dist` に専用の起動処理を加えます。[組み立て、検証、更新の手順](pages.md#公開ファイルの作り方) を参照してください。
+[公開版](https://gazelle221b.github.io/yoibi/) では配布用の `dist` から素材と Wasm を取り出し、ブラウザーのコードを Pages 用にビルドします。[組み立て、検証、更新の手順](pages.md#公開ファイルの作り方) を参照してください。
 
 ## テスト
 

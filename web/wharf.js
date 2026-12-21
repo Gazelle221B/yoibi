@@ -43,12 +43,12 @@ export async function wharf(game, startSound) {
     text('notice',v);
     if(v && !panel.open && (v!==lastNotice || performance.now()-lastNoticeAt>12000)){game.show(v);lastNotice=v;lastNoticeAt=performance.now();}
   };
-  const loopback=['127.0.0.1','localhost'].includes(location.hostname);
+  const loopback=!import.meta.yoibiPages && ['127.0.0.1','localhost'].includes(location.hostname);
   const relay=select('relay');
   relay.value=loopback?'ws://'+location.host+'/relay':'';
   const error=e=>notice(String(e?.message??e).slice(0,110));
   let selected='crew',course,dirty=true,measured=false,at=0;
-  const localDemo=loopback&&location.protocol==='http:'&&!!location.port;
+  const localDemo=import.meta.yoibiPages||(loopback&&location.protocol==='http:'&&!!location.port);
   let count=0,verified=0,tip=0;
   async function journal(){
     if(!course?.book)return;
@@ -100,6 +100,7 @@ export async function wharf(game, startSound) {
       [info.escorts?'実通信　乗員 / 僚船（自動）':'実通信　乗員 / 近傍船',info.seats.length+' 人 / '+info.neighbors+' 隻'],
       ...info.role==='captain'?[['近くの候補 / 署名確認',number(info.selected)+' 隻 / '+number(info.verifiedShips)+' 隻']]:[],
       ['状態の大きさ / 通信量',number(bytes)+' B / '+number(info.bytesPerSecond)+' B毎秒'],
+      ...(info.neighbors?[['同じ曲 / 160 m 以内',info.chorus+' 隻 / '+info.nearbySingers+' 隻']]:[]),
       ['灯路 / 船団点',info.links+' 本 / '+info.bonus+' 点'],
     ]){item(target,'dt',a);item(target,'dd',b);}
   }

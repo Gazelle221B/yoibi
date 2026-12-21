@@ -1,5 +1,6 @@
 import { constants, copyFileSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { browserBundles } from './browser-bundles.mjs';
 
 if (process.argv.length !== 3 || !process.argv[2]) {
   throw new Error('Usage: node tools/package-pages.mjs <new-output-directory>');
@@ -22,7 +23,7 @@ function include(source, target = source) {
 
 const songs = 'embers fire glass gulls gun hammer heave home hush land leak loot lost port red return sail start storm tavern thread whale count dawn sunk mend full morn';
 for (const name of [
-  'index.html', 'style.css', 'mark.svg', 'audio.js', 'audio-worklet.js', 'watch.js', 'bridge.js',
+  'index.html', 'style.css', 'mark.svg', 'audio.js', 'audio-worklet.js', 'watch.js', 'companion.html',
   'mistlib_wasm_bg.wasm', 'overlay.json', 'webrtc.json', 'pkg/yoibi.js', 'pkg/yoibi_bg.wasm',
   'assets/cinzel.woff2', 'assets/ship.woff2', 'assets/licenses/Cinzel.txt', 'assets/licenses/NotoSerifJP.txt',
   'assets/plates/book.mp4', 'assets/plates/flight.png', 'assets/plates/inn.png', 'assets/plates/stamp.png',
@@ -53,6 +54,8 @@ const html = readFileSync(files.get('index.html'), 'utf8');
 const entry = 'src="./bridge.js"';
 if (html.split(entry).length !== 2) throw new Error('Expected exactly one ' + entry);
 
+const bundles = await browserBundles(root, { pages:true });
+
 // Reserve a new directory only after preflight. Never merge with a prior release.
 mkdirSync(output);
 for (const [name, source] of files) {
@@ -64,5 +67,8 @@ for (const [name, source] of files) {
     copyFileSync(source, target, constants.COPYFILE_EXCL);
   }
 }
+for (const name of ['bridge.js','companion.js']) {
+  writeFileSync(join(output, name), bundles.get(name), { flag:'wx' });
+}
 writeFileSync(join(output, '.nojekyll'), '', { flag: 'wx' });
-console.log('YOIBI Pages · ' + (files.size + 1) + ' files · ' + output);
+console.log('YOIBI Pages · ' + (files.size + bundles.size + 1) + ' files · ' + output);

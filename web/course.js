@@ -1,6 +1,8 @@
 // A deck and a flotilla use distinct rooms on one MistNode. Each captain
 // advances physics. Peers exchange orders, small cues and witnessed receipts.
 import { callEscorts, ESCORTS } from './escort.js';
+import { createHarbourRelay } from './mist/harbour-relay.js';
+import { bindHarbour, HARBOUR_URL } from './mist/harbour-socket.js';
 import { embark } from './mist/crew.js';
 import { bundledRelay, missingCaptain } from './mist/connection-options.js';
 import { checkInvite, validDid, INVITE_VERSION, SONG_COUNT } from './mist/crew-protocol.js';
@@ -32,6 +34,8 @@ function closeVoyage(room) {
   room.log?.close();
   room.fleet?.close();
   room.link?.close();
+  room.unbind?.();
+  room.harbour?.close();
 }
 function statusOf(error) {return String(error?.message ?? error).slice(0,120);}
 const rosterMask = list => list.reduce((n,member)=>n | (1<<member.seat),0);
@@ -102,7 +106,7 @@ export async function runCourse(game, {changed, notice, signed}) {
     log=receipts(null);
   } catch (e) {notice('台帳を開けません。単独航海は続けられます。'+statusOf(e));}
   let lastState=-Infinity, lastCrew=-Infinity, lastProxy=-Infinity, lastTraffic=-Infinity;
-  let links=0, bonus=0, total=0, remote=[], heard=[], lastFleet=-Infinity;
+  let links=0, chorus=0, nearbySingers=0, bonus=0, total=0, remote=[], heard=[], lastFleet=-Infinity;
   let generation=0;
   const linked = ()=>room?.link && room?.joined;
   const SESSION='yoibi.host.4';
@@ -116,7 +120,7 @@ export async function runCourse(game, {changed, notice, signed}) {
     }catch{/* Session storage is optional. */}
   }
   async function reopen(){
-    if(!book || room || !['127.0.0.1','localhost'].includes(location.hostname))return;
+    if(import.meta.yoibiPages || !book || room || !['127.0.0.1','localhost'].includes(location.hostname))return;
     let h;
     try {
       h=JSON.parse(sessionStorage.getItem(SESSION));
@@ -130,7 +134,7 @@ export async function runCourse(game, {changed, notice, signed}) {
   }
   function clearFleet(){
     for(const s of heard)game.distant(s.song,0,0,0);
-    remote=[];heard=[];links=0;
+    remote=[];heard=[];links=chorus=nearbySingers=0;
     game.neighbors(new Float64Array());game.fleet_chorus(false);
   }
   function updateRoster(crew) {
@@ -191,7 +195,11 @@ export async function runCourse(game, {changed, notice, signed}) {
   async function embarkWith(invite,relay,iceServers=[],resume=null,attempt=0) {
     if (!book || departing || room) throw Error('乗船前に台帳と現在の船を確認してください');
     const dest = new URL(relay);
-    if (dest.protocol!=='wss:' && !(dest.protocol==='ws:'&&dest.host===location.host&&['127.0.0.1','localhost'].includes(dest.hostname))) {
+    // The private endpoint is an internal capability, never a form setting.
+    const embedded = import.meta.yoibiPages && resume?.escorted && !invite && !iceServers.length && dest.href===HARBOUR_URL;
+    const local = !import.meta.yoibiPages && dest.protocol==='ws:' && dest.host===location.host &&
+      ['127.0.0.1','localhost'].includes(dest.hostname);
+    if (!embedded && !local && (dest.protocol!=='wss:' || dest.hostname==='harbour.invalid')) {
       throw Error('別の機器の中継先には wss を使ってください');
     }
     const options = resume ?? (invite ? invitation(invite) : {role:'captain',seed:game.position()[10],code:ticket(),sea:ticket()});
@@ -203,6 +211,11 @@ export async function runCourse(game, {changed, notice, signed}) {
     lastState=lastCrew=lastProxy=lastTraffic=lastFleet=-Infinity;
     changed();
     try {
+      if (import.meta.yoibiPages && trip.escorted) {
+        if (!embedded) throw Error('僚船の中継が正しくありません');
+        trip.harbour=createHarbourRelay();
+        trip.unbind=bindHarbour(trip.harbour.openPort());
+      }
       const link=await embark({...options,relay:dest.href,book,iceServers,
         onPacket:(...args)=>{if(generation===id)packet(...args);},
         onStatus:text=>{if(generation===id)report(text);},
@@ -224,9 +237,15 @@ export async function runCourse(game, {changed, notice, signed}) {
           const initial = toShip(game.position());
           fleet.update(initial);
           trip.escorts=callEscorts({sea:trip.sea,seed:trip.seed,leader:link.id,at:formation(initial,game),
-            failed(){
+            harbour:trip.harbour,
+            failed(reason){
               if(room!==trip)return;
-              leave();notice('僚船に届きません。付属の埠頭を開き直してください');
+              leave();
+              if(import.meta.yoibiPages && reason==='policy'){
+                notice('僚船を呼ぶには、ページを読み込み直してください');
+                return;
+              }
+              notice(import.meta.yoibiPages?'僚船に届きません。WebRTC の設定を確認するか、配布版の埠頭をお試しください':'僚船に届きません。付属の埠頭を開き直してください');
             }});
           trip.until=performance.now()+45000;
         }
@@ -234,12 +253,14 @@ export async function runCourse(game, {changed, notice, signed}) {
       }
       if(room===trip)changed();
     } catch(e) {
-      if (room===trip)leave();
+      if (room!==trip)return;
+      leave();
       throw e;
     }
   }
   async function escort(){
-    await embarkWith(null,'ws://'+location.host+'/relay',[],{
+    if (import.meta.yoibiPages && typeof RTCPeerConnection !== 'function') throw Error('僚船には WebRTC が必要です。単独航海や技術展示はそのまま楽しめます');
+    await embarkWith(null,import.meta.yoibiPages?HARBOUR_URL:'ws://'+location.host+'/relay',[],{
       role:'captain',seed:game.position()[10],code:ticket(),sea:ticket(),escorted:true,
     });
   }
@@ -272,7 +293,7 @@ export async function runCourse(game, {changed, notice, signed}) {
     const contacts=room?.fleet?.contacts();
     return {selected:contacts?.length??0,verifiedShips:contacts?.filter(([,ok])=>ok).length??0,
       localRelay:!!room?.localRelay,connected:!!linked(),escorts:room?.escorted?ESCORTS:0,role:room?.role??'solo',seat:room?.seat??0,pending:!!room&&!linked(),
-      seats:room?.link?.crew.map(m=>m.seat)??[],links,bonus,neighbors:remote.length,
+      seats:room?.link?.crew.map(m=>m.seat)??[],links,chorus,nearbySingers,bonus,neighbors:remote.length,
       tx:t?.sentBytes??0,rx:t?.receivedBytes??0,bytesPerSecond:total,
       sent:t?.sent??0,received:t?.received??0,peers:t?.peers??0};
   }
@@ -318,8 +339,12 @@ export async function runCourse(game, {changed, notice, signed}) {
       if(fleet){
         remote=fleet.ships();
         if(room.until){
-          if(remote.length)room.until=0;
-          else if(now>=room.until){leave();notice('僚船に届きません。単独航海に戻りました');return;}
+          if(remote.length===ESCORTS)room.until=0;
+          else if(now>=room.until){
+            room.until=0;
+            if(!remote.length){leave();notice('僚船に届きません。単独航海に戻りました');return;}
+            notice('僚船 '+remote.length+' 隻が到着しました。残りの船を探しています');
+          }
         }
         const stats=fleet.stats();
         if(stats.links>links)game.show('灯路がつながりました');
@@ -335,7 +360,15 @@ export async function runCourse(game, {changed, notice, signed}) {
         }
       } else if(guest&&now-lastFleet>1800){remote=[];links=0;}
       game.neighbors(packed(remote));
-      game.fleet_chorus(me.song>=0&&remote.some(p=>p.linked&&p.song===me.song&&p.ageMs<1500&&geometry(me,p).d<=160));
+      // Every linked ship can follow the song. Only those within earshot
+      // power the sailing bonus, even when the whole formation sings.
+      chorus=nearbySingers=0;
+      if(me.song>=0) for(const p of remote) {
+        if(!p.linked||p.song!==me.song||p.ageMs>=1500)continue;
+        chorus++;
+        if(Math.hypot(p.x-me.x,p.z-me.z)<=160)nearbySingers++;
+      }
+      game.fleet_chorus(nearbySingers>0);
       const audible=remote.filter(p=>p.song!==undefined&&p.song!==me.song&&p.ageMs<1500)
         .map(p=>({...p,...geometry(me,p)})).filter(p=>p.d<160).sort((a,b)=>a.d-b.d).slice(0,3);
       for(const prev of heard)if(!audible.some(v=>v.tag===prev.tag&&v.song===prev.song))game.distant(prev.song,prev.second,prev.pan,0);

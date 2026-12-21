@@ -41,6 +41,23 @@ test('Pages isolates the game navigation and preserves the streamed document and
   }
 });
 
+test('The game can mount only its own companion, which has no remote relay permission', async () => {
+  const frame=(await serve().route('companion.html',{mode:'navigate',destination:'iframe'})).headers;
+  assert.equal(frame.get('Cross-Origin-Embedder-Policy'),'require-corp');
+  assert.equal(frame.get('Cross-Origin-Resource-Policy'),'same-origin');
+  assert.equal(frame.get('Cross-Origin-Opener-Policy'),null);
+  assert.equal(frame.get('Referrer-Policy'),'no-referrer');
+  const policy=frame.get('Content-Security-Policy');
+  assert.match(policy,/connect-src 'self';/);
+  assert.match(policy,/frame-ancestors 'self';/);
+  assert.doesNotMatch(policy,/wss?:/);
+  const game=await serve().route('',{mode:'navigate'});
+  assert.equal(game.headers.get('Content-Security-Policy').split('frame-src ')[1],scope+'companion.html');
+  assert.equal(game.headers.get('Server-Timing'),'yoibi-escorts');
+  assert.equal(frame.get('Server-Timing'),null);
+  assert.equal(serve().route('companion.html.old',{mode:'navigate'}),undefined);
+});
+
 test('Other projects, notices, Range requests and non-GETs bypass the game worker', () => {
   const { route, requests } = serve();
   const nav = {mode:'navigate'};

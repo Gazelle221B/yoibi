@@ -18,11 +18,15 @@ function fixture(t) {
   }
   mkdirSync(join(root, 'tools'));
   copyFileSync(new URL('../tools/package-pages.mjs', import.meta.url), join(root, 'tools/package-pages.mjs'));
+  put('tools/browser-bundles.mjs', `export async function browserBundles(root,{pages}) {
+    if (!pages) throw Error('Not a Pages build');
+    return new Map([['bridge.js','pages bridge'],['companion.js','pages companion']]);
+  }`);
   const paths = [];
   function group(prefix, names, suffix = '') {
     for (const name of names.split(' ')) paths.push(prefix + name + suffix);
   }
-  group('dist/', 'index.html audio.js audio-worklet.js bridge.js mark.svg mistlib_wasm_bg.wasm overlay.json style.css watch.js webrtc.json');
+  group('dist/', 'index.html audio.js audio-worklet.js companion.html mark.svg mistlib_wasm_bg.wasm overlay.json style.css watch.js webrtc.json');
   group('dist/pkg/', 'yoibi.js yoibi_bg.wasm ' + worker);
   group('dist/assets/', 'cinzel.woff2 ship.woff2 licenses/Cinzel.txt licenses/NotoSerifJP.txt plates/book.mp4 plates/flight.png plates/inn.png plates/stamp.png');
   group('dist/assets/songs/', 'embers fire glass gulls gun hammer heave home hush land leak loot lost port red return sail start storm tavern thread whale count dawn sunk mend full morn', '.ogg');
@@ -40,13 +44,15 @@ function fixture(t) {
 
 test('Pages publishes only the game, bootstrap, notices and .nojekyll', t => {
   const { site, paths, put, run, read } = fixture(t);
-  for (const file of ['dist/.env', 'dist/companion.html', 'dist/companion.js', 'dist/assets/songs/private.ogg',
+  for (const file of ['dist/.env', 'dist/bridge.js', 'dist/companion.js', 'dist/assets/songs/private.ogg',
     'dist/pkg/' + worker.replace('01234567', 'deadbeef'), 'docs/licenses/private.txt']) put(file);
   const result = run();
   assert.equal(result.status, 0, result.stderr);
   const actual = readdirSync(site, { recursive: true, withFileTypes: true }).filter(x => x.isFile());
-  assert.equal(actual.length, paths.length + 1);
+  assert.equal(actual.length, paths.length + 3);
   assert.equal(read('site/.nojekyll'), '');
+  assert.equal(read('site/bridge.js'), 'pages bridge');
+  assert.equal(read('site/companion.js'), 'pages companion');
   assert.equal(read('dist/index.html'), html);
   for (const source of paths) {
     const name = source.replace(/^(dist|web)\//, '');
@@ -71,6 +77,7 @@ test('Pages validates inputs before creating output', t => {
     ['dist/index.html', 'missing', /exactly one/],
     ['dist/pkg/yoibi.js', 'missing', /worker import/],
     ['dist/assets/licenses/Cinzel.txt', '', /Cinzel/],
+    ['dist/companion.html', '', /companion/],
     ['dist/assets/songs/count.ogg', '', /count/],
     ['dist/assets/songs/morn.ogg', '', /morn/],
     ['docs/licenses/inventory.json', '[{"notice":"../secret.txt"}]', /Invalid license notice/],

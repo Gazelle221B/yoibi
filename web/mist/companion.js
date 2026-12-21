@@ -1,5 +1,6 @@
 import { didKeyFromEd25519PublicKey, didSignerFromCryptoKey } from '@tik-choco/mistseed/identity/core';
 import { embark } from './crew.js';
+import { HARBOUR_URL } from './harbour-socket.js';
 import { joinFleet } from './fleet.js';
 import { position, u32, validTide } from './fleet-protocol.js';
 
@@ -7,6 +8,10 @@ const ticket = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint
   .replaceAll('+', '-').replaceAll('/', '_');
 
 function localRelay(raw) {
+  if (import.meta.yoibiPages) {
+    if (raw !== HARBOUR_URL) throw new TypeError('僚船にはこのページの中継が必要です');
+    return HARBOUR_URL;
+  }
   const url = new URL(raw);
   if (url.protocol !== 'ws:' || !['127.0.0.1', 'localhost'].includes(url.hostname) ||
       !url.port || url.pathname !== '/relay' || url.search || url.hash || url.username || url.password) {

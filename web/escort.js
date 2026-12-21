@@ -1,16 +1,25 @@
 // Each hidden page owns a MistLib runtime, a one-voyage signer and a different
-// deck. Only the sea ticket, initial formation and night changes cross this port.
-// Position updates, horns, songs and receipts must go through fleet.js.
+// deck. The control port only carries setup and night changes. On Pages, a
+// separate port routes ephemeral signaling to the same in-tab relay.
+// Positions, horns, songs and receipts must go through fleet.js and WebRTC.
 export const ESCORTS = 3;
-export function callEscorts({sea, seed, leader, at, failed}) {
-  if (!['127.0.0.1','localhost'].includes(location.hostname) || location.protocol !== 'http:' || !location.port)
+export function callEscorts({sea, seed, leader, at, failed, harbour}) {
+  if (import.meta.yoibiPages && !harbour) throw Error('僚船の中継が準備できません');
+  if (!import.meta.yoibiPages && (!['127.0.0.1','localhost'].includes(location.hostname) || location.protocol !== 'http:' || !location.port))
     throw Error('付属の埠頭で僚船を呼べます');
-  const origin = 'http://' + (location.hostname === 'localhost' ? '127.0.0.1' : 'localhost') + ':' + location.port;
+  const url = import.meta.yoibiPages ? new URL('./companion.html',import.meta.url) :
+    new URL('http://' + (location.hostname === 'localhost' ? '127.0.0.1' : 'localhost') + ':' + location.port + '/companion.html');
   const frames = [];
   let closed = false;
+  const policyBlocked = event => {
+    if (event.disposition === 'enforce' && event.effectiveDirective === 'frame-src' &&
+        event.blockedURI === url.href) fail('policy');
+  };
+  if (import.meta.yoibiPages) document.addEventListener('securitypolicyviolation', policyBlocked);
   function close() {
     if (closed) return;
     closed = true;
+    if (import.meta.yoibiPages) document.removeEventListener('securitypolicyviolation', policyBlocked);
     for (const {frame, channel, timeout} of frames) {
       clearTimeout(timeout);
       channel.port1.postMessage('stop');
@@ -19,19 +28,21 @@ export function callEscorts({sea, seed, leader, at, failed}) {
       frame.remove();
     }
   }
-  function fail() {
+  function fail(reason) {
     if (closed) return;
     close();
-    failed();
+    failed(reason);
   }
   const night = (item) => item.channel.port1.postMessage({action:'night',seed,at});
   for (let index=0; index<ESCORTS; index++) {
     const frame = document.createElement('iframe');
-    frame.src = origin+'/companion.html';
+    frame.src = url.href;
     frame.hidden = true;
     frame.title = '僚船 '+(index+1);
     frame.referrerPolicy = 'no-referrer';
-    frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+    // A same-origin sandbox with both permissions would provide no isolation.
+    // The static edition uses its own restrictive frame CSP and a ledger-free bundle.
+    if (!import.meta.yoibiPages) frame.setAttribute('sandbox','allow-scripts allow-same-origin');
     const channel = new MessageChannel();
     const item = {frame,channel,ready:false,timeout:setTimeout(fail,30000)};
     frames.push(item);
@@ -48,7 +59,11 @@ export function callEscorts({sea, seed, leader, at, failed}) {
         item.ready = true;
         if (seed !== initial) night(item);
       };
-      frame.contentWindow.postMessage({action:'escort',index,sea,seed,leader,at},origin,[channel.port2]);
+      try {
+        const ports = [channel.port2];
+        if (import.meta.yoibiPages) ports.push(harbour.openPort());
+        frame.contentWindow.postMessage({action:'escort',index,sea,seed,leader,at},url.origin,ports);
+      } catch { fail(); }
     };
     document.body.append(frame);
   }

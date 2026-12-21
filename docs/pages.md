@@ -6,14 +6,16 @@ WebGPU が使える Chrome または Edge で、上のリンクを直接開き�
 
 - **G** で自動操舵。自分で操るなら **W / S** で帆、**A / D** で舵。海に浮かぶ灯を **E 長押し** で回収し、灯台の港へ運びます。**K** で航海を記録します。
 - **T → F10 → 1** で酒場の全曲試聴を開き、先頭の曲に移ります。**↑** を一度で「暁の引き潮」、二度で「五更かぞえ唄」を選択。**Enter** で演奏し、拍に合わせて **Space** で杯を鳴らします。マウスやタッチで曲名も選べます。
+- **N → 僚船を呼ぶ** で 3 隻を招集します。霧笛が聞こえたら 6 秒以内に **H**。**B** で歌い、**G** に舵を任せてみてください。灯路を 3 本保ったまま灯を持ち帰ると船団点が 150 点入ります。**N → 技術展示** では、近くの船、署名を確認した船、同じ歌を歌う船、加速に効く 160 m 以内の船を見比べられます。
 - **F6** で砲戦演習。**F4** を押すと 1 千隻、1 万隻、10 万隻の順に手元で模擬船を動かします。もう一度押すと戻ります。**N → 技術展示** で実通信の計測と見比べてください。
 
-単独航海、演習、酒場、展示にはサーバーの設定は要りません。仲間と同じ船や海に入るときは、全員に届く信頼できる `wss://` 中継を [通信先の設定](connect.md) に入力します。GitHub Pages はゲームを配信します。乗船用の常設中継は設けていません。自動操船する僚船 3 隻は WebGPU の ZIP 版で呼べます。
+単独航海、僚船、演習、酒場、展示にはサーバーの設定は要りません。僚船はこのタブで動作し、各船が実際の WebRTC 接続で合図や帰港の確認を交わします。人と同じ船や海に入るときは、全員に届く信頼できる `wss://` 中継を [通信先の設定](connect.md) に入力します。乗船用の常設中継は設けていません。
 
 ## 起動に困ったら
 
 - 画面が「WebGPU が使えません」で止まったら、ブラウザーのハードウェア アクセラレーションと GPU ドライバーを確認してください。対応 GPU のある Windows では [Windows 版](https://github.com/Gazelle221B/yoibi/releases/latest) も選べます。
 - 「並列処理の準備ができません」と出たら、通常のタブで直接開き、サイトデータと Service Worker を許可して「もう一度」を押します。強制再読み込み直後は、もう一度だけ通常の読み込みが入ります。
+- 僚船には WebRTC が必要です。古いページの制約で埋め込めないときは、通常の再読み込みで更新します。船が届かない場合は単独航海を続けられます。[ZIP 版の埠頭](https://github.com/Gazelle221B/yoibi/releases/latest) でも僚船を呼べます。
 - 音が出なければ「音を入れる」ボタンか海面をクリックし、ブラウザーのタブのミュート設定とゲームの音量を確認します。
 - 記録はブラウザーのプロファイルと配信元に属します。別の PC、別のブラウザー、ZIP 版とは自動同期されません。サイトデータの削除は航海のセーブや署名用の鍵も消します。台帳の退避方法は [航海台帳](ledger.md) を参照してください。
 
@@ -24,18 +26,21 @@ WebGPU が使える Chrome または Edge で、上のリンクを直接開き�
 ```powershell
 New-Item -ItemType Directory -Path ./artifacts -Force | Out-Null
 node tools/package-pages.mjs ./artifacts/pages-01
-node --test tests/package-pages.test.mjs tests/pages-worker.test.mjs
+node --test tests/package-pages.test.mjs tests/pages-worker.test.mjs tests/pages-start.test.mjs tests/browser-bundles.test.mjs tests/harbour-*.test.mjs
 ```
 
-[組み立て処理](../tools/package-pages.mjs) は `dist` から配布対象だけを複製し、クレジットとライセンスを同梱します。起動部分を [Pages 用](../web/pages-start.js) に差し替え、空の `.nojekyll` を加えます。ZIP の埠頭はこれまでどおり HTTP 応答に分離ヘッダーを付け、Service Worker を登録しません。
+[組み立て処理](../tools/package-pages.mjs) は `dist` から配布対象だけを複製し、クレジットとライセンスを同梱します。起動部分を [Pages 用](../web/pages-start.js) に差し替え、空の `.nojekyll` を加えます。ゲーム本体と僚船の JavaScript は [ソースから再構築](../tools/browser-bundles.mjs) し、タブ内で接続先を交換する処理を Pages 版だけに組み込みます。ZIP の埠頭はこれまでどおり HTTP 応答に分離ヘッダーを付け、Service Worker を登録しません。
 
 公開リポジトリの Pages は `gh-pages` ブランチのルートから配信します。検証済みフォルダーの**中身**を隠しファイル込みでそのルートに反映し、古いファイルが混ざっていないことを確認します。ソースのブランチは `main` です。ビルドは手元で行い、公開に独自の Actions ワークフローは使いません。
 
-[配信範囲を限定した Service Worker](../web/yoibi-sw.js) はゲームのナビゲーションとワーカーに必要な分離ヘッダーを加え、JS、Wasm、JSON、CSS を再検証します。Cache Storage にファイルを保存しません。動画の Range 要求はそのまま通します。公開後の実機確認には WebGPU 対応の Chrome と次のコマンドを使えます。
+[配信範囲を限定した Service Worker](../web/yoibi-sw.js) はゲームのナビゲーションとワーカーに必要な分離ヘッダーを加え、JS、Wasm、JSON、CSS を再検証します。ゲームが埋め込めるページは配信範囲内の `companion.html` だけです。ナビゲーションの `Server-Timing` に `yoibi-escorts` がない旧版からは、更新が済んだ後に一度だけ自動で読み込み直します。Cache Storage にファイルを保存しません。動画の Range 要求はそのまま通します。公開後の実機確認には WebGPU 対応の Chrome と次のコマンドを使えます。
 
 ```powershell
 node tools/smoke-pages.mjs https://gazelle221b.github.io/yoibi/
+node tools/smoke-pages-escort.mjs https://gazelle221b.github.io/yoibi/
 ```
+
+二つ目の試験では 3 隻との合流、新曲 2 曲の追従、帰港と台帳、離脱と再招集、WebRTC を無効にした後の単独航海を確認します。接続経路は ICE 候補の種類だけを記録します。
 
 通常の更新で不具合が出たら、最後に動作した配布物に戻します。Service Worker 自体を停止する場合は、ゲームを起動しない静的な案内ページと、次の内容の `yoibi-sw.js` を同時に同じパスに配信します。登録を解除した後に古いタブを閉じ、再訪問で登録が残っていないことを確認します。セーブや他のプロジェクトのデータは削除しません。
 

@@ -1,7 +1,7 @@
 import { cp, mkdir, readFile, writeFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { build } from 'esbuild';
+import { browserBundles } from './browser-bundles.mjs';
 const here=fileURLToPath(new URL('../',import.meta.url));
 const dist=resolve(here,'dist');
 await mkdir(dist,{recursive:true});
@@ -20,9 +20,6 @@ for(const lab of ['overlay','webrtc']){
   const json=await readFile(path,'utf8').catch(()=>null);
   if(json)await writeFile(resolve(dist,lab+'.json'),JSON.stringify(JSON.parse(json.replace(/^\uFEFF/,''))));
 }
-await build({
-  absWorkingDir:here, entryPoints:['web/bridge.js','web/companion.js'],outdir:'dist',bundle:true,format:'esm',platform:'browser',
-  external:['./pkg/yoibi.js','./audio.js'],target:'es2022',legalComments:'eof',minify:true,
-});
+for(const [name,bytes] of await browserBundles(here)) await writeFile(resolve(dist,name),bytes);
 const wasm=await stat(resolve(dist,'pkg','yoibi_bg.wasm'));
 console.log('YOIBI WebGPU · '+(wasm.size/1048576).toFixed(2)+' MiB wasm · dist/');
