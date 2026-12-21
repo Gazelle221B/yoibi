@@ -98,13 +98,12 @@ const SONG_ROW: f32 = 34.;
 const FIRST_SONG: f32 = 136.;
 /// Where the controls under the songbook are centered, below the top of its column.
 const SONG_CONTROLS: f32 = 621.;
-const MINIMAX: &str = "Music generated with MiniMax-Music3";
 const ACE: &str = "Music generated with ACE Music   acemusic.ai";
 /// The four newest lookout calls.
 const FISH: &str = "Built with Fish Audio";
-/// The credit of the song whose name is shown: the right maker, never another.
-fn credit(maker: &str) -> &'static str {
-    if maker == "ACE Music" { ACE } else { MINIMAX }
+/// The credit of the song whose name is shown. Every song is ACE Music.
+fn credit(_maker: &str) -> &'static str {
+    ACE
 }
 pub(super) fn tavern(v: &Voyage, u: &mut Ink) {
     let f = &v.display;
@@ -532,18 +531,12 @@ mod tests {
     fn every_song_is_credited_to_its_own_maker() {
         for song in LIST.iter() {
             let line = credit(song.maker);
-            assert!(
-                matches!(song.maker, "MiniMax-Music3" | "ACE Music"),
-                "{}",
-                song.name
-            );
-            assert!(line.contains(song.maker), "{}", song.name);
-            if song.maker == "ACE Music" {
-                assert!(line.contains("ACE Music   acemusic.ai") && !line.contains("MiniMax"));
-            }
+            assert_eq!(song.maker, "ACE Music", "{}", song.name);
+            assert!(line.contains("ACE Music   acemusic.ai"), "{}", song.name);
+            assert!(!line.contains("MiniMax"), "{}", song.name);
         }
         let ace = LIST.iter().filter(|s| s.maker == "ACE Music").count();
-        assert_eq!(ace, 2, "the counting song and the dawn");
+        assert_eq!(ace, 14, "every song is ACE Music");
         // The rows, the rule above them and the controls below them never share a point.
         let last = FIRST_SONG + (LIST.len() - 1) as f32 * SONG_ROW;
         assert!(last + SONG_ROW * 0.5 <= SONG_CONTROLS - 18.);

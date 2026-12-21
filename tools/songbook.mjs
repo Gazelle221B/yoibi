@@ -18,7 +18,7 @@ export async function songbook() {
     const maker=section.match(/maker:\s*"([^"]+)"/)?.[1];
     const category=section.match(/category:\s*"([^"]+)"/)?.[1];
     const [id,,,seconds]=plan[index];
-    if(!name || /[\\/:*?"<>|\r\n]/.test(name) || !category || !['MiniMax-Music3','ACE Music'].includes(maker) || files[index]!==id ||
+    if(!name || /[\\/:*?"<>|\r\n]/.test(name) || !category || !['ACE Music'].includes(maker) || files[index]!==id ||
       !Number.isFinite(seconds) || seconds<=0 || seconds>=60)throw Error('Inconsistent music data at '+index);
     const text=section.split('words: &[')[1].split(']')[0];
     const pattern=/\(\s*(\d+),\s*("(?:[^"\\]|\\.)*"),\s*("(?:[^"\\]|\\.)*"),?\s*\),?/g;

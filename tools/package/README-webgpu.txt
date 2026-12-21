@@ -38,9 +38,10 @@ copy the boarding link and open it in a second window. Leave the captain's windo
 Use a common host and a trusted wss relay for separate computers. WAN play has not been measured.
 Use the same host and port to retain access to browser-local saved voyages.
 
-AI music generated with MiniMax-Music3 and ACE Music (https://acemusic.ai).
-Built with Fish Audio. The four new lookout lines use Fish Audio Drama 3.
-Other crew calls and the illustrations were generated with Ming.
+AI music generated with ACE Music (https://acemusic.ai); all 14 songs.
+Built with Fish Audio. All crew calls use Fish Audio Drama 3, with six roles
+cloned from reference voices that Fish Audio Drama 3 itself generated.
+The illustrations were generated with Ming-Image-0.2-Design.
 Open the tavern with T and use F10 for the full 14-track preview.
 Press 1 and then Up once for the dawn instrumental, or twice for the counting song.
 Press Enter to play and Space to clap.

@@ -10,7 +10,7 @@
 
 [Windows 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-windows-x64.zip) · [WebGPU 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-webgpu.zip) · [紹介映像と日英字幕（初版・52 秒）](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi.mp4) · [サウンドトラックと歌詞](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-soundtrack.zip) · [配布物と SHA-256](https://github.com/Gazelle221B/yoibi/releases/tag/v0.2.0)
 
-全 14 曲の音楽は MiniMax-Music3 と [ACE Music](https://acemusic.ai) で AI 生成しました。船員の掛け声は Ming と Fish Audio Drama 3、挿絵は Ming で制作しています。Built with Fish Audio. [制作クレジット](docs/credits.md)
+全 14 曲の音楽は [ACE Music](https://acemusic.ai) で AI 生成しました。船員の掛け声は Fish Audio Drama 3、挿絵は Ming で制作しています。Built with Fish Audio. [制作クレジット](docs/credits.md)
 
 ## 遊ぶ
 

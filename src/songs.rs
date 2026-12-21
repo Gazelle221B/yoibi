@@ -45,7 +45,7 @@ pub struct Song {
 pub static LIST: [Song; 14] = [
     Song {
         name: "Haul Her High",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "巻き上げ唄",
         unlock: 0,
         beats: &[
@@ -104,7 +104,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "夕陽をすくう網",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "舟歌",
         unlock: 0,
         beats: &[
@@ -143,7 +143,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "A Share of the Moon",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "酒場歌",
         unlock: 0,
         beats: &[
@@ -245,7 +245,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "宵火航路",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "主題歌",
         unlock: 20,
         beats: &[
@@ -302,7 +302,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "Three Gulls",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "舟歌",
         unlock: 2,
         beats: &[
@@ -384,7 +384,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "三の釘",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "船大工の唄",
         unlock: 4,
         beats: &[
@@ -441,7 +441,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "酒のかわりに星を",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "酒場歌",
         unlock: 3,
         beats: &[
@@ -497,7 +497,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "Roll the Glass",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "酒場歌",
         unlock: 8,
         beats: &[
@@ -575,7 +575,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "貝殻の子守唄",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "凪の唄",
         unlock: 10,
         beats: &[
@@ -615,7 +615,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "鯨の笛",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "舟歌",
         unlock: 13,
         beats: &[
@@ -671,7 +671,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "ただいま　みなとの灯",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "帰港歌",
         unlock: 1,
         beats: &[
@@ -736,7 +736,7 @@ pub static LIST: [Song; 14] = [
     },
     Song {
         name: "Red Is the Rope",
-        maker: "MiniMax-Music3",
+        maker: "ACE Music",
         category: "嵐の舟歌",
         unlock: 16,
         beats: &[

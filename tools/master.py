@@ -44,13 +44,12 @@ for i, take in enumerate(cuts["songs"] + cuts["calls"]):
         raise ValueError(f"Check the input level of {key} ({gain} dB)")
     chain += [f"volume={gain:.3f}dB", "aresample=192000",
               "alimiter=limit=0.735:attack=5:release=95:level=false:latency=1", "aresample=48000"]
-    credit = []
-    if key in ("count", "dawn"):
-        credit = ["-metadata", "artist=AI music generated with ACE Music",
-                  "-metadata", "comment=ACE Music v1 Flash https://acemusic.ai"]
-    elif key in ("sunk", "mend", "full", "morn"):
+    if voice:
         credit = ["-metadata", "artist=Built with Fish Audio",
                   "-metadata", "comment=AI voice generated with Fish Audio Drama 3"]
+    else:
+        credit = ["-metadata", "artist=AI music generated with ACE Music",
+                  "-metadata", "comment=ACE Music v1 Flash https://acemusic.ai"]
     target = dest / (key + ".ogg")
     subprocess.run(cmd + ["-loglevel", "error", "-map_metadata", "-1", "-af", ",".join(chain),
                           "-ar", "48000", "-ac", "1" if voice else "2",

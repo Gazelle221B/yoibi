@@ -137,7 +137,7 @@ try {
   },undefined,{timeout:45000});
   await page.waitForFunction(() => /曲 [1-3].*声 14\/14/.test(window.observeYoibi().sound),undefined,{timeout:45000});
   report.song = {playing:true,audio:true,movingPainting:true,voices:14,encore:[]};
-  assert.equal(await page.locator('#minimax').isVisible(),true);
+  assert.equal(await page.locator('#ace').isVisible(),true);
   await shot('tavern');
   await press('F10');
   await press('Digit1');
@@ -151,7 +151,6 @@ try {
     },id,{timeout:45000});
     assert.equal(await page.locator('#ace').isVisible(),true);
     assert.equal(await page.locator('#ace').getAttribute('href'),'https://acemusic.ai');
-    assert.equal(await page.locator('#minimax').isVisible(),false);
     assert.ok(sounds.has(name+'.ogg'),name+' audio download');
     report.song.encore.push(name);
     await shot(name);

@@ -18,7 +18,7 @@ test('songbook mirrors all 14 game files, excluding the 14 shorter crew cues',as
     const marks=s=>s.match(/^\[\d{2}:\d{2}\.\d{2}\]/gm);
     assert.deepEqual(marks(primary),marks(secondary));
     assert.equal(marks(primary).length,item.lyrics.length);
-    assert.equal(item.maker,item.index<12?'MiniMax-Music3':'ACE Music');
+    assert.equal(item.maker,'ACE Music');
     assert.ok(primary.includes('[ar:AI music generated with '+item.maker+']'));
   }
 });
@@ -33,63 +33,63 @@ test('movie cues and an instrumental break line up with the theme',async()=>{
 const originalLyrics=[
   [
     "heave",
-    "d7e3e944e2542d5f10a6434c929f965d816f0228924968d65a99a8125339f40b",
-    "e7de11dc6ef7ee49f785996db1b2eea0ddfc3a883a8a27b43170b6c641df72e9"
+    "e5beab0ee15cf75c33f15437b2f8af683fa621ee5f6cd5fd5540094265ae3eb2",
+    "cd39e77a9fc61639740ee3c236ea8263bea02d8403a1b9657855481613a995b9"
   ],
   [
     "home",
-    "9f60a97ae048b342f74195f24b475f1496733724ff02a9f64cb3dc2b35575fd1",
-    "ae41d33f3ab1c1a9166842a6108599ca09ab368fd2f42bce7424aad11ab58a6e"
+    "e1208a4a3eb1f559facb566851e5236cb3ee49d8993fafd9b692fe897ff1bd60",
+    "7947c6ebb3b9b5b138b0d65eba91275e74366b941bd7352be1b656c5308a621d"
   ],
   [
     "tavern",
-    "8fd09359f922d98a57999c855c044b9e123a7cdce628022f55247ba79b7bfc65",
-    "96e783ca174bf277852eb9e43d799c8a62ccf0b66a33c576dd2527c99654399d"
+    "5ac1a99fd8892c2e1bebe3decc99b2ca8e806fdf7e23c17b6b5397252d75a7b5",
+    "c5e5497dd0d823aadd735c52cfeb809eeb7df5c93b30fcb95553e0f79d96ad6b"
   ],
   [
     "thread",
-    "6c1034bf5433ccf477f827161a98184cac5e72c46c855981fed1d5a3b4cb423d",
-    "e13e0a1d46df406cdabe77d3530f04155c35e6ff34acd02db866082774b48223"
+    "6d94954468ab5d618a36d058c44a892654bcc4b193ed1a0b7bf60f8770ca9c76",
+    "5e1a7ae25ff5a0c234d626bb1cfc923e5d197c3ba12cf2b8c761026d5f333639"
   ],
   [
     "gulls",
-    "55c73f5333cef781c22392254ec4c7c473db1fd8ddc92315e4a796b7514a688c",
-    "f58fa0f25beb2b8087f15f1be65b18d8a9477a31bc4d8e2cc69fed0619e4ea1a"
+    "5c1a84783b8663d12786d2b86120eadf290148e2029eb1adfa98fcb77a34fc36",
+    "d3bb7a412bafab658223f4e7b6d89f9c1f546e6e93d6831ac553e287f7cc4864"
   ],
   [
     "hammer",
-    "eee067981e8425a1554bb6e021f2718c02dde0c67894177f9eb9744730be37da",
-    "db3c29bfe4538feef6188460f2e9689f4794a82057cfa152e4aaf8c752423a5a"
+    "2de3382168cb15e80ab17bd5df5a39c6ad06eb8008b3e19362a77419b9ff36c0",
+    "a29f6a148c1c7792c9e06a2bb8770306d921c462ddaa6ca4b3365e25671352cc"
   ],
   [
     "embers",
-    "151855e77e0d4ba6820e35d1fdf5ba49f602866888b6973dc196850a15ce38fa",
-    "ccbd32e96861cd0aea9e16b967d0b987b8b4caafad0d18a1433a7a5b0eb00104"
+    "604242874d527baabc611b66b37fbaaaddb129f550355f3be55bbe37af65054f",
+    "d9aeb272c5c48c899030254b64c4b93c93bac8312ceb1d6a52344e0f50ec7545"
   ],
   [
     "glass",
-    "4ea7852d051519fa31444ce6b2239688bf4beb04f59dbe9b498f7374c1138319",
-    "679c519dbdcf2c4c2a44b81bbf351768b93889a5f93d62d87afa0f3613846ba4"
+    "17a6363cb451153c36098cdac992586e344dcee3f9cd65f40cb6b8ff4f1154da",
+    "ad35f370626d9307e99ef1de5b07859feb5704dbeff758b3c81c0d82e69e1e70"
   ],
   [
     "hush",
-    "8f32e916397c80e26bd29c8535bf59cfadcedac65ff50cc6ee74a07abc267dfb",
-    "599b0730fe6e52b3a44c8e315dda73a03f0445c978bea935cdd1d5707b090e3b"
+    "4927952e5607a08dfc28646db8354ae624f98e8d80e6736cf702f9115825aa6a",
+    "5b7a6378459fae023aa683fd6462e005c1982b61de8aae5933f6216241600e8c"
   ],
   [
     "whale",
-    "8c2860821afbe0f3a1dffcf712e1ded066d7cb6300a08deebd3921bbd181a3a1",
-    "d7544ea4fca47a60275768c74dc4270277ad758ebc337bd16d8a7b25e49026e0"
+    "9ddd103a72e00d3d35c94da807715d4e302ee47e2cd80a2fa33f4eb1797ffc88",
+    "0e1020b89f19f7df3728649561551663f36af0a473210c0161659f002512df69"
   ],
   [
     "return",
-    "4820613009a86bab6b3807dfb3a425c703a37d249daa9367415dbf635099fd51",
-    "eb27ca4472bf2fbc6e384104f471c813293fe7dd39444fb4eb82705be10fb601"
+    "a9153d97c47f690629cf40be97c4024e4791c10a784cf2381f8a30eb2e08d1bc",
+    "9ca0eb5c465dc62d329f0ba5cd3f1f2d5924ec1f1d5ccf4817f680a1d918d8e1"
   ],
   [
     "red",
-    "9d7da4f84095d57b606e301bea333dd7c736638219be381e745fb3730041fc43",
-    "a3a4dfbeab3202c59689be7219dc03aab2a44f30ceb25eb5a1c2a27eb5639e5c"
+    "de508d08337ea655ae364c163cf7c289c437c88e706a0c49183c37c3ff397099",
+    "aee5bb6549886ad4ce0c36f91fe67052f50ff9d79ff120b42ab953932d4baaf6"
   ]
 ];
 test('the first 12 tracks retain their released original and translated LRC bytes',async()=>{
@@ -110,7 +110,7 @@ test('songbook reads model credits and instrumental cues and rejects missing att
   const {songbook:read}=await import(pathToFileURL(join(dir,'tools/songbook.mjs')));
   const ids=['heave','home','tavern','thread','gulls','hammer','embers','glass','hush','whale','return','red','count','dawn'];
   const source='pub const FILES: [&str; 14] = ['+ids.map(id=>JSON.stringify(id+'.ogg')).join(',')+'];\n'+
-    'pub static LIST: [Song; 14] = [\n'+ids.map((id,i)=>'Song { name: "'+id+'", category: "folk", maker: "'+(i<12?'MiniMax-Music3':'ACE Music')+'", words: &[(0, "", "")], },').join('\n')+'\n];\npub const LENGTH: [f32;14] = [5.;14];';
+    'pub static LIST: [Song; 14] = [\n'+ids.map((id,i)=>'Song { name: "'+id+'", category: "folk", maker: "ACE Music", words: &[(0, "", "")], },').join('\n')+'\n];\npub const LENGTH: [f32;14] = [5.;14];';
   await writeFile(join(dir,'src/songs.rs'),source);
   await writeFile(join(dir,'tools/mix.json'),JSON.stringify({songs:ids.map(id=>[id,id+'.flac',0,5])}));
   const songs=await read();
@@ -118,5 +118,5 @@ test('songbook reads model credits and instrumental cues and rejects missing att
   assert.equal(songs[12].maker,'ACE Music');
   assert.equal(lrc(songs[13],1),'[al:宵火航路　YOIBI]\n[ar:AI music generated with ACE Music]\n[ti:dawn]\n[00:00.00]\n');
   await writeFile(join(dir,'src/songs.rs'),source.replace('maker: "ACE Music"','maker: "unknown"'));
-  await assert.rejects(read(),/Inconsistent music data at 12/);
+  await assert.rejects(read(),/Inconsistent music data at 0/);
 });

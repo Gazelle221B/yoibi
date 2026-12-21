@@ -36,8 +36,9 @@ try {
   } catch (error) { relay.close(); throw error; }
   for (const file of ['docs/third-party.md', 'docs/credits.md', 'README.txt']) assert.ok((await stat(join(root, file))).size);
   const credits = await readFile(join(root, 'docs/credits.md'), 'utf8');
-  assert.match(credits,/MiniMax-Music3/);
+  assert.doesNotMatch(credits,/MiniMax/);
   assert.match(credits,/ACE Music/);
+  assert.match(credits,/Fish Audio Drama 3/);
   assert.match(credits,/Built with Fish Audio/);
   console.log('Extracted web package passed HTTP, COOP/COEP, Wasm MIME, WebSocket and notice checks');
 } finally { await app.close(); }
