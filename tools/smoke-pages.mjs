@@ -141,7 +141,7 @@ try {
   await shot('tavern');
   await press('F10');
   await press('Digit1');
-  for (const [id,name] of [[13,'dawn'],[12,'count']]) {
+  for (const [id,name] of [[14,'capstan'],[13,'dawn'],[12,'count']]) {
     await press('ArrowUp');
     await press('Enter');
     await page.waitForFunction(i => {
