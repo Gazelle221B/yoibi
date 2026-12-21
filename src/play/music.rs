@@ -1,4 +1,20 @@
 use super::*;
+/// 「宵火航路」, sung when the twentieth light comes home and in the exhibition.
+pub const THEME: u8 = 3;
+/// 「ただいま　みなとの灯」, sung at every other homecoming.
+pub const HOMECOMING: u8 = 10;
+/// 「Red Is the Rope」, preferred while a storm blows.
+pub const STORM_SONG: u8 = 11;
+/// 「五更かぞえ唄」, a working song that joins the rotation once six lights are home.
+pub const COUNTING: u8 = 12;
+/// 「暁の引き潮」, an instrumental heard once each dawn.
+pub const DAWN: u8 = 13;
+/// Songs that the crew may strike up on their own while sailing, in turn.
+pub const ROTATION: [u8; 9] = [0, 1, 4, COUNTING, 9, 5, 8, STORM_SONG, THEME];
+/// Seconds of calm water before the crew sings without being asked.
+pub const STEADY: f32 = 20.;
+/// Songs that have a key of their own in the songbook: 1 to 0, - and =. Arrows reach every song.
+pub const HOTKEYS: usize = 12;
 #[derive(Default)]
 pub struct Songbook {
     pub id: Option<u8>,
@@ -21,6 +37,8 @@ pub struct Songbook {
     peer_taps: [u32; 3],
     last_good: f32,
     repeat_at: f32,
+    /// The chart whose dawn has had its song.
+    dawn: Option<u32>,
 }
 impl Songbook {
     pub fn new() -> Self {
@@ -34,8 +52,13 @@ impl Songbook {
     }
 }
 impl Voyage {
+    /// The playing recording takes precedence over a different highlighted row.
+    pub(crate) fn book_maker(&self) -> &'static str {
+        let id = self.songs.id.unwrap_or(self.selected) as usize;
+        LIST[id.min(LIST.len() - 1)].maker
+    }
     pub fn song_open(&self, id: u8) -> bool {
-        let track = &LIST[id.min(11) as usize];
+        let track = &LIST[(id as usize).min(LIST.len() - 1)];
         self.sample || self.demo() || track.unlock <= self.collected
     }
     pub(super) fn sing(&mut self, id: u8, offset: f32, stage: bool) {
@@ -79,7 +102,7 @@ impl Voyage {
         self.songs.chorus = 0;
     }
     pub(super) fn next_song(&mut self) {
-        let order = [0, 1, 4, 9, 5, 8, 11, 3];
+        let order = ROTATION;
         for _ in 0..order.len() {
             let i = order[self.songs.next as usize % order.len()];
             self.songs.next = self.songs.next.wrapping_add(1);
@@ -232,18 +255,26 @@ impl Voyage {
             self.sing(3, 0., false);
             return;
         }
-        let calm = !danger && f.alive() && f.sail > 0 && f.ship.speed > 3.6;
+        // At dawn the ship may lie still in the harbour and still be at peace.
+        let calm = !danger && f.alive() && (f.dawn() || f.sail > 0 && f.ship.speed > 3.6);
         if calm {
             self.songs.stable += dt;
         } else {
             self.songs.stable = 0.;
         }
-        if self.songs.stable > 20. && !f.dawn() {
-            if self.display.storm > 0.52 && self.song_open(11) {
-                self.request_song(11);
-            } else {
-                self.next_song();
+        if self.songs.stable <= STEADY {
+            return;
+        }
+        if f.dawn() {
+            let seed = f.seed;
+            if self.songs.dawn != Some(seed) && self.song_open(DAWN) {
+                self.songs.dawn = Some(seed);
+                self.request_song(DAWN);
             }
+        } else if self.display.storm > 0.52 && self.song_open(STORM_SONG) {
+            self.request_song(STORM_SONG);
+        } else {
+            self.next_song();
         }
     }
 }

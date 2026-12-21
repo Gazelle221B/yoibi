@@ -91,7 +91,7 @@ impl Voyage {
         if !self.christened {
             self.christened = true;
             if self.display.tick < 660 {
-                self.call(12, 0.85);
+                self.call(calls::DEPART, 0.85);
             }
         }
     }
@@ -207,8 +207,8 @@ impl Voyage {
         self.wheel = 0;
         self.page = if self.page == to { Page::Sail } else { to };
         if to == Page::Tavern && self.page == Page::Tavern {
-            self.selected = if self.visits > 0 && self.song_open(10) {
-                10
+            self.selected = if self.visits > 0 && self.song_open(music::HOMECOMING) {
+                music::HOMECOMING
             } else {
                 2
             };
@@ -222,7 +222,7 @@ impl Voyage {
         self.sounds.push(Sound::Cue(Cue::Ui, 0., 0.52));
     }
     fn select_song(&mut self, change: i32) {
-        self.selected = (self.selected as i32 + change).rem_euclid(12) as u8;
+        self.selected = (self.selected as i32 + change).rem_euclid(LIST.len() as i32) as u8;
         self.sounds.push(Sound::Cue(Cue::Ui, 0., 0.32));
     }
     fn setting(&mut self, s: i8) {
@@ -408,7 +408,7 @@ impl Voyage {
                     F10 => self.sample = !self.sample,
                     _ => {
                         let q = k as i32 - Digit1 as i32;
-                        if (0..12).contains(&q) {
+                        if (0..music::HOTKEYS as i32).contains(&q) {
                             self.selected = q as u8;
                             self.request_song(self.selected);
                         }

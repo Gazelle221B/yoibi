@@ -152,7 +152,8 @@ impl Ocean {
             | (((v.page == Page::Tavern) as u32) << 5)
             | (((!v.prefs.reduced) as u32) << 6)
             | ((v.muted as u32) << 7)
-            | (((v.page != Page::Sail) as u32) << 8);
+            | (((v.page != Page::Sail) as u32) << 8)
+            | (((v.page == Page::Tavern && v.book_maker() == "ACE Music") as u32) << 9);
         v.to_bridge = false;
         v.exit = false;
         flags
@@ -302,7 +303,8 @@ impl Ocean {
         self.deck.game.hear(tag, kind, pan, gain);
     }
     pub fn distant(&mut self, id: u8, at: f32, pan: f32, gain: f32) {
-        if id < 12 && at.is_finite() && pan.is_finite() && gain.is_finite() {
+        let song = (id as usize) < crate::songs::LENGTH.len();
+        if song && at.is_finite() && pan.is_finite() && gain.is_finite() {
             self.deck.game.sounds.push(Sound::Distant(
                 id,
                 at.clamp(0., 60.),

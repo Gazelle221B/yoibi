@@ -44,7 +44,7 @@ export function createShipNode(id, sea, relay = DEFAULT_NOSTR_RELAY_URL, iceServ
     signalingUrl: url.href,
     signaling: {
       mode: 'nostr',
-      nostr: { relays: [url.href], inviteSalt: 'yoibi-sea-v1', inviteCode: sea },
+      nostr: { relays: [url.href], inviteSalt: 'yoibi-sea-v2', inviteCode: sea },
     },
     iceServers: checkedIceServers(iceServers),
   });

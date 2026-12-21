@@ -71,6 +71,18 @@
       "red2.flac",
       0,
       50.29
+    ],
+    [
+      "count",
+      "count04-s.flac",
+      0.2,
+      54.74
+    ],
+    [
+      "dawn",
+      "dawn06-s.flac",
+      0.92,
+      50.02
     ]
   ],
   "calls": [
@@ -131,6 +143,30 @@
     [
       "lost",
       "lost2.wav",
+      0,
+      null
+    ],
+    [
+      "sunk",
+      "sunk03.wav",
+      0,
+      null
+    ],
+    [
+      "mend",
+      "mend02.wav",
+      0,
+      null
+    ],
+    [
+      "full",
+      "full04.wav",
+      0.075,
+      null
+    ],
+    [
+      "morn",
+      "morn09.wav",
       0,
       null
     ]

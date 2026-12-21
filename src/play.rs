@@ -12,6 +12,7 @@ use chart::{Chart, DT, EventKind, Frame, Helm, PORT, bearing, forward, wrap};
 use glam::{Vec2, Vec3};
 use sound::Cue;
 use tide::{Game, autopilot_with_chart};
+pub mod calls;
 mod exhibit;
 mod input;
 mod log;
@@ -244,6 +245,10 @@ pub struct Voyage {
     last_horn: f32,
     weather: f32,
     muzzle: f32,
+    /// When each spoken line last began, in [`Voyage::elapsed`].
+    said: [f32; calls::SECONDS.len()],
+    /// The hull was under repair when the last frame was heard.
+    mending: bool,
     pub sample: bool,
 }
 impl Voyage {
@@ -324,6 +329,8 @@ impl Voyage {
             last_horn: -5.,
             weather: 0.,
             muzzle: 0.,
+            said: [f32::NEG_INFINITY; calls::SECONDS.len()],
+            mending: false,
             sample: false,
         }
     }
@@ -381,6 +388,7 @@ impl Voyage {
         self.acc = 0.;
         self.keys.fill(false);
         self.muzzle = 0.;
+        self.mending = f.repairing;
         self.reef = (2 - f.sail) as f32 * 0.39;
         self.rig.reset();
         self.pilot_view = None;

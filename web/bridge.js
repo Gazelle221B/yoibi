@@ -152,6 +152,7 @@ async function play(){
   addEventListener('blur',()=>game.loose());
   for(const name of ['keydown','keyup'])addEventListener(name,event=>{
     if(dock.isOpen()||event.isComposing||event.metaKey||event.ctrlKey||event.altKey)return;
+    if(event.target===ace && (event.code==='Enter'||event.code==='Tab'))return;
     const down=event.type==='keydown';
     if(down)audio();
     if(event.repeat){event.preventDefault();return;}
@@ -213,6 +214,8 @@ async function play(){
       width:canvas.width,height:canvas.height,
     })});
   }
+  const credit=$('musicCredit'), ace=$('ace'), minimax=$('minimax');
+  let creditFlags=0;
   function loop(now){
     if(lost)return;
     try {
@@ -222,6 +225,13 @@ async function play(){
         menu=Boolean(flags&256);
         canvas.style.cursor=menu?'default':'crosshair';
         if(touch)$('touch').hidden=menu;
+      }
+      // Bit 5 marks the songbook, bit 9 its ACE Music credit.
+      if(creditFlags !== (flags & (32|512))){
+        creditFlags=flags & (32|512);
+        credit.hidden=!(flags&32);
+        ace.hidden=!(flags&512);
+        minimax.hidden=Boolean(flags&512);
       }
       artbook.frame(flags);
       if(n===0){

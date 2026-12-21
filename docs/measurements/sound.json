@@ -136,6 +136,28 @@
       "sha256": "1e0c3633919b617e4de5dab749449c9f90d2d04918571637ca6108492aecafd1"
     },
     {
+      "name": "count.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2627520,
+      "bytes": 842424,
+      "lufs": -16.07,
+      "truePeakDbtp": -2.71,
+      "lyricMarkers": 17,
+      "sha256": "5f81609069cd2f07e83649bc9b593050f0493d03e06c496de598820b29c3b201"
+    },
+    {
+      "name": "dawn.ogg",
+      "group": "song",
+      "channels": 2,
+      "frames": 2400960,
+      "bytes": 716574,
+      "lufs": -15.96,
+      "truePeakDbtp": -3.48,
+      "lyricMarkers": 1,
+      "sha256": "f96d6b87889beebad2deefd6f4664dc1c7c8d7f896042e06dbfeb1eda6d4e45e"
+    },
+    {
       "name": "start.ogg",
       "group": "call",
       "channels": 1,
@@ -234,6 +256,46 @@
       "lufs": -18.85,
       "truePeakDbtp": -2.53,
       "sha256": "f5bb1ef5baf960e9a5d98a24df7a56c00b3434d2cd45e3575d4c3a6aee6f6476"
+    },
+    {
+      "name": "sunk.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 153809,
+      "bytes": 33807,
+      "lufs": -17.92,
+      "truePeakDbtp": -5.33,
+      "sha256": "c1f1df2a2feea505e72f008f5329641b4e71ddb92487f6f3999216a4b6b2f943"
+    },
+    {
+      "name": "mend.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 116154,
+      "bytes": 25236,
+      "lufs": -17.96,
+      "truePeakDbtp": -4.75,
+      "sha256": "27eea200674f4f06ce0ddc50623ddb916fcdb28adae1e8f65f0d864779c9a944"
+    },
+    {
+      "name": "full.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 139303,
+      "bytes": 30837,
+      "lufs": -17.94,
+      "truePeakDbtp": -5.59,
+      "sha256": "3f8e966c9041ae603a843c9aec8cf64d02d14f3642d71159303edad54e2e4c5d"
+    },
+    {
+      "name": "morn.ogg",
+      "group": "call",
+      "channels": 1,
+      "frames": 151580,
+      "bytes": 34168,
+      "lufs": -17.92,
+      "truePeakDbtp": -4.26,
+      "sha256": "8e4e088852379704add2cc548ec285d24130715b7cb8db8707c5df68be79faca"
     }
   ]
 }

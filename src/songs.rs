@@ -1,6 +1,6 @@
 //! The songbook numbers are also the identifiers used by the crew protocol.
 //! Game time is authoritative. A link never transfers songs or voice clips.
-pub const FILES: [&str; 22] = [
+pub const FILES: [&str; 28] = [
     "heave.ogg",
     "home.ogg",
     "tavern.ogg",
@@ -13,6 +13,8 @@ pub const FILES: [&str; 22] = [
     "whale.ogg",
     "return.ogg",
     "red.ogg",
+    "count.ogg",
+    "dawn.ogg",
     "start.ogg",
     "land.ogg",
     "sail.ogg",
@@ -23,6 +25,10 @@ pub const FILES: [&str; 22] = [
     "leak.ogg",
     "fire.ogg",
     "lost.ogg",
+    "sunk.ogg",
+    "mend.ogg",
+    "full.ogg",
+    "morn.ogg",
 ];
 
 // Lyric entries and beat positions are milliseconds from the beginning of
@@ -30,14 +36,16 @@ pub const FILES: [&str; 22] = [
 // The pulse follows tempo drift in the work songs and the slower lullaby.
 pub struct Song {
     pub name: &'static str,
+    pub maker: &'static str,
     pub category: &'static str,
     pub unlock: u32,
     beats: &'static [u16],
     words: &'static [(u16, &'static str, &'static str)],
 }
-pub static LIST: [Song; 12] = [
+pub static LIST: [Song; 14] = [
     Song {
         name: "Haul Her High",
+        maker: "MiniMax-Music3",
         category: "巻き上げ唄",
         unlock: 0,
         beats: &[
@@ -96,6 +104,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "夕陽をすくう網",
+        maker: "MiniMax-Music3",
         category: "舟歌",
         unlock: 0,
         beats: &[
@@ -134,6 +143,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "A Share of the Moon",
+        maker: "MiniMax-Music3",
         category: "酒場歌",
         unlock: 0,
         beats: &[
@@ -235,6 +245,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "宵火航路",
+        maker: "MiniMax-Music3",
         category: "主題歌",
         unlock: 20,
         beats: &[
@@ -291,6 +302,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "Three Gulls",
+        maker: "MiniMax-Music3",
         category: "舟歌",
         unlock: 2,
         beats: &[
@@ -372,6 +384,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "三の釘",
+        maker: "MiniMax-Music3",
         category: "船大工の唄",
         unlock: 4,
         beats: &[
@@ -428,6 +441,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "酒のかわりに星を",
+        maker: "MiniMax-Music3",
         category: "酒場歌",
         unlock: 3,
         beats: &[
@@ -483,6 +497,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "Roll the Glass",
+        maker: "MiniMax-Music3",
         category: "酒場歌",
         unlock: 8,
         beats: &[
@@ -560,6 +575,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "貝殻の子守唄",
+        maker: "MiniMax-Music3",
         category: "凪の唄",
         unlock: 10,
         beats: &[
@@ -599,6 +615,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "鯨の笛",
+        maker: "MiniMax-Music3",
         category: "舟歌",
         unlock: 13,
         beats: &[
@@ -654,6 +671,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "ただいま　みなとの灯",
+        maker: "MiniMax-Music3",
         category: "帰港歌",
         unlock: 1,
         beats: &[
@@ -718,6 +736,7 @@ pub static LIST: [Song; 12] = [
     },
     Song {
         name: "Red Is the Rope",
+        maker: "MiniMax-Music3",
         category: "嵐の舟歌",
         unlock: 16,
         beats: &[
@@ -801,10 +820,101 @@ pub static LIST: [Song; 12] = [
             ),
         ],
     },
+    Song {
+        name: "五更かぞえ唄",
+        maker: "ACE Music",
+        category: "数え唄",
+        unlock: 6,
+        beats: &[
+            251, 870, 1509, 2140, 2746, 3372, 4019, 4630, 5243, 5870, 6500, 7135, 7742, 8362, 8985,
+            9612, 10235, 10858, 11485, 12110, 12735, 13360, 13987, 14608, 15237, 15860, 16485,
+            17110, 17735, 18362, 18985, 19610, 20238, 20865, 21490, 22115, 22742, 23365, 23990,
+            24615, 25242, 25863, 26488, 27115, 27740, 28363, 28992, 29609, 30250, 30874, 31493,
+            32138, 32745, 33387, 33995, 34635, 35243, 35870, 36495, 37123, 37740, 38365, 38994,
+            39615, 40240, 40865, 41494, 42113, 42740, 43361, 43990, 44611, 45240, 45860, 46490,
+            47112, 47738, 48356, 48987, 49610, 50237, 50858, 51485, 52110, 52735, 53358, 53985,
+            54610,
+        ],
+        words: &[
+            (
+                100,
+                "初更ひとつ　灯をともせ",
+                "First watch, one, light the lamp",
+            ),
+            (2690, "ホーイ　灯をともせ", "Ho, light the lamp!"),
+            (
+                5100,
+                "二更ふたつ　綱を巻け",
+                "Second watch, two, haul the line",
+            ),
+            (7700, "ホーイ　綱を巻け", "Ho, haul the line!"),
+            (
+                10110,
+                "三更みっつ　霧を裂け",
+                "Third watch, three, cut through the fog",
+            ),
+            (12680, "ホーイ　霧を裂け", "Ho, cut through the fog!"),
+            (
+                15110,
+                "四更よっつ　影を撒け",
+                "Fourth watch, four, lose the shadows",
+            ),
+            (17670, "ホーイ　影を撒け", "Ho, lose the shadows!"),
+            (
+                20100,
+                "五更いつつで　夜が明ける",
+                "Fifth watch, five, the day will break",
+            ),
+            (
+                25100,
+                "二十の灯を　連れて帰る",
+                "We carry twenty lanterns home",
+            ),
+            (
+                30100,
+                "波は高いが　舵は軽い",
+                "High rolls the sea, light turns the helm",
+            ),
+            (32660, "ホーイ　舵は軽い", "Ho, light turns the helm!"),
+            (
+                35110,
+                "追手は来るが　灯は消えぬ",
+                "They give chase, but our light holds fast",
+            ),
+            (37660, "ホーイ　灯は消えぬ", "Ho, our light holds fast!"),
+            (
+                40090,
+                "五更いつつで　夜が明ける",
+                "Fifth watch, five, the day will break",
+            ),
+            (
+                45110,
+                "二十の灯を　連れて帰る",
+                "We carry twenty lanterns home",
+            ),
+            (49960, "", ""),
+        ],
+    },
+    Song {
+        name: "暁の引き潮",
+        maker: "ACE Music",
+        category: "器楽",
+        unlock: 0,
+        beats: &[
+            141, 850, 1571, 2290, 3002, 3702, 4430, 5145, 5869, 6576, 7286, 8004, 8704, 9412,
+            10141, 10855, 11568, 12286, 12999, 13712, 14426, 15146, 15855, 16572, 17282, 18004,
+            18711, 19433, 20142, 20863, 21571, 22289, 23000, 23717, 24429, 25142, 25856, 26571,
+            27286, 28002, 28715, 29432, 30144, 30860, 31572, 32286, 33000, 33716, 34427, 35141,
+            35856, 36573, 37284, 38000, 38715, 39429, 40147, 40856, 41571, 42283, 42997, 43713,
+            44427, 45139, 45854, 46570, 47283, 47953, 48711, 49425,
+        ],
+        words: &[(0, "", "")],
+    },
 ];
 
-pub const LENGTH: [f32; 12] = [
-    39.88, 47.15, 51.35, 51.18, 57.08, 50.45, 44.53, 40.58, 53.95, 53.86, 59.62, 50.29,
+pub const LENGTH: [f32; 14] = [
+    39.88, 47.15, 51.35, 51.18, 57.08, 50.45, 44.53, 40.58, 53.95, 53.86, 59.62, 50.29, 54.74,
+    50.02,
 ];
 pub fn line(id: usize, sec: f32) -> (&'static str, &'static str) {
     let words = LIST[id].words;
@@ -829,7 +939,7 @@ pub fn pulse(id: usize, seconds: f32) -> (f32, f32) {
     (unit, (unit.round() - unit).abs() * dt * 0.001)
 }
 
-pub const CALLS: [&str; 10] = [
+pub const CALLS: [&str; 14] = [
     "出航だ　北に明かりが見えるぞ",
     "前方、岩礁！　舵を切って",
     "帆を上げろ！",
@@ -840,6 +950,10 @@ pub const CALLS: [&str; 10] = [
     "船底に穴が開いた　修理を急げ！",
     "一斉に、撃て！",
     "また、あの灯台へ帰ろう",
+    "沈めたぞ！　寄せろ、灯をもらう",
+    "穴は塞いだ　まだ走れる",
+    "満載だ　灯台へ舵を取れ",
+    "夜が明けるぞ　二十の灯、みな届いた",
 ];
 
 #[cfg(test)]

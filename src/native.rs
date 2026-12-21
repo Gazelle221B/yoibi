@@ -252,8 +252,10 @@ impl Playing {
             if let Some(key) = match self.count {
                 2 | 10 => Some(Key::KeyM),
                 11 | 85 => Some(Key::KeyT),
-                18 => Some(Key::ArrowUp),
-                21 => Some(Key::Enter),
+                13 => Some(Key::F10),
+                15 => Some(Key::Digit1),
+                18 | 52 => Some(Key::ArrowUp),
+                21 | 54 => Some(Key::Enter),
                 46 => Some(Key::Space),
                 87 => Some(Key::KeyG),
                 103 => Some(Key::KeyV),

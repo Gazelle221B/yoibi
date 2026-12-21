@@ -31,6 +31,10 @@ npm.cmd run serve
 
 `build-web.ps1` は SIMD128 とアトミック操作を有効にして標準ライブラリもコンパイルします。Rust の出力は `web/pkg`、配布サイトは `dist` に入ります。JS・HTML・CSS と計測データだけを変更した場合は `npm.cmd run build` で更新できます。配信先、Nostr 中継と ICE の設定は [通信先の設定](connect.md) と [Mist の構成](mist.md) を参照してください。
 
+## GitHub Pages
+
+[公開版](https://gazelle221b.github.io/yoibi/) では配布用の `dist` に専用の起動処理を加えます。[組み立て、検証、更新の手順](pages.md#公開ファイルの作り方) を参照してください。
+
 ## テスト
 
 ```powershell
@@ -95,9 +99,9 @@ v0.1.0 の検証では、Git の登録ファイルだけを別フォルダーに
 両方をビルドした後に実行します。WebGPU の ZIP には一時中継と必要な ws パッケージを含めています。配布先での npm install は不要です。
 
 ```powershell
-./tools/package.ps1 -Version 0.1.0 -OutputDirectory ./releases/0.1.0
-Expand-Archive ./releases/0.1.0/yoibi-0.1.0-webgpu.zip -DestinationPath ./artifacts/check-web
+./tools/package.ps1 -Version 0.2.0 -OutputDirectory ./releases/0.2.0 -Soundtrack
+Expand-Archive ./releases/0.2.0/yoibi-0.2.0-webgpu.zip -DestinationPath ./artifacts/check-web
 node tools/package/verify-web.mjs ./artifacts/check-web
 ```
 
-`-Soundtrack` を付けると、歌本の 12 曲、原語と翻訳の LRC、プレイリストを別の ZIP にまとめます。FFmpeg を使って曲名などの情報を加え、復号した全サンプルがゲームの音源に一致するか確認します。`-TrailerPath artifacts/reel/yoibi.mp4` を付けると映像も出力先にコピーします。各配布物のバイト数と SHA-256 が JSON に出力されます。バージョンごとに新しい出力先を選んでください。ソフトウェアの出典、ライセンスと生成素材の情報は [制作クレジット](credits.md) にあります。
+`-Soundtrack` を付けると、歌本の 14 曲、原語と翻訳の LRC、プレイリストを別の ZIP にまとめます。FFmpeg を使って曲名などの情報を加え、復号した全サンプルがゲームの音源に一致するか確認します。`-TrailerPath artifacts/reel/yoibi.mp4` を付けると映像も出力先にコピーします。各配布物のバイト数と SHA-256 が JSON に出力されます。バージョンごとに新しい出力先を選んでください。ソフトウェアの出典、ライセンスと生成素材の情報は [制作クレジット](credits.md) にあります。

@@ -1,5 +1,9 @@
 宵火航路 / YOIBI — Windows x64
 
+ブラウザーで今すぐ遊ぶ  https://gazelle221b.github.io/yoibi/
+酒場 T → 全曲試聴 F10 → 1 → ↑ で「暁の引き潮」、もう一度 ↑ で「五更かぞえ唄」。
+Enter で演奏、Space で杯拍子。
+
 ZIPをすべて書き込み可能なフォルダーへ展開し、start.cmd または yoibi.exe を開きます。
 DirectX 12 または Vulkan に対応するGPUと最新のドライバーが必要です。
 保存データ voyage.save と前回のバックアップは実行ファイルの隣に作られます。
@@ -15,6 +19,11 @@ A DirectX 12 or Vulkan capable GPU and current graphics drivers are required.
 The voyage and its previous backup are saved beside the executable.
 Use F1 for controls and Escape for the menu. F3 displays performance and F4 opens the fleet exhibition.
 
-AI music generated with MiniMax-Music3. Crew calls and illustrations were generated with Ming.
+AI music generated with MiniMax-Music3 and ACE Music (https://acemusic.ai).
+Built with Fish Audio. The four new lookout lines use Fish Audio Drama 3.
+Other crew calls and the illustrations were generated with Ming.
+Open the tavern with T and use F10 for the full 14-track preview.
+Press 1 and then Up once for the dawn instrumental, or twice for the counting song.
+Press Enter to play and Space to clap.
 Third-party notices and generated media credits are in docs/third-party.md,
 docs/licenses/, docs/credits.md and assets/licenses/. Keep these with the game.

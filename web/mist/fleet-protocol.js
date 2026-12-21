@@ -1,5 +1,5 @@
 import { signPeerProof, verifyPeerProof } from '@tik-choco/mistseed/peer';
-import { checkInvite, frame } from './crew-protocol.js';
+import { checkInvite, frame, SONG_COUNT } from './crew-protocol.js';
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -25,7 +25,7 @@ export function validShip(s) {
 // are local. No part of the song itself travels over a data channel.
 // Signal hints are presentation only; a signed event alone can sound or link.
 export function encodeShip(s, seed, at, hint = 0) {
-  const singing = Number.isInteger(s.song) && s.song >= 0 && s.song < 12 &&
+  const singing = Number.isInteger(s.song) && s.song >= 0 && s.song < SONG_COUNT &&
     Number.isFinite(s.second) && s.second >= 0 && s.second < 60;
   const bytes = new Uint8Array(singing ? 35 : 32);
   const v = new DataView(bytes.buffer);
@@ -60,7 +60,7 @@ export function decodeShip(bytes, seed, now) {
   if (bytes.length === 35) {
     ship.song = bytes[32];
     ship.second = v.getUint16(33, true) / 1000;
-    if (ship.song >= 12 || ship.second >= 60) return;
+    if (ship.song >= SONG_COUNT || ship.second >= 60) return;
   }
   if (validShip(ship)) return ship;
 }
@@ -73,13 +73,13 @@ async function digest(parts) {
 
 export async function seaRoom(sea) {
   checkInvite(sea);
-  return 'yoibi-sea-' + await digest(['yoibi/sea/v1', sea]);
+  return 'yoibi-sea-' + await digest(['yoibi/sea/v2', sea]);
 }
 
 // Include the private invitation in the digest, never in the packet. The SDK
 // separately binds the digest to the transport peer ID and the actual room.
 async function context(sea, message) {
-  return 'yoibi/fleet/v2/' + await digest([sea, message]);
+  return 'yoibi/fleet/v3/' + await digest([sea, message]);
 }
 
 export async function signEvent(identity, message) {

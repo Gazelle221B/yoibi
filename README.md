@@ -1,27 +1,32 @@
 # 宵火航路　YOIBI
 
+**[▶ ブラウザーで遊ぶ](https://gazelle221b.github.io/yoibi/)**　·　[船長の手引き](docs/how-to-play.md)　·　[起動に困ったら](docs/pages.md#起動に困ったら)
+
 ![夕陽を背に、紅い帆で岬を抜ける](docs/media/yoibi.webp)
 
 **一灯で帰るか。追手の灯まで奪うか。**
 
 海に浮かぶ火を拾い、二十灯を港に届けると夜が明けます。船に積めるのは四灯まで。灯を積み増すほど報酬も増えますが、遠くの追手にも見つかります。近くの船の霧笛に応じ、同じ歌を歌えば、少し速く帰れます。
 
-[Windows 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi-0.1.0-windows-x64.zip) · [WebGPU 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi-0.1.0-webgpu.zip) · [52 秒の紹介映像と日英字幕](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi.mp4) · [サウンドトラックと歌詞](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi-0.1.0-soundtrack.zip) · [配布物と SHA-256](https://github.com/Gazelle221B/yoibi/releases/tag/v0.1.0)
+[Windows 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-windows-x64.zip) · [WebGPU 版を入手](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-webgpu.zip) · [紹介映像と日英字幕（初版・52 秒）](https://github.com/Gazelle221B/yoibi/releases/download/v0.1.0/yoibi.mp4) · [サウンドトラックと歌詞](https://github.com/Gazelle221B/yoibi/releases/download/v0.2.0/yoibi-0.2.0-soundtrack.zip) · [配布物と SHA-256](https://github.com/Gazelle221B/yoibi/releases/tag/v0.2.0)
 
-全 12 曲の歌唱・伴奏は MiniMax-Music3 で AI 生成しました。船員の声と挿絵にも生成 AI を使用しています。[制作クレジット](docs/credits.md)
+全 14 曲の音楽は MiniMax-Music3 と [ACE Music](https://acemusic.ai) で AI 生成しました。船員の掛け声は Ming と Fish Audio Drama 3、挿絵は Ming で制作しています。Built with Fish Audio. [制作クレジット](docs/credits.md)
 
 ## 遊ぶ
 
 | 版 | 起動方法 | できること |
 | --- | --- | --- |
+| [ブラウザーで遊ぶ](https://gazelle221b.github.io/yoibi/) | WebGPU 対応の Chrome / Edge で開く。初回は自動で一度再読み込み | 単独航海、砲戦演習、酒場、船団・技術展示。インストール不要。セーブはこのブラウザー内。乗船には別途 wss 中継が必要 |
 | Windows x64 | ZIP を書き込める場所に展開し、**start.cmd** を実行 | 単独航海、砲戦演習、酒場、展示航海、万灯の船団。セーブは実行ファイルの横の `voyage.save` |
-| WebGPU | ZIP を展開し、Node.js 22 以降で **start-web.cmd** または `node tools/harbour.mjs` を実行。[127.0.0.1 の埠頭](http://127.0.0.1:7319) を Chrome / Edge で開く | 同じ海に加えて、四人乗船、別船との合唱、僚船、署名付きの航海台帳と技術展示。保存先はブラウザー内 |
+| WebGPU（配布版） | ZIP を展開し、Node.js 22 以降で **start-web.cmd** または `node tools/harbour.mjs` を実行。[127.0.0.1 の埠頭](http://127.0.0.1:7319) を Chrome / Edge で開く | 同じ海に加えて、四人乗船、別船との合唱、僚船、署名付きの航海台帳と技術展示。保存先はブラウザー内 |
 
 **最初の一灯**　W で帆を広げ、A / D で水色の光に向かいます。近づいたら S で減速し、E を長押し。M で海図を開いて灯台を選び、港に戻ると荷下ろしです。G で自動操舵もできます。
 
 **最初の砲戦**　F6 で演習へ。右クリックで狙って Space で斉射。48 m まで寄せてとどめを刺すと、空いた荷室に追手の灯を移せます。R 長押しで修理、L で減光。沈めば海上の積荷を失います。
 
-**最初の合唱**　WebGPU 版で N →「僚船を呼ぶ」を選び、近くで霧笛が聞こえたら 6 秒以内に H。B で歌い始め、拍に合わせて F。T で酒場を開けば全 12 曲を F10 で試聴できます。
+**最初の合唱**　WebGPU の配布版で N →「僚船を呼ぶ」を選び、近くで霧笛が聞こえたら 6 秒以内に H。B で歌い始め、拍に合わせて F。T で酒場を開けば全 14 曲を F10 で試聴できます。
+
+**新曲を聴く**　酒場で **F10 → 1** の順に押すと曲目の先頭に移ります。そこから **↑** を 1 回で「暁の引き潮」、2 回で「五更かぞえ唄」を選び、**Enter** で演奏。歌い手に続いて **Space** で杯を鳴らしてみてください。
 
 **同じ PC で乗船を試す**　`start-web.cmd` で起動し、**N → この船に仲間を招く → 乗船の招待をコピー**。船長の画面を開いたまま、同じ PC の別ウィンドウでリンクを開きます。別の PC から参加する場合は、共通の配信元と信頼できる wss 中継が必要です。インターネット越しの通信は未計測です。
 
@@ -50,6 +55,6 @@
 
 Rust、wgpu と WGSL、hecs、Rapier 3D の安定版 SIMD、glam、rkyv を共用し、Web では WebGPU と wasm-bindgen-rayon を使います。船、乗員、島、波、天候、航路を手続き的に生成します。MistLib、MistSeed、MistSign、MistVault が乗船と航海記録を支えます。
 
-[ビルドと撮影](docs/build.md) · [ゲームの設計](docs/brief.md) · [Mist の構成](docs/mist.md) · [美術](docs/art.md) · [音楽と制作クレジット](docs/credits.md) · [第三者ソフトウェア](docs/third-party.md)
+[ビルドと撮影](docs/build.md) · [GitHub Pages 版](docs/pages.md) · [ゲームの設計](docs/brief.md) · [Mist の構成](docs/mist.md) · [美術](docs/art.md) · [音楽と制作クレジット](docs/credits.md) · [第三者ソフトウェア](docs/third-party.md)
 
 各曲、掛け声、挿絵は Linux 上で本作用に制作しました。プレイ中に推論サービスへ接続する必要はありません。紹介映像は同じゲームのレンダラーで撮影し、カメラと航海時刻を指定して編集しています。

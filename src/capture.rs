@@ -269,7 +269,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
             };
         }
         let song = number("--song", if scene == "tavern" { 3 } else { 0 });
-        if (1..=12).contains(&song) {
+        if (1..=yoibi::songs::LIST.len() as u32).contains(&song) {
             let track = (song - 1) as u8;
             game_ui.collected = yoibi::songs::LIST[track as usize].unlock;
             game_ui.selected = track;

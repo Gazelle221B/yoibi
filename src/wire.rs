@@ -117,7 +117,10 @@ pub fn unseal(buf: &[u8]) -> Option<Snapshot> {
         return None;
     }
     let x = rkyv::deserialize::<Snapshot, Error>(a).ok()?;
-    (credible(&x.state) && x.song <= 12 && x.start <= x.state.tick + 600 && x.chorus <= 15)
+    (credible(&x.state)
+        && usize::from(x.song) <= crate::songs::LIST.len()
+        && x.start <= x.state.tick + 600
+        && x.chorus <= 15)
         .then_some(x)
 }
 pub fn controls(input: Helm, seq: u32, tap: u32) -> Vec<u8> {
@@ -261,6 +264,18 @@ pub fn blend(out: &mut Frame, new: &Frame, u: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn expanded_songbook_preserves_the_save_format_and_bounds_song_ids() {
+        let game = tide::Game::new(2026);
+        assert_eq!(FORMAT, u32::from_le_bytes(*b"YB04"));
+        for song in [0, 1, 12, 13, 14] {
+            let restored = unseal(&snapshot(game.frame(), song, 0, 0)).unwrap();
+            assert_eq!(restored.song, song);
+            assert_eq!(&restored.state, game.frame());
+        }
+        assert!(unseal(&snapshot(game.frame(), 15, 0, 0)).is_none());
+        assert!(unseal(&snapshot(game.frame(), u8::MAX, 0, 0)).is_none());
+    }
     #[test]
     fn checked_snapshots() {
         let mut g = tide::Game::new(19);

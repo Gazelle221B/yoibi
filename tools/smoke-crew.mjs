@@ -47,6 +47,20 @@ try{
   await c.press('Escape');
   const members=await Promise.all(roleNames.map(n=>spawn(n,aboard)));
   await until(s=>s.every(v=>v.network.seats.length===4&&v.network.received>3),37000,'four on deck');
+  // Preview both appended track IDs across the captain's real snapshots.
+  // The three guests have fresh saves, so the six-light song is still locked.
+  await c.press('KeyT');
+  await c.press('F10');
+  await c.press('Digit1');
+  report.encore=[];
+  for (const track of [13,12]) {
+    await c.press('ArrowUp');await c.press('Enter');
+    const shared=await until(states=>states.every(s=>s.position[11]===track && s.position[12]>0.8),
+      15000,'four seats receive song '+(track+1));
+    report.encore.push({song:track+1,seats:shared.length});
+  }
+  await c.press('KeyT');
+  await until(states=>states.every(s=>s.position[11]===-1),10000,'crew leaves the songbook');
   const r=await spawn('visitor',flotilla);
   await until(s=>s.at(-1).network.connected,25000,'visitor launches');
   await r.press('KeyS');await r.press('KeyS');

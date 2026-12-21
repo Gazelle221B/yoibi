@@ -590,3 +590,226 @@ fn the_same_drawn_controls_are_clickable_at_every_preference_scale() {
         assert_eq!(v.pointer(0.5, 0.5, true), 0);
     }
 }
+
+/// Hands the voyage one moment of events and returns the lines it says.
+fn witness(v: &mut Voyage, kinds: &[(EventKind, u32)]) -> Vec<u8> {
+    v.sounds.clear();
+    let (seq, time) = (v.last_seq, v.display.time);
+    v.display.events = kinds
+        .iter()
+        .enumerate()
+        .map(|(i, &(kind, value))| chart::Event {
+            seq: seq + 1 + i as u32,
+            time,
+            kind,
+            p: [0.; 3],
+            dir: [0.; 3],
+            value,
+        })
+        .collect();
+    v.effects();
+    v.sounds
+        .iter()
+        .filter_map(|s| match s {
+            Sound::Voice(id, ..) => Some(*id),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn songs_and_lines_are_found_by_name_and_timed_from_one_table() {
+    let file = |id: u8| songs::FILES[id as usize];
+    assert_eq!(calls::FIRST as usize, LIST.len());
+    assert_eq!(songs::FILES.len(), LIST.len() + songs::CALLS.len());
+    assert_eq!(songs::CALLS.len(), calls::SECONDS.len());
+    assert_eq!(file(music::COUNTING), "count.ogg");
+    assert_eq!(file(music::DAWN), "dawn.ogg");
+    assert_eq!(LIST[music::COUNTING as usize].unlock, 6);
+    assert_eq!(LIST[music::DAWN as usize].unlock, 0);
+    for (id, name) in [
+        (calls::DEPART, "start.ogg"),
+        (calls::LOST, "lost.ogg"),
+        (calls::SUNK, "sunk.ogg"),
+        (calls::MEND, "mend.ogg"),
+        (calls::FULL, "full.ogg"),
+        (calls::MORN, "morn.ogg"),
+    ] {
+        assert_eq!(file(id), name);
+    }
+    for (id, words) in [
+        (calls::SUNK, "沈めたぞ"),
+        (calls::MEND, "穴は塞いだ"),
+        (calls::FULL, "満載だ"),
+        (calls::MORN, "夜が明けるぞ"),
+    ] {
+        assert!(songs::CALLS[calls::index(id).unwrap()].starts_with(words));
+    }
+    assert_eq!(calls::index(calls::FIRST - 1), None);
+    assert_eq!(calls::index(calls::MORN + 1), None);
+    assert!(calls::SECONDS.iter().all(|s| (1.5..=3.5).contains(s)));
+    let mut v = Voyage::new(5);
+    v.elapsed = 40.;
+    assert!(v.call(calls::MORN, 0.9));
+    let morn = calls::index(calls::MORN).unwrap();
+    let duration = calls::SECONDS[morn];
+    assert_eq!(v.callout, Some((songs::CALLS[morn], 40. + duration)));
+    // The same line waits until it is long over, another is said at once.
+    assert!(!v.call(calls::MORN, 0.9));
+    v.elapsed += duration + calls::REST - 0.01;
+    assert!(!v.call(calls::MORN, 0.9));
+    assert!(v.call(calls::FULL, 0.9));
+    v.elapsed += 0.02;
+    assert!(v.call(calls::MORN, 0.9));
+    assert!(!v.call(3, 0.9), "a song is never spoken");
+}
+
+#[test]
+fn a_sinking_without_a_prize_calls_for_one_and_a_full_hold_comes_first() {
+    let mut v = Voyage::new(91);
+    assert_eq!(
+        witness(&mut v, &[(EventKind::EnemySunk, 60)]),
+        [calls::SUNK]
+    );
+    assert_eq!(v.callout.unwrap().0, songs::CALLS[10]);
+    let mut v = Voyage::new(91);
+    let prize = [(EventKind::EnemySunk, 60), (EventKind::Prize, 1)];
+    assert_eq!(witness(&mut v, &prize), [calls::ONE_LIGHT]);
+    let mut v = Voyage::new(91);
+    let full = [(EventKind::EnemySunk, 60), (EventKind::Prize, 4)];
+    assert_eq!(witness(&mut v, &full), [calls::FULL]);
+    // Nothing left to take, or another line still in the air: no call to close in.
+    let mut v = Voyage::new(91);
+    v.display.cargo = chart::MAX_CARGO;
+    assert!(witness(&mut v, &[(EventKind::EnemySunk, 60)]).is_empty());
+    let mut v = Voyage::new(91);
+    v.callout = Some(("", 1.));
+    assert!(witness(&mut v, &[(EventKind::EnemySunk, 60)]).is_empty());
+    let mut v = Voyage::new(92);
+    assert_eq!(
+        witness(&mut v, &[(EventKind::Collect, 1)]),
+        [calls::ONE_LIGHT]
+    );
+    assert_eq!(witness(&mut v, &[(EventKind::Collect, 2)]), [calls::FOES]);
+    assert_eq!(witness(&mut v, &[(EventKind::Collect, 4)]), [calls::FULL]);
+}
+
+#[test]
+fn the_twentieth_light_home_is_the_morning_and_others_are_welcomed() {
+    for (lamps, line, song) in [
+        (8, calls::WELCOME, music::HOMECOMING),
+        (20, calls::MORN, music::THEME),
+    ] {
+        let mut v = Voyage::new(93);
+        v.display.night_lamps = lamps;
+        assert_eq!(witness(&mut v, &[(EventKind::Bank, 700)]), [line]);
+        assert_eq!(v.songs.id, Some(song));
+    }
+}
+
+#[test]
+fn a_finished_repair_is_reported_once() {
+    let mut v = Voyage::new(94);
+    let mend = |v: &mut Voyage, repairing: bool, hp: f32| {
+        v.display.repairing = repairing;
+        v.display.ship.hp = hp;
+        witness(v, &[])
+    };
+    assert!(mend(&mut v, true, 80.).is_empty());
+    // Let go before the hull was whole.
+    assert!(mend(&mut v, false, 90.).is_empty());
+    assert!(mend(&mut v, true, 99.).is_empty());
+    assert!(mend(&mut v, true, 100.).is_empty());
+    assert_eq!(mend(&mut v, false, 100.), [calls::MEND]);
+    assert!(mend(&mut v, false, 100.).is_empty());
+}
+
+#[test]
+fn the_counting_song_joins_the_rotation_once_six_lights_are_home() {
+    for (collected, joins) in [(5, false), (6, true), (20, true)] {
+        let mut v = Voyage::new(95);
+        v.collected = collected;
+        let mut heard = vec![];
+        for _ in 0..2 * music::ROTATION.len() {
+            v.next_song();
+            heard.push(v.songs.id.unwrap());
+            v.silence(0.1);
+        }
+        assert_eq!(heard.contains(&music::COUNTING), joins, "{heard:?}");
+        assert!(!heard.contains(&music::DAWN));
+        assert!(heard.windows(2).all(|w| w[0] != w[1]), "{heard:?}");
+    }
+}
+
+#[test]
+fn dawn_has_its_song_once_after_a_quiet_spell() {
+    for automatic in [true, false] {
+        let mut v = Voyage::new(96);
+        let mut f = v.live.frame().clone();
+        f.night_lamps = 20;
+        f.enemies.clear();
+        v.live = Game::restore(&f);
+        v.cut();
+        v.christened = true;
+        v.prefs.automatic_songs = automatic;
+        let mut starts = vec![];
+        let mut was = v.songs.id;
+        for i in 0..150 * 60 {
+            advance(&mut v, 1);
+            if v.songs.id != was && v.songs.id == Some(music::DAWN) {
+                starts.push(i as f32 * DT);
+            }
+            was = v.songs.id;
+        }
+        assert!(v.display.dawn());
+        if automatic {
+            assert_eq!(starts.len(), 1, "{starts:?}");
+            // The hush after a cut, then twenty seconds of peace.
+            assert!((36.5..38.5).contains(&starts[0]), "{starts:?}");
+        } else {
+            assert!(starts.is_empty());
+        }
+    }
+}
+
+#[test]
+fn every_song_is_reachable_by_arrows_and_pointer_and_hotkeys_stay() {
+    fn paint(v: &mut Voyage, w: u32, h: u32) {
+        let mut u = std::mem::take(&mut v.ink);
+        u.begin(w, h, v.prefs.ui);
+        crate::hud::draw(v, &mut u);
+        v.ink = u;
+    }
+    let mut v = Voyage::new(97);
+    press(&mut v, Key::KeyT);
+    assert_eq!(v.selected, 2);
+    for _ in 0..3 {
+        press(&mut v, Key::ArrowUp);
+    }
+    assert_eq!(v.selected as usize, LIST.len() - 1);
+    press(&mut v, Key::ArrowDown);
+    assert_eq!(v.selected, 0);
+    press(&mut v, Key::Equal);
+    assert_eq!(v.selected, 11);
+    press(&mut v, Key::Digit1);
+    assert_eq!((v.selected, v.songs.id), (0, Some(0)));
+    press(&mut v, Key::F10);
+    for (w, h, ui) in [(960, 540, 10), (1920, 1080, 12), (1080, 1080, 8)] {
+        v.prefs.ui = ui;
+        paint(&mut v, w, h);
+        let size = v.ink.size();
+        let row = |i: usize, dy: f32| {
+            let y = size.y * 0.5 - 328. + 136. + i as f32 * 34. + dy;
+            (0.68, y / size.y)
+        };
+        for i in 0..LIST.len() {
+            for dy in [-16.5, 0., 16.5] {
+                let (x, y) = row(i, dy);
+                assert_eq!(v.pointer(x, y, true), 3);
+                assert_eq!(v.selected as usize, i, "{w}x{h} row {i} {dy}");
+            }
+        }
+        assert_eq!(v.songs.id, Some(music::DAWN));
+        paint(&mut v, w, h);
+    }
+}

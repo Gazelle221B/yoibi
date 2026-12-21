@@ -25,6 +25,10 @@ button:hover {color:var(--gold);border-color:var(--gold);background:#b8935421}
 button:disabled {opacity:.53;cursor:default}
 button.main {color:var(--ink);background:var(--gold);border:1px solid #ffeace}
 button.main:hover {background:#ffda97}
+#musicCredit {position:absolute;left:4.8%;top:5.6%;max-width:46%;color:var(--paper);font:clamp(11px,min(1.1vw,2.05vh),19px)/1.55 Navigator,serif;letter-spacing:.045em;text-shadow:0 1px 4px #020e16,0 0 9px #06131b;pointer-events:none}
+#musicCredit>span {display:block}
+#musicCredit a,#archive a {color:var(--gold);text-underline-offset:.2em;pointer-events:auto}
+#musicCredit a:focus-visible,#archive a:focus-visible {outline:2px solid var(--sea);outline-offset:3px}
 .audio-invite {position:absolute;bottom:4.4vh;left:50%;transform:translateX(-50%)}
 .audio-invite button {background:#071824ba;backdrop-filter:blur(7px);font-size:14px;letter-spacing:.08em;color:var(--paper)}
 .audio-invite i {color:var(--gold);font-style:normal;margin-right:.38em}

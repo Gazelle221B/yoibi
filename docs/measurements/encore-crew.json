@@ -1,0 +1,73 @@
+{
+  "browser": "159.0.8154.112",
+  "worlds": 5,
+  "crew": 4,
+  "otherShips": 1,
+  "trips": [
+    {
+      "turn": 1,
+      "tide": 1,
+      "sameFirstStation": true,
+      "stormDifferenceM": 0.124,
+      "proofs": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "bonuses": [
+        100,
+        100
+      ],
+      "records": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "turn": 2,
+      "tide": 2,
+      "sameFirstStation": true,
+      "stormDifferenceM": 0.473,
+      "proofs": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "bonuses": [
+        200,
+        200
+      ],
+      "records": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "encore": [
+    {
+      "song": 14,
+      "seats": 4
+    },
+    {
+      "song": 13,
+      "seats": 4
+    }
+  ],
+  "shipsLinked": [
+    1,
+    1
+  ],
+  "chorus": true,
+  "crewSong": 2,
+  "seatsAfterDeparture": 3,
+  "homePreserved": true,
+  "errors": 0
+}

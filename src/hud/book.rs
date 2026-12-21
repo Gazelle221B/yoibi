@@ -70,22 +70,41 @@ fn heading(u: &mut Ink, p: Vec2, kicker: &str, title: &str) {
     u.letters(p + vec2(0., 54.), 35., title, PAPER, 5., 0.);
 }
 fn item(u: &mut Ink, p: Vec2, width: f32, selected: bool) {
+    band(u, p, width, selected, 36.);
+}
+/// The highlight of a row `tall` high, which stays inside the row.
+fn band(u: &mut Ink, p: Vec2, width: f32, selected: bool, tall: f32) {
     if selected {
+        let half = tall * 0.5;
         u.grad(
-            p + vec2(-12., -18.),
-            vec2(width + 24., 36.),
+            p + vec2(-12., -half),
+            vec2(width + 24., tall),
             fade(BRONZE, 0.28),
             fade(BRONZE, 0.02),
             true,
         );
         u.star(p - vec2(22., 0.), 7., 2.5, GOLD);
         u.line(
-            p + vec2(-12., 18.),
-            p + vec2(width + 4., 18.),
+            p + vec2(-12., half),
+            p + vec2(width + 4., half),
             1.,
             fade(GOLD, 0.52),
         );
     }
+}
+/// Height of a row in the songbook. Each row is exactly as tall as the zone that answers a click.
+const SONG_ROW: f32 = 34.;
+/// Where the first song row of the songbook is centered, below the top of its column.
+const FIRST_SONG: f32 = 136.;
+/// Where the controls under the songbook are centered, below the top of its column.
+const SONG_CONTROLS: f32 = 621.;
+const MINIMAX: &str = "Music generated with MiniMax-Music3";
+const ACE: &str = "Music generated with ACE Music   acemusic.ai";
+/// The four newest lookout calls.
+const FISH: &str = "Built with Fish Audio";
+/// The credit of the song whose name is shown: the right maker, never another.
+fn credit(maker: &str) -> &'static str {
+    if maker == "ACE Music" { ACE } else { MINIMAX }
 }
 pub(super) fn tavern(v: &Voyage, u: &mut Ink) {
     let f = &v.display;
@@ -112,19 +131,23 @@ pub(super) fn tavern(v: &Voyage, u: &mut Ink) {
             "船室の歌本"
         },
     );
-    u.letters(
-        vec2(74., 71.),
-        15.,
-        "Music generated with MiniMax-Music3",
-        fade(PAPER, 0.88),
-        0.8,
-        0.,
-    );
-    let available = (0..12).filter(|&i| v.song_open(i)).count();
+    // The browser uses a keyboard-accessible credit link in the same position.
+    if !cfg!(target_arch = "wasm32") {
+        u.letters(
+            vec2(74., 71.),
+            15.,
+            credit(v.book_maker()),
+            fade(PAPER, 0.88),
+            0.8,
+            0.,
+        );
+        u.letters(vec2(74., 95.), 13., FISH, fade(PAPER, 0.86), 0.6, 0.);
+    }
+    let available = (0..LIST.len() as u8).filter(|&i| v.song_open(i)).count();
     let count = if v.sample {
         "全曲試聴".to_owned()
     } else {
-        format!("歌札　{} / 12", available)
+        format!("歌札　{} / {}", available, LIST.len())
     };
     u.right(p + vec2(col, 57.), 16., &count, FOAM);
     u.line(
@@ -134,7 +157,7 @@ pub(super) fn tavern(v: &Voyage, u: &mut Ink) {
         fade(GOLD, 0.57),
     );
     for (i, meta) in LIST.iter().enumerate() {
-        let ip = p + vec2(0., 136. + i as f32 * 38.);
+        let ip = p + vec2(0., FIRST_SONG + i as f32 * SONG_ROW);
         let ready = v.song_open(i as u8);
         let live = active == Some(i as u8);
         let ink = if live {
@@ -148,10 +171,10 @@ pub(super) fn tavern(v: &Voyage, u: &mut Ink) {
         };
         let hover = u.zone(
             ip + vec2(col * 0.5, 0.),
-            vec2(col + 28., 37.9),
+            vec2(col + 28., SONG_ROW),
             Action::Song(i as u8),
         );
-        item(u, ip, col, id == i || hover);
+        band(u, ip, col, id == i || hover, SONG_ROW);
         if live {
             for j in 0..4 {
                 let x = ip.x + 3. + j as f32 * 5.;
@@ -169,10 +192,10 @@ pub(super) fn tavern(v: &Voyage, u: &mut Ink) {
         };
         u.right(ip + vec2(col - 6., 0.), 14.5, &info, ink);
     }
-    u.left(p + vec2(0., 621.), 15.5, "上下　選曲", PAPER);
+    u.left(p + vec2(0., SONG_CONTROLS), 15.5, "上下　選曲", PAPER);
     link(
         u,
-        p + vec2(col * 0.36, 621.),
+        p + vec2(col * 0.36, SONG_CONTROLS),
         col * 0.37,
         "Enter　歌う",
         Key::Enter,
@@ -180,7 +203,7 @@ pub(super) fn tavern(v: &Voyage, u: &mut Ink) {
     );
     link(
         u,
-        p + vec2(col * 0.76, 621.),
+        p + vec2(col * 0.76, SONG_CONTROLS),
         col * 0.24,
         "B　休む",
         Key::KeyB,
@@ -501,4 +524,29 @@ pub(super) fn menu(v: &Voyage, u: &mut Ink) {
         }
     }
     link(u, offset(622.), 145., "Esc　閉じる", Key::Escape, GOLD);
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn every_song_is_credited_to_its_own_maker() {
+        for song in LIST.iter() {
+            let line = credit(song.maker);
+            assert!(
+                matches!(song.maker, "MiniMax-Music3" | "ACE Music"),
+                "{}",
+                song.name
+            );
+            assert!(line.contains(song.maker), "{}", song.name);
+            if song.maker == "ACE Music" {
+                assert!(line.contains("ACE Music   acemusic.ai") && !line.contains("MiniMax"));
+            }
+        }
+        let ace = LIST.iter().filter(|s| s.maker == "ACE Music").count();
+        assert_eq!(ace, 2, "the counting song and the dawn");
+        // The rows, the rule above them and the controls below them never share a point.
+        let last = FIRST_SONG + (LIST.len() - 1) as f32 * SONG_ROW;
+        assert!(last + SONG_ROW * 0.5 <= SONG_CONTROLS - 18.);
+        const { assert!(FIRST_SONG - SONG_ROW * 0.5 > 104.) };
+    }
 }

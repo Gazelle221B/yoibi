@@ -31,8 +31,8 @@ use web::Outlet;
 type Delivery = (u8, Result<sound::Clip, String>);
 
 /// What the game can ask for. Arguments follow the method of [`sound::Mixer`] of the same purpose,
-/// with a number from [`crate::songs::FILES`] in place of each clip: 0 to 11 for songs, 12 to 21 for
-/// spoken lines.
+/// with a number from [`crate::songs::FILES`] in place of each clip: the songs of
+/// [`crate::songs::LIST`] first, then the spoken lines from [`crate::play::calls::FIRST`] on.
 #[derive(Clone, Copy, Debug)]
 pub enum Sound {
     /// The state of the voyage.

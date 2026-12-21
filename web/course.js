@@ -3,7 +3,7 @@
 import { callEscorts, ESCORTS } from './escort.js';
 import { embark } from './mist/crew.js';
 import { bundledRelay, missingCaptain } from './mist/connection-options.js';
-import { checkInvite, validDid } from './mist/crew-protocol.js';
+import { checkInvite, validDid, INVITE_VERSION, SONG_COUNT } from './mist/crew-protocol.js';
 import { openLogbook } from './mist/logbook.js';
 import { manifests } from './mist/manifest.js';
 import { joinFleet, soundTag } from './mist/fleet.js';
@@ -14,7 +14,8 @@ const ticket = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint
 export function invitation(raw) {
   const hash = raw.trim().split('#').pop();
   const q = new URLSearchParams(hash);
-  if (hash.length > 620 || q.get('yoibi') !== '1') throw Error('宵火航路の招待リンクを使ってください');
+  if (hash.length > 620 || !q.has('yoibi')) throw Error('宵火航路の招待リンクを使ってください');
+  if (q.get('yoibi') !== INVITE_VERSION) throw Error('招待とゲームの版が異なります。全員が最新版を開き、船長に招待を作り直してもらってください');
   const sea=q.get('sea'), code=q.get('deck'), captainDid=q.get('captain'), n=q.get('chart');
   checkInvite(sea);
   if (sea.length>64 || !/^\d{1,10}$/.test(n) || Number(n)>0xffffffff) throw Error('海図番号を確認してください');
@@ -86,7 +87,7 @@ function decodeFleet(bytes) {
       speed:d.getUint16(n+6,true)/100,cargo:bytes[n+8],hp:bytes[n+9]/2,dim:!!(bytes[n+10]&1),
       linked:!!(bytes[n+10]&2),tag:d.getUint32(n+11,true),ageMs:d.getUint32(n+18,true),second:d.getUint16(n+16,true)/1000};
     if (ship.speed>64||ship.cargo>4||ship.hp>100||Math.hypot(ship.x,ship.z)>1200||ship.ageMs>3100) return;
-    if (bytes[n+15]<12) ship.song=bytes[n+15];
+    if (bytes[n+15]<SONG_COUNT) ship.song=bytes[n+15];
     ships.push(ship);
   }
   return {ships,links:bytes[1],bonus:d.getUint32(2,true)};
@@ -262,7 +263,7 @@ export async function runCourse(game, {changed, notice, signed}) {
   }
   function inviteUrl(onBoard){
     if(!room?.link||room.guest||room.escorted)throw Error('招待は船長が発行できます');
-    const q=new URLSearchParams({yoibi:'1',sea:room.sea,chart:room.seed});
+    const q=new URLSearchParams({yoibi:INVITE_VERSION,sea:room.sea,chart:room.seed});
     if(onBoard){q.set('deck',room.code);q.set('captain',book.did);}
     const url=new URL(location.href);url.search='';url.hash=q.toString();return url.href;
   }

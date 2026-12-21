@@ -1,4 +1,5 @@
 //! The delivered media has to fit the same decoder and sample clock as gameplay.
+use yoibi::play::calls;
 use yoibi::songs::{FILES, LENGTH};
 
 #[test]
@@ -15,7 +16,20 @@ fn shipped_recordings_are_playable_and_match_the_songbook() {
                 clip.frames()
             );
         } else {
-            assert!((0.6..=4.0).contains(&clip.duration()), "{name} voice");
+            let duration = clip.duration();
+            assert!((0.6..=4.0).contains(&duration), "{name} voice");
+            let caption = calls::SECONDS[calls::index(index as u8).unwrap()];
+            // Short barks can hold a little longer for readability. The four
+            // longer lookout lines are timed to the next tenth of a second.
+            let padding = if index >= calls::SUNK as usize {
+                0.1
+            } else {
+                0.5
+            };
+            assert!(
+                (duration..=duration + padding).contains(&caption),
+                "{name} caption lasts {caption}s for a {duration}s recording"
+            );
         }
     }
 }

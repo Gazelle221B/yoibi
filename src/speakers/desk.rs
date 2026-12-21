@@ -9,13 +9,15 @@ use sound::Clip;
 
 const COUNT: usize = crate::songs::FILES.len();
 /// Recordings below this number are songs, the others are spoken lines.
-const VOICES: usize = 12;
-/// Decoded songs kept at once, each up to 11 MB. Spoken lines are short and all stay.
+const VOICES: usize = crate::songs::LENGTH.len();
+/// Decoded songs kept at once, each up to 11 MB. Spoken lines are short and all stay. However many
+/// songs the book holds, no more than these are in memory.
 const SONGS: usize = 3;
 /// Recordings on their way at once.
 const LOADS: usize = 2;
-/// Length of the longest recording in seconds.
+/// Length of the longest recording in seconds: the most that a clip may hold.
 const LONGEST: f64 = 60.0;
+const _: () = assert!(VOICES < COUNT && COUNT <= u8::MAX as usize);
 /// Seconds until a recording that could not be loaded is tried again.
 const RETRY: f64 = 30.0;
 /// Seconds without a callback after which the device counts as resting.
@@ -635,7 +637,7 @@ mod tests {
             ),
             "{told:?}"
         );
-        assert_eq!(stage.errands, [Errand::Load(2), Errand::Load(12)]);
+        assert_eq!(stage.errands, [Errand::Load(2), Errand::Load(VOICES as u8)]);
         stage.bring(2);
         // Three seconds of the song have gone by meanwhile, and the cannon is history.
         let told = stage.frame(&[]);
@@ -736,20 +738,25 @@ mod tests {
 
     #[test]
     fn voices_wait_a_little_and_broken_files_hold_nothing_up() {
+        let [first, second, fourth] = [0, 1, 3].map(|k| VOICES as u8 + k);
         let mut stage = Stage::new();
         stage.frame(&[]);
-        stage.frame(&[Sound::Voice(15, -0.5, 1.0), Sound::Voice(3, 0.0, 1.0)]);
-        assert_eq!(stage.errands, [Errand::Load(12), Errand::Load(13)]);
-        stage.bring(12);
+        stage.frame(&[Sound::Voice(fourth, -0.5, 1.0), Sound::Voice(3, 0.0, 1.0)]);
+        assert_eq!(stage.errands, [Errand::Load(first), Errand::Load(second)]);
+        stage.bring(first);
         stage.frame(&[]);
-        assert_eq!(stage.errands[2], Errand::Load(15), "the one awaited first");
+        assert_eq!(
+            stage.errands[2],
+            Errand::Load(fourth),
+            "the one awaited first"
+        );
         stage.wait(1.0);
-        stage.bring(15);
+        stage.bring(fourth);
         let told = stage.frame(&[]);
-        assert!(matches!(told[..], [Sound::Voice(15, -0.5, 1.0)]));
-        stage.frame(&[Sound::Voice(13, 0.0, 1.0)]);
+        assert!(matches!(told[..], [Sound::Voice(id, -0.5, 1.0)] if id == fourth));
+        stage.frame(&[Sound::Voice(second, 0.0, 1.0)]);
         stage.wait(3.1);
-        stage.bring(13);
+        stage.bring(second);
         assert!(stage.frame(&[]).is_empty(), "too late to say it");
 
         let mut stage = Stage::ready();
@@ -825,6 +832,53 @@ mod tests {
         stage.errands.clear();
         stage.wait(3.0);
         assert!(stage.errands.is_empty() && stage.songs() == [4]);
+    }
+
+    #[test]
+    fn the_last_songs_are_sung_and_the_last_lines_are_spoken() {
+        assert_eq!(VOICES, crate::songs::LIST.len());
+        assert_eq!(COUNT - VOICES, crate::songs::CALLS.len());
+        assert!(
+            crate::songs::LENGTH
+                .iter()
+                .all(|&s| s > 0.0 && s as f64 <= LONGEST)
+        );
+        let (song, line) = (VOICES as u8 - 1, COUNT as u8 - 1);
+        let mut stage = Stage::ready();
+        stage.errands.clear();
+        // A song number is never spoken, and a line is never sung.
+        stage.frame(&[
+            Sound::Voice(song, 0.0, 1.0),
+            Sound::Sing(line, 0.0, 1.0, 1.0),
+        ]);
+        assert!(stage.errands.is_empty() && stage.wait(0.1).is_empty());
+        stage.frame(&[Sound::Sing(song, 0.0, 1.0, 1.0)]);
+        assert_eq!(stage.errands, [Errand::Load(song)]);
+        stage.bring(song);
+        let told = stage.frame(&[Sound::Voice(line, 0.0, 1.0)]);
+        assert!(
+            matches!(told[..], [Sound::Sing(a, ..), Sound::Voice(b, ..)] if a == song && b == line),
+            "{told:?}"
+        );
+    }
+
+    #[test]
+    fn a_longer_songbook_still_keeps_three_songs() {
+        let mut stage = Stage::ready();
+        for id in 0..VOICES as u8 {
+            stage.frame(&[Sound::Sing(id, 0.0, 1.0, 0.5)]);
+            let loads: Vec<u8> = stage
+                .errands
+                .drain(..)
+                .filter_map(|errand| match errand {
+                    Errand::Load(id) => Some(id),
+                    Errand::Drop(_) => None,
+                })
+                .collect();
+            loads.into_iter().for_each(|id| stage.bring(id));
+            assert!(stage.songs().len() <= SONGS, "{:?}", stage.songs());
+        }
+        assert!(stage.songs().contains(&(VOICES - 1)));
     }
 
     #[test]

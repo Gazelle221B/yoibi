@@ -1,15 +1,5 @@
 use super::*;
 impl Voyage {
-    pub(super) fn call(&mut self, id: u8, gain: f32) {
-        if !self.demo() || self.stress {
-            self.sounds.push(Sound::Voice(id, 0., gain));
-            let i = (id - 12) as usize;
-            self.callout = Some((
-                songs::CALLS[i],
-                self.elapsed + [3.1, 2.6, 2.2, 1.8, 2.3, 2.3, 2.7, 3.3, 2.2, 3.2][i],
-            ));
-        }
-    }
     fn light_return(&mut self, e: chart::Event) {
         let f = &self.display;
         let cargo = match e.value {
@@ -68,9 +58,22 @@ impl Voyage {
         } else {
             self.toast("T　酒場で歌を選ぶ");
         }
-        self.call(17, 0.88);
+        // The twentieth light is the morning's news, not another welcome.
+        self.call(
+            if lamps >= 20 {
+                calls::MORN
+            } else {
+                calls::WELCOME
+            },
+            0.88,
+        );
         if self.crew.role != Role::Guest && self.prefs.automatic_songs {
-            self.sing(if lamps >= 20 { 3 } else { 10 }, 0., false);
+            let song = if lamps >= 20 {
+                music::THEME
+            } else {
+                music::HOMECOMING
+            };
+            self.sing(song, 0., false);
         }
         if !self.self_steer && !self.demo() && self.crew.role != Role::Guest {
             self.helm.sail = 0;
@@ -80,7 +83,14 @@ impl Voyage {
         let f = &self.display;
         if self.weather < 0.62 && f.storm >= 0.62 {
             self.sounds.push(Sound::Cue(Cue::Thunder, 0.3, 1.));
-            self.call(18, 0.91);
+            self.call(calls::STORM, 0.91);
+        }
+        let f = &self.display;
+        // Repair stops by itself once the hull is whole.
+        let mended = self.mending && !f.repairing && f.ship.hp >= 99.99 && f.alive();
+        self.mending = f.repairing;
+        if mended {
+            self.remark(calls::MEND, 0.86);
         }
         let f = &self.display;
         if f.storm > 0.45
@@ -99,7 +109,7 @@ impl Voyage {
                 .iter()
                 .any(|i| i.pos.distance(ahead) < i.radius + 2.5)
             {
-                self.call(13, 0.9);
+                self.call(calls::REEF, 0.9);
                 self.hazard_time = self.elapsed;
             }
         }
@@ -119,7 +129,7 @@ impl Voyage {
             let (cue, v) = match e.kind {
                 EventKind::Sail => {
                     if e.value == 2 && self.elapsed - self.hazard_time > 6. {
-                        self.call(14, 0.69);
+                        self.call(calls::HOIST, 0.69);
                         self.hazard_time = self.elapsed;
                     }
                     (Cue::Sail, 0.85)
@@ -129,7 +139,7 @@ impl Voyage {
                         self.rig.recoil = 0.67;
                         self.rig.shake = 1.12;
                         if self.elapsed - self.hazard_time > 8. {
-                            self.call(20, 0.72);
+                            self.call(calls::VOLLEY, 0.72);
                             self.hazard_time = self.elapsed;
                         }
                     }
@@ -141,7 +151,7 @@ impl Voyage {
                     self.amp = 0.76;
                     self.rig.shake = 1.8;
                     if self.display.ship.hp < 38. && self.elapsed - self.hazard_time > 12. {
-                        self.call(19, 0.95);
+                        self.call(calls::LEAK, 0.95);
                         self.hazard_time = self.elapsed;
                     }
                     self.toast(match e.kind {
@@ -159,11 +169,20 @@ impl Voyage {
                 EventKind::EnemySunk => {
                     self.knot += 1;
                     self.highlight("追手を撃沈　+60 点");
+                    // A prize taken in the same moment has its own word.
+                    let f = &self.display;
+                    let prize = f
+                        .events
+                        .iter()
+                        .any(|x| x.kind == EventKind::Prize && x.time == e.time);
+                    if !prize && f.cargo < chart::MAX_CARGO && !f.dawn() {
+                        self.remark(calls::SUNK, 0.86);
+                    }
                     (Cue::Sink, 1.)
                 }
                 EventKind::Sunk => {
                     self.highlight("沈没　今夜の灯を最大四つ失い、灯台で再出航");
-                    self.call(21, 0.95);
+                    self.call(calls::LOST, 0.95);
                     self.silence(0.34);
                     (Cue::Sink, 1.)
                 }
@@ -180,8 +199,9 @@ impl Voyage {
                     self.focus_lamp = None;
                     self.focus_port = true;
                     self.highlight(format!("接舷　灯を奪った　積荷 {} 灯", e.value));
-                    self.call(16, 0.88);
-                    self.toast(if e.value == u32::from(chart::MAX_CARGO) {
+                    let full = e.value == u32::from(chart::MAX_CARGO);
+                    self.call(if full { calls::FULL } else { calls::ONE_LIGHT }, 0.88);
+                    self.toast(if full {
                         "満載　灯台へ帰港"
                     } else {
                         "灯台へ帰港　または Tab で次の漂灯へ"
@@ -192,7 +212,14 @@ impl Voyage {
                     self.focus_lamp = None;
                     self.focus_port = false;
                     self.highlight(format!("宵火を回収　{} 灯", e.value));
-                    self.call(if e.value == 1 { 16 } else { 15 }, 0.88);
+                    self.call(
+                        match e.value {
+                            n if n == u32::from(chart::MAX_CARGO) => calls::FULL,
+                            1 => calls::ONE_LIGHT,
+                            _ => calls::FOES,
+                        },
+                        0.88,
+                    );
                     self.toast("灯台へ帰港　または Tab で次の漂灯へ");
                     (Cue::Collect, 1.)
                 }
