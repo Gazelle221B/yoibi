@@ -19,7 +19,7 @@ const summary = document.querySelector('#radio summary');
 const hint = document.querySelector('#relay + .hint');
 if (summary) summary.textContent = '通信先を設定（乗船には wss 中継が必要です）';
 if (hint) hint.textContent =
-  '単独航海に設定は不要です。仲間と遊ぶには、全員から届く同じ wss 中継を指定してください。僚船はダウンロード版の WebGPU で呼べます。';
+  'ひとりでの航海と僚船の呼び出しに設定は不要です。仲間と遊ぶには、全員から届く同じ wss 中継を指定してください。';
 
 function explain(message) {
   progress.textContent = message;
@@ -42,11 +42,45 @@ async function control() {
   }
 }
 
+// An older worker can serve the new game with a policy that forbids frames.
+// Check the navigation itself, since the controller may already have changed.
+async function upgradePolicy() {
+  const sw = navigator.serviceWorker;
+  const timing = performance.getEntriesByType('navigation')[0]?.serverTiming;
+  if (history.state?.[flag] || sw?.controller?.scriptURL !== worker.href ||
+      !timing || timing.some(entry => entry.name === 'yoibi-escorts')) return false;
+  const registration = await sw.getRegistration(root.href);
+  if (registration?.scope !== root.href) return false;
+  await registration.update();
+  const next = registration.installing || registration.waiting || registration.active;
+  if (!next || next.scriptURL !== worker.href) return false;
+  if (next.state !== 'activated') {
+    await new Promise(resolve => {
+      next.addEventListener('statechange', () => {
+        if (next.state === 'activated' || next.state === 'redundant') resolve();
+      });
+    });
+  }
+  return next.state === 'activated';
+}
+
 async function start() {
   if (!navigator.gpu) {
     return explain('WebGPU が使えません。ハードウェア アクセラレーションを有効にして、最新版の Chrome または Edge で開いてください。');
   }
   if (window.crossOriginIsolated && typeof SharedArrayBuffer === 'function') {
+    // A failed or delayed upgrade must never prevent solo play.
+    let timer;
+    try {
+      if (await Promise.race([upgradePolicy(),new Promise(resolve => {
+        timer = setTimeout(() => resolve(false), 5000);
+      })])) {
+        history.replaceState({[flag]:true}, '');
+        location.reload();
+        return;
+      }
+    } catch { /* The next visit can update the worker. */ }
+    finally { clearTimeout(timer); }
     if (history.state?.[flag]) history.replaceState(null, '');
     await import('./bridge.js');
     return;
