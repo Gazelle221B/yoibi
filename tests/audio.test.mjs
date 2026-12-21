@@ -102,6 +102,29 @@ test('a gap is soft, counted once and followed by a head start', () => {
   assert.equal(ring.control[GAPS], 1);
 });
 
+test('running dry at a quantum boundary does not count the length of the pause', () => {
+  const ring = makeRing();
+  const speakers = makeSpeakers(ring);
+  const missed = () => ring.control[BEATS] * 128 - ring.control[TAKEN];
+  ring.push(512, 0.5);
+  speakers.play(4);
+  assert.equal(ring.control[GAPS], 1);
+  assert.equal(missed(), 0);
+  ring.push(512, 0.5);
+  const resumed = speakers.play(4);
+  assert.ok(resumed.left.every(x => x > 0));
+  assert.equal(ring.control[GAPS], 2);
+  assert.equal(missed(), 0);
+  // The next quantum has too little to resume, even with samples available.
+  ring.push(384, 0.5);
+  assert.ok(speakers.play(3).left.every(x => x === 0));
+  assert.equal(ring.control[GAPS], 2);
+  assert.equal(missed(), 384);
+  ring.push(256, 0.5);
+  speakers.play(4);
+  assert.equal(missed(), 384);
+});
+
 test('rest fades out, holds the ring, reports once and goes on where it was', () => {
   const ring = makeRing();
   const speakers = makeSpeakers(ring);

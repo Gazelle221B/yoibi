@@ -1,0 +1,170 @@
+[
+  {
+    "browser": "Edge",
+    "version": "159.0.4402.72",
+    "seed": 7391,
+    "quick": false,
+    "trace": true,
+    "seconds": 1800.16,
+    "renders": 107787,
+    "lamps": 20,
+    "returns": 18,
+    "entries": 18,
+    "counting": true,
+    "voices": true,
+    "pollCount": 7106,
+    "pollMedianMs": 252.26,
+    "rate": 48000,
+    "framesPerBeat": 128,
+    "unknownMs": 0,
+    "workletMs": 1800162.39,
+    "beats": 675061,
+    "taken": 86400896,
+    "frames": 6912,
+    "deficitMs": 144,
+    "initialGaps": 0,
+    "gaps": 5,
+    "samplerCount": 740156,
+    "observed": 5,
+    "drains": [
+      {
+        "second": 1231.84,
+        "count": 1,
+        "frames": 256,
+        "sampleSpanMs": 9.68,
+        "observerMaxMs": 9.68,
+        "hostBusyPct": [
+          99,
+          99
+        ],
+        "writerQuietMs": 39.94,
+        "writerBackMs": 0,
+        "peakAfter": 3200,
+        "nextMs": null,
+        "overlap": 0,
+        "fetchesNearby": 0,
+        "sinceFetchMs": 5720.63
+      },
+      {
+        "second": 1233.9,
+        "count": 1,
+        "frames": 3072,
+        "sampleSpanMs": 74.27,
+        "observerMaxMs": 74.27,
+        "hostBusyPct": [
+          100,
+          100
+        ],
+        "writerQuietMs": 48.3,
+        "writerBackMs": 6.07,
+        "peakAfter": 4736,
+        "nextMs": null,
+        "overlap": 0,
+        "fetchesNearby": 0,
+        "sinceFetchMs": 7779.54
+      },
+      {
+        "second": 1235.86,
+        "count": 2,
+        "frames": 2560,
+        "sampleSpanMs": 221.95,
+        "observerMaxMs": 143.16,
+        "hostBusyPct": [
+          100,
+          100
+        ],
+        "writerQuietMs": 0,
+        "writerBackMs": 0,
+        "peakAfter": 7552,
+        "nextMs": 600.23,
+        "overlap": 0,
+        "fetchesNearby": 0,
+        "sinceFetchMs": 9743.97
+      },
+      {
+        "second": 1236.55,
+        "count": 1,
+        "frames": 1024,
+        "sampleSpanMs": 150.08,
+        "observerMaxMs": 150.08,
+        "hostBusyPct": [
+          100,
+          100
+        ],
+        "writerQuietMs": 94.82,
+        "writerBackMs": 0,
+        "peakAfter": 8064,
+        "nextMs": null,
+        "overlap": 0,
+        "fetchesNearby": 0,
+        "sinceFetchMs": 10432.77
+      }
+    ],
+    "hostSpans": 1778,
+    "hostAtLeast99Pct": 32,
+    "peakQueued": 8064,
+    "recovery": [
+      {
+        "offset": -15,
+        "peak": 2048
+      },
+      {
+        "offset": 1,
+        "peak": 7680
+      },
+      {
+        "offset": 21,
+        "peak": 6016
+      },
+      {
+        "offset": 41,
+        "peak": 4480
+      },
+      {
+        "offset": 61,
+        "peak": 3328
+      },
+      {
+        "offset": 81,
+        "peak": 2560
+      },
+      {
+        "offset": 101,
+        "peak": 2048
+      }
+    ]
+  },
+  {
+    "browser": "Chrome",
+    "version": "159.0.8154.112",
+    "seed": 7391,
+    "quick": false,
+    "trace": true,
+    "seconds": 1800.15,
+    "renders": 107816,
+    "lamps": 20,
+    "returns": 18,
+    "entries": 18,
+    "counting": true,
+    "voices": true,
+    "pollCount": 7142,
+    "pollMedianMs": 251.8,
+    "rate": 48000,
+    "framesPerBeat": 128,
+    "unknownMs": 0,
+    "workletMs": 1800148.85,
+    "beats": 674922,
+    "taken": 86390016,
+    "frames": 0,
+    "deficitMs": 0,
+    "initialGaps": 0,
+    "gaps": 0,
+    "samplerCount": 740427,
+    "observed": 0,
+    "drains": [],
+    "hostSpans": 1786,
+    "hostAtLeast99Pct": 0,
+    "peakQueued": 2048,
+    "recovery": []
+  }
+]

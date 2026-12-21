@@ -127,3 +127,36 @@ test('the recorded night separates ship signatures, escort awards and persisted 
     assert.ok(second.audio.some(r=>r.name===name&&r.status===200&&r.complete));
   }
 });
+
+test('audio demand, consumed frames and grouped drain observations agree',async()=>{
+  const runs=await data('pages-audio');
+  assert.deepEqual(new Set(runs.map(v=>v.browser)),new Set(['Edge','Chrome']));
+  for(const r of runs){
+    assert.equal(r.quick,false);
+    assert.ok(r.seconds>=1800&&r.entries>0&&r.voices&&r.counting);
+    assert.equal(r.unknownMs,0);
+    assert.equal(r.framesPerBeat,128);
+    assert.equal(r.beats*128-r.taken,r.frames);
+    assert.ok(Math.abs(Math.max(r.frames,0)*1000/r.rate-r.deficitMs)<=.005);
+    assert.ok(r.frames>=-128&&r.hostAtLeast99Pct<=r.hostSpans);
+    if(!r.gaps)assert.ok(r.frames<=128);
+    if(!r.trace){
+      assert.equal(r.samplerCount,null);
+      assert.deepEqual(r.drains,[]);
+      continue;
+    }
+    assert.ok(r.samplerCount>r.pollCount);
+    assert.equal(r.observed,r.gaps);
+    assert.equal(r.drains.reduce((n,d)=>n+d.count,0),r.gaps);
+    for(const d of r.drains){
+      assert.ok(d.count>=1&&d.second>=0&&d.second<=r.seconds);
+      for(const v of [d.frames,d.sampleSpanMs,d.writerQuietMs,d.writerBackMs,d.observerMaxMs]){
+        assert.ok(v===null||v>=0);
+      }
+    }
+    if(r.drains.every(d=>d.frames!==null)){
+      const sum=r.drains.reduce((n,d)=>n+d.frames,0);
+      assert.ok(Math.abs(r.frames-sum)<=128*(1+r.drains.length));
+    }
+  }
+});
