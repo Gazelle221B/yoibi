@@ -1,78 +1,101 @@
 1
-00:00:00,290 --> 00:00:03,600
+00:00:00,290 --> 00:00:02,445
 [The ships trade horn calls]
 
 2
-00:00:10,840 --> 00:00:12,780
+00:00:02,505 --> 00:00:04,105
+Make sail!
+
+3
+00:00:10,840 --> 00:00:12,335
 One light for us!
 All guns, fire!
 
-3
-00:00:15,760 --> 00:00:18,870
+4
+00:00:15,588 --> 00:00:19,478
 We sank her! Pull alongside for the light!
 
-4
-00:00:19,400 --> 00:00:21,390
+5
+00:00:19,600 --> 00:00:20,826
 Welcome back! Drinks are on me!
 ♪ Home at last, we're home
 
-5
-00:00:21,390 --> 00:00:23,350
-♪ Home at last, we're home
-
 6
-00:00:25,887 --> 00:00:28,297
-♪ Ho, light the lamp!
+00:00:20,826 --> 00:00:21,399
+Welcome back! Drinks are on me!
+♪ Home at last, sweet harbor light
 
 7
-00:00:28,297 --> 00:00:30,897
-♪ Second watch, two, haul the line
+00:00:21,399 --> 00:00:23,886
+♪ Home at last, sweet harbor light
 
 8
-00:00:30,897 --> 00:00:33,307
-♪ Ho, haul the line!
+00:00:23,886 --> 00:00:25,000
+♪ I brought a little flame with me
 
 9
-00:00:33,307 --> 00:00:35,877
-♪ Third watch, three, cut through the fog
+00:00:25,643 --> 00:00:28,053
+♪ Ho, light the lamp!
 
 10
-00:00:35,877 --> 00:00:38,307
-♪ Ho, cut through the fog!
+00:00:28,053 --> 00:00:30,653
+♪ Second watch, two, haul the line
 
 11
-00:00:38,307 --> 00:00:40,867
-♪ Fourth watch, four, lose the shadows
+00:00:30,653 --> 00:00:33,063
+♪ Ho, haul the line!
 
 12
-00:00:40,867 --> 00:00:43,297
-♪ Ho, lose the shadows!
+00:00:33,063 --> 00:00:35,633
+♪ Third watch, three, cut through the fog
 
 13
-00:00:43,297 --> 00:00:48,297
-♪ Fifth watch, five, the day will break
+00:00:35,633 --> 00:00:38,063
+♪ Ho, cut through the fog!
 
 14
-00:00:48,297 --> 00:00:50,990
-♪ We carry twenty lanterns home
+00:00:38,063 --> 00:00:40,623
+♪ Fourth watch, four, lose the shadows
 
 15
-00:00:50,990 --> 00:00:53,190
+00:00:40,623 --> 00:00:43,053
+♪ Ho, lose the shadows!
+
+16
+00:00:43,053 --> 00:00:48,053
+♪ Fifth watch, five, the day will break
+
+17
+00:00:48,053 --> 00:00:50,093
+♪ We carry twenty lanterns home
+
+18
+00:00:50,093 --> 00:00:52,173
 One light for us!
 All guns, fire!
 
-16
-00:00:53,300 --> 00:00:54,340
+19
+00:00:53,053 --> 00:00:54,050
 ♪ High rolls the sea…
 
-17
-00:01:01,913 --> 00:01:05,083
+20
+00:01:01,078 --> 00:01:04,295
 Dawn is breaking. All twenty lights are home!
-
-18
-00:01:05,413 --> 00:01:09,413
 [Theme · Yoibi]
 
-19
-00:01:13,900 --> 00:01:16,550
+21
+00:01:04,295 --> 00:01:06,058
+Dawn is breaking. All twenty lights are home!
+♪ The sun goes down on a nameless isle
+
+22
+00:01:06,058 --> 00:01:08,435
+♪ The sun goes down on a nameless isle
+
+23
+00:01:08,435 --> 00:01:13,633
+♪ Calling out a long lost name
+
+24
+00:01:13,733 --> 00:01:16,383
 [Instrumental · Ebb Tide at Dawn]

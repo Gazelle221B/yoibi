@@ -10,7 +10,7 @@ deliverables are included in the same checksum manifest.
 
 From the repository root, run in PowerShell 7 or later.
 
-  ./tools/package.ps1 -Version 0.2.0 -OutputDirectory /path/to/release-output
+  ./tools/package.ps1 -Version 0.3.0 -OutputDirectory /path/to/release-output
 
 CARGO_TARGET_DIR is respected when locating release/yoibi.exe. Override inputs with
 -Executable /path/to/yoibi.exe and -WebDirectory /path/to/dist when necessary.
