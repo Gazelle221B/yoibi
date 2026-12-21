@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081925">
+  <meta name="referrer" content="no-referrer">
+  <title>宵火航路　YOIBI</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <canvas id="sea" tabindex="0" aria-label="宵火航路。AとDで操舵、WとSで帆を操作。F1で手引きを開きます。"></canvas>
+    <section id="loading" aria-live="polite">
+      <div class="opening">
+        <img class="rose" src="./mark.svg" alt="">
+        <strong>Yoibi</strong>
+        <h1>宵火航路</h1>
+        <div class="wave"><i></i></div>
+        <p id="progress">海図をひらいています</p>
+        <button id="retry" hidden>もう一度</button>
+      </div>
+    </section>
+    <div class="audio-invite" hidden><button id="startSound"><i aria-hidden="true">♪</i> 音を入れる</button></div>
+    <div id="touch" hidden aria-label="タッチ操舵">
+      <div><button data-key="KeyA">左</button><button data-key="KeyD">右</button><button data-key="KeyS">縮帆</button><button data-key="KeyW">展帆</button></div>
+      <div><button data-key="KeyE">回収</button><button data-key="KeyR">修理</button><button data-key="KeyL">減光</button><button data-key="Space">砲撃</button></div>
+      <div><button data-key="KeyF">手拍子</button><button data-key="KeyM">海図</button><button data-key="KeyT">歌</button><button data-key="KeyH">霧笛</button><button data-key="KeyN">船団</button><button data-key="Escape">休止</button></div>
+    </div>
+    <dialog id="wharf" aria-labelledby="wharf-title">
+      <div class="deck-head">
+        <div><span class="eyebrow">Harbour &nbsp; / &nbsp; Yoibi</span><h2 id="wharf-title">灯台の埠頭</h2></div>
+        <button id="close" title="航海に戻る">航海に戻る　×</button>
+      </div>
+      <nav aria-label="埠頭">
+        <button data-tab="crew" aria-pressed="true">船団と乗船</button>
+        <button data-tab="journal" aria-pressed="false">航海台帳</button>
+        <button data-tab="exhibit" aria-pressed="false">技術展示</button>
+      </nav>
+      <div class="paper">
+        <section id="crew">
+          <div class="columns">
+            <div>
+              <div id="escortOffer" hidden>
+                <button class="main" id="escort">僚船を呼ぶ</button>
+                <p class="hint">この PC で動く自動操船の 3 隻です。霧笛が聞こえたら H で応え、灯を持ち帰りましょう。</p>
+              </div>
+              <h3 id="berth">ひとりで航海中</h3>
+              <p id="instructions">一隻に四人まで乗れます。船団用の招待を渡すと、別の船で同じ海を走れます。</p>
+              <p class="accent" id="roster"></p>
+              <div class="actions">
+                <button id="create">この船に仲間を招く</button>
+                <button id="copyCrew" hidden>乗船の招待をコピー</button>
+                <button id="copyFleet" hidden>他船用の招待をコピー</button>
+                <button id="leave" hidden>船団を離れる</button>
+              </div>
+              <div id="joinArea">
+                <label for="invite">届いた招待を使う</label>
+                <div class="inline"><input id="invite" type="text" autocomplete="off" spellcheck="false" placeholder="招待リンク"><button id="join">参加</button></div>
+              </div>
+              <details id="radio">
+                <summary>通信先を設定</summary>
+                <label for="relay">待ち合わせ用の中継先</label>
+                <input type="url" placeholder="wss://" id="relay" spellcheck="false" autocomplete="off">
+                <p class="hint">付属の中継はこのPC内で動きます。同じLANでも、双方から届く信頼できる中継先が必要です。別のネットワークから遊ぶ場合は STUN、環境によっては TURN も必要です。</p>
+                <label for="ice">STUN / TURN の通信先（任意・空白区切り）</label>
+                <input id="ice" type="text" placeholder="stun:自分のサーバー:3478" spellcheck="false" autocomplete="off">
+                <label for="turnUser">TURN の利用者名</label>
+                <input id="turnUser" type="text" spellcheck="false" autocomplete="off">
+                <label for="turnSecret">TURN の短期パスワード</label>
+                <input id="turnSecret" type="password" autocomplete="off">
+                <p class="hint">自分が信頼するサーバーだけを指定してください。通信先の管理者には接続元が伝わります。TURN を使うとゲーム通信がそのサーバーを通ります。設定は今回の接続だけに使います。招待を渡す相手にも通信設定を共有してください。音声や映像の送信は行いません。</p>
+              </details>
+            </div>
+            <div>
+              <h3>同じ船で</h3>
+              <dl><dt>船長</dt><dd>舵・帆・選曲、空席の操作</dd><dt>左舷砲手</dt><dd>左舷を狙って砲撃</dd><dt>右舷砲手</dt><dd>右舷を狙って砲撃</dd><dt>灯守</dt><dd>回収 E、修理 R、減光 L</dd></dl>
+              <p>歌に合わせて全員で F を押すと、5秒間、船足が伸びます。</p>
+              <h3>船と船を結ぶ灯路</h3>
+              <p>300 m 以内で互いに H を押して、6秒以内に霧笛を交わします。そのままどちらかの船が灯を届けると、両船に船団点が50点入ります。</p>
+            </div>
+          </div>
+        </section>
+        <section id="journal" hidden>
+          <div class="columns">
+            <div>
+              <h3>署名した航海</h3>
+              <p class="hint" id="identity"></p>
+              <ol id="ledger"></ol>
+            </div>
+            <div>
+              <h3>航海台帳を持ち運ぶ</h3>
+              <p>帰港の記録を暗号化して保管できます。復元の際は同じ合言葉が必要です。署名用の秘密鍵は含みません。</p>
+              <label for="code">保管庫の合言葉</label>
+              <input type="password" id="code" autocomplete="new-password" minlength="8" placeholder="8文字以上">
+              <div class="actions">
+                <button id="backup" class="main">保管庫を書き出す</button>
+                <button id="restore">記録を取り込む</button>
+                <input type="file" id="vault" hidden accept=".vault">
+              </div>
+              <p class="hint">記録はこのブラウザに保存されます。別の端末で取り込んだ記録には元の船員の署名が残ります。</p>
+            </div>
+          </div>
+        </section>
+        <section id="exhibit" hidden>
+          <div class="columns">
+            <div>
+              <h3>いまの海</h3>
+              <p class="hint" id="adapter"></p><dl id="metrics"></dl>
+              <p class="hint" id="soundInfo"></p>
+              <div class="actions">
+                <button data-action="F2">展示航海</button><button data-action="F4">模擬船団</button><button data-action="F6">砲戦演習</button>
+              </div>
+              <p class="hint">F3 で航海中にも計測値を表示。F4 を繰り返すと1千・1万・10万隻を手元で生成します。F6 は演習の開始と終了です。</p>
+            </div>
+            <div id="archive">
+              <h3>計測記録</h3><div id="observed"></div>
+              <details><summary>この海を動かす技術</summary>
+                <p>Rust ・ wgpu ・ hecs ・ Rapier SIMD ・ glam ・ rkyv ・ wasm-bindgen-rayon</p>
+                <p>MistLib と MistSeed で船をつなぎ、帰港の記録に MistSign で署名。MistVault に保管します。Web 版は共有メモリ用の分離ヘッダーを使います。</p>
+                <p>全12曲の歌唱と伴奏は MiniMax-Music3、掛け声と挿絵は Ming で AI 生成しました。歌集の海は本作の映像です。</p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer><span id="notice" role="status"></span><span>Esc　閉じる</span></footer>
+    </dialog>
+    <div class="turn" hidden>画面を横向きにすると、海図を広く見渡せます。</div>
+  </main>
+  <script type="module" src="./pages-start.js"></script>
+</body>
+</html>

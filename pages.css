@@ -1,0 +1,6 @@
+#retry[hidden]+.download {display:none}
+.opening .download {color:var(--gold);font-size:.93rem;text-underline-offset:.3em;margin-top:1em}
+#loading:has(#retry:not([hidden])) {overflow:auto}
+#loading:has(#retry:not([hidden])) .opening {padding:1.5rem 0}
+#loading:has(#retry:not([hidden])) .wave i {animation:none;transform:none;width:100%}
+@media(max-height:500px){.opening .rose{display:none}.opening h1{margin-bottom:.75rem}.opening strong{font-size:2.4rem}}
