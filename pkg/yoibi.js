@@ -1555,7 +1555,7 @@ function __wbg_get_imports(memory) {
             const ret = typeof global === 'undefined' ? undefined : global;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_static_accessor_MAIN_1e7ac483e8b20c3d: function() {
+        __wbg_static_accessor_MAIN_edd2a0719c41e34f: function() {
             const ret = import.meta.url;
             return ret;
         },
