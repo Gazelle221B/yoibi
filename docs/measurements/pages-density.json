@@ -603,5 +603,57 @@
       },
       "complete": true
     }
-  ]
+  ],
+  "control": {
+    "escorts": 3,
+    "browser": "159.0.8154.112",
+    "passed": true,
+    "pixels": [
+      1366,
+      768
+    ],
+    "workers": 4,
+    "gpu": {
+      "vendor": "nvidia",
+      "isFallback": false
+    },
+    "verifiedMs": 4087,
+    "hornMs": 979,
+    "links": 3,
+    "song": 1,
+    "near": 1,
+    "frame": {
+      "elapsedMs": 20000.01,
+      "intervals": 1196,
+      "p50": 16.665,
+      "p95": 16.725,
+      "p99": 16.785,
+      "over33": 1,
+      "frames": 1196,
+      "submissions": 1196,
+      "samples": 201,
+      "ageP95": 298,
+      "ageP99": 301,
+      "missed": 0,
+      "minLinks": 3
+    },
+    "cpu": {
+      "total": 0.2385,
+      "renderer": 0.1248
+    },
+    "rtc": {
+      "connections": 12,
+      "host": 12,
+      "overflow": 0,
+      "expired": 0,
+      "unmatched": 0,
+      "other": 0
+    },
+    "network": {
+      "linked": 3,
+      "verified": 3,
+      "traffic": 630
+    },
+    "complete": true
+  }
 }

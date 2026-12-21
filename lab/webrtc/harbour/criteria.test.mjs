@@ -7,10 +7,12 @@ import { labBundles } from './build.mjs';
 import { accepts, SERIES } from './criteria.mjs';
 import { serve } from './origin.mjs';
 
-const {series,exploration}=JSON.parse(await readFile(new URL('../../../docs/measurements/pages-density.json',import.meta.url),'utf8'));
+const {series,exploration,control}=JSON.parse(await readFile(new URL('../../../docs/measurements/pages-density.json',import.meta.url),'utf8'));
 
 test('the recorded series includes every requested room, including misses',()=>{
   assert.deepEqual(series.map(r=>r.escorts),SERIES);
+  assert.equal(control.escorts,3);
+  assert.equal(accepts(control),true);
   for(const run of series)assert.equal(accepts(run),run.passed);
   for(const size of [5,7]){
     const runs=series.filter(r=>r.escorts===size);
