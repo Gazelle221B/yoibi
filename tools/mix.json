@@ -88,85 +88,85 @@
   "calls": [
     [
       "start",
-      "start3.wav",
+      "call-start.wav",
       0,
       null
     ],
     [
       "land",
-      "land3.wav",
+      "call-land.wav",
       0,
       null
     ],
     [
       "sail",
-      "sail2.wav",
+      "call-sail.wav",
       0,
       null
     ],
     [
       "gun",
-      "gun4.wav",
+      "call-gun.wav",
       0,
       null
     ],
     [
       "loot",
-      "loot.wav",
+      "call-loot.wav",
       0,
       null
     ],
     [
       "port",
-      "port.wav",
+      "call-port.wav",
       0,
       null
     ],
     [
       "storm",
-      "storm2.wav",
+      "call-storm.wav",
       0,
       null
     ],
     [
       "leak",
-      "leak2.wav",
+      "call-leak.wav",
       0,
       null
     ],
     [
       "fire",
-      "fire2.wav",
+      "call-fire.wav",
       0,
       null
     ],
     [
       "lost",
-      "lost2.wav",
+      "call-lost.wav",
       0,
       null
     ],
     [
       "sunk",
-      "sunk03.wav",
+      "call-sunk.wav",
       0,
       null
     ],
     [
       "mend",
-      "mend02.wav",
+      "call-mend.wav",
       0,
       null
     ],
     [
       "full",
-      "full04.wav",
-      0.075,
+      "call-full.wav",
+      0,
       null
     ],
     [
       "morn",
-      "morn09.wav",
+      "call-morn.wav",
       0,
       null
     ]

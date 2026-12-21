@@ -23,11 +23,6 @@ for i, take in enumerate(cuts["songs"] + cuts["calls"]):
     cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-y", "-ss", str(start),
            "-i", str(masters / origin), "-map", "0:a:0", "-vn"]
     chain = ["highpass=f=82" if voice else "highpass=f=45"]
-    # Tighten the two long pauses in the lookout's calls without changing pitch.
-    # Times are relative to the selected take, after the initial seek.
-    quiet = {"mend": (1.11, 1.51), "full": (1.06, 1.77)}.get(key)
-    if quiet:
-        chain += [f"aselect='not(between(t,{quiet[0]},{quiet[1]}))'", "asetpts=N/SR/TB"]
     if duration:
         assert 0 < duration < 60
         fade = 0.42 if key in ("red", "embers", "thread", "heave", "glass") else 1.05
