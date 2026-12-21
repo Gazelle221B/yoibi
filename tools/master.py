@@ -25,7 +25,7 @@ for i, take in enumerate(cuts["songs"] + cuts["calls"]):
     chain = ["highpass=f=82" if voice else "highpass=f=45"]
     if duration:
         assert 0 < duration < 60
-        fade = 0.42 if key in ("red", "embers", "thread", "heave", "glass") else 1.05
+        fade = 0.42 if key in ("embers", "thread", "heave", "glass") else 1.6
         chain += [f"atrim=duration={duration}", "asetpts=PTS-STARTPTS",
                   "afade=t=in:st=0:d=0.035", f"afade=t=out:st={duration-fade:.3f}:d={fade:.3f}"]
     # Meter only the part we keep. One fixed gain preserves the ensemble's
