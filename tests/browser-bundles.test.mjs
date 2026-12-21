@@ -18,6 +18,8 @@ test('only Pages routes MistLib through the private socket binding', async () =>
       assert.equal(/new WebSocket\s*\(/.test(js), !pages, name);
       assert.equal(/(?:globalThis|window)\.WebSocket\s*=[^=]/.test(js), false, name);
       assert.equal(js.includes('import.meta.yoibiPages'), false, name);
+      assert.equal(js.includes('harbourLoad'), false, 'No lab probes in '+name);
+      assert.equal(js.includes('searchParams.get("trial")'), false, 'No lab fleet override in '+name);
     }
   }
 });

@@ -3,9 +3,9 @@ import { basename } from 'node:path';
 
 // Only the static host needs a private signaling transport. Bind WebSocket in
 // the bundled modules at build time, never by replacing it on the browser.
-export async function browserBundles(root, { pages = false } = {}) {
+export async function browserBundles(root, { pages = false, plugins = [] } = {}) {
   const result = await build({
-    absWorkingDir:root, entryPoints:['web/bridge.js','web/companion.js'],
+    absWorkingDir:root, plugins, entryPoints:['web/bridge.js','web/companion.js'],
     outdir:'dist', bundle:true, format:'esm', platform:'browser', write:false, metafile:true,
     external:['./pkg/yoibi.js','./audio.js'], target:'es2022', legalComments:'eof', minify:true,
     define:{ 'import.meta.yoibiPages':String(pages) },

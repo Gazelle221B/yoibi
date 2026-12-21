@@ -1,0 +1,607 @@
+{
+  "game": "caa2de8c399605a4d6f02b90a45ac9bf8d153945",
+  "edition": "local instrumented Pages build",
+  "count": "escorts excluding one player",
+  "host": "Windows 11, Core i9-13900K, 128 GiB, RTX 4070 Ti SUPER",
+  "rooms": "new headless Chrome per row, loopback, no relay service",
+  "seed": 2026,
+  "warmupMs": 12000,
+  "requestedMs": 20000,
+  "series": [
+    {
+      "escorts": 0,
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "frame": {
+        "elapsedMs": 20016.5,
+        "intervals": 1200,
+        "p50": 16.67,
+        "p95": 16.73,
+        "p99": 16.775,
+        "over33": 0,
+        "frames": 1200,
+        "submissions": 1200,
+        "samples": 201,
+        "ageP95": null,
+        "ageP99": null,
+        "missed": 0,
+        "minLinks": 0
+      },
+      "cpu": {
+        "total": 0.2651,
+        "renderer": 0.1118
+      },
+      "rtc": {
+        "connections": 0,
+        "host": 0,
+        "overflow": 0,
+        "expired": 0
+      },
+      "network": {
+        "linked": 0,
+        "verified": 0,
+        "traffic": 0
+      },
+      "complete": true
+    },
+    {
+      "escorts": 3,
+      "browser": "159.0.8154.112",
+      "passed": false,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 4413,
+      "hornMs": 978,
+      "links": 3,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.53,
+        "intervals": 1198,
+        "p50": 16.665,
+        "p95": 16.725,
+        "p99": 16.78,
+        "over33": 3,
+        "frames": 1198,
+        "submissions": 1198,
+        "samples": 201,
+        "ageP95": 291,
+        "ageP99": 294,
+        "missed": 0,
+        "minLinks": 3
+      },
+      "cpu": {
+        "total": 0.3202,
+        "renderer": 0.1607
+      },
+      "rtc": {
+        "connections": 12,
+        "host": 12,
+        "overflow": 0,
+        "expired": 0
+      },
+      "network": {
+        "linked": 3,
+        "verified": 3,
+        "traffic": 1718
+      },
+      "complete": true
+    },
+    {
+      "escorts": 5,
+      "browser": "159.0.8154.112",
+      "passed": false,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 6695,
+      "hornMs": 1787,
+      "links": 5,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.48,
+        "intervals": 1197,
+        "p50": 16.665,
+        "p95": 16.735,
+        "p99": 16.795,
+        "over33": 3,
+        "frames": 1197,
+        "submissions": 1197,
+        "samples": 200,
+        "ageP95": 286,
+        "ageP99": 303,
+        "missed": 0,
+        "minLinks": 5
+      },
+      "cpu": {
+        "total": 0.426,
+        "renderer": 0.2364
+      },
+      "rtc": {
+        "connections": 30,
+        "host": 30,
+        "overflow": 0,
+        "expired": 0
+      },
+      "network": {
+        "linked": 5,
+        "verified": 5,
+        "traffic": 1330
+      },
+      "complete": true
+    },
+    {
+      "escorts": 7,
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 6298,
+      "hornMs": 2276,
+      "links": 7,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.53,
+        "intervals": 1200,
+        "p50": 16.665,
+        "p95": 16.75,
+        "p99": 16.805,
+        "over33": 0,
+        "frames": 1200,
+        "submissions": 1200,
+        "samples": 201,
+        "ageP95": 296,
+        "ageP99": 304,
+        "missed": 0,
+        "minLinks": 7
+      },
+      "cpu": {
+        "total": 0.6549,
+        "renderer": 0.4036
+      },
+      "rtc": {
+        "connections": 56,
+        "host": 56,
+        "overflow": 0,
+        "expired": 0
+      },
+      "network": {
+        "linked": 7,
+        "verified": 7,
+        "traffic": 1897
+      },
+      "complete": true
+    },
+    {
+      "escorts": 5,
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 4161,
+      "hornMs": 1629,
+      "links": 5,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.5,
+        "intervals": 1199,
+        "p50": 16.665,
+        "p95": 16.735,
+        "p99": 16.785,
+        "over33": 1,
+        "frames": 1199,
+        "submissions": 1199,
+        "samples": 201,
+        "ageP95": 277,
+        "ageP99": 304,
+        "missed": 0,
+        "minLinks": 5
+      },
+      "cpu": {
+        "total": 0.436,
+        "renderer": 0.2427
+      },
+      "rtc": {
+        "connections": 30,
+        "host": 30,
+        "overflow": 0,
+        "expired": 0
+      },
+      "network": {
+        "linked": 5,
+        "verified": 5,
+        "traffic": 1220
+      },
+      "complete": true
+    },
+    {
+      "escorts": 7,
+      "browser": "159.0.8154.112",
+      "passed": false,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 5621,
+      "hornMs": 2273,
+      "links": 7,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.53,
+        "intervals": 1198,
+        "p50": 16.665,
+        "p95": 16.725,
+        "p99": 16.765,
+        "over33": 2,
+        "frames": 1198,
+        "submissions": 1198,
+        "samples": 201,
+        "ageP95": 256,
+        "ageP99": 261,
+        "missed": 0,
+        "minLinks": 7
+      },
+      "cpu": {
+        "total": 0.5934,
+        "renderer": 0.3614
+      },
+      "rtc": {
+        "connections": 56,
+        "host": 56,
+        "overflow": 0,
+        "expired": 0
+      },
+      "network": {
+        "linked": 7,
+        "verified": 7,
+        "traffic": 4191
+      },
+      "complete": true
+    }
+  ],
+  "exploration": [
+    {
+      "escorts": 9,
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 6872,
+      "hornMs": 2920,
+      "links": 9,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.53,
+        "intervals": 1199,
+        "p50": 16.665,
+        "p95": 16.735,
+        "p99": 16.795,
+        "over33": 1,
+        "frames": 1199,
+        "submissions": 1199,
+        "samples": 201,
+        "ageP95": 290,
+        "ageP99": 295,
+        "missed": 0,
+        "minLinks": 9
+      },
+      "cpu": {
+        "total": 0.7036,
+        "renderer": 0.4626
+      },
+      "rtc": {
+        "connections": 78,
+        "host": 78,
+        "overflow": 0,
+        "expired": 0
+      },
+      "network": {
+        "linked": 9,
+        "verified": 9,
+        "traffic": 3304
+      },
+      "complete": true
+    },
+    {
+      "escorts": 11,
+      "browser": "159.0.8154.112",
+      "passed": false,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 7237,
+      "hornMs": 3575,
+      "links": 11,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.44,
+        "intervals": 1200,
+        "p50": 16.665,
+        "p95": 16.72,
+        "p99": 16.755,
+        "over33": 1,
+        "frames": 1200,
+        "submissions": 1200,
+        "samples": 201,
+        "ageP95": 277,
+        "ageP99": 287,
+        "missed": 0,
+        "minLinks": 11
+      },
+      "cpu": {
+        "total": 1.0345,
+        "renderer": 0.7172
+      },
+      "complete": false,
+      "reason": "assertion"
+    },
+    {
+      "escorts": 9,
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 7637,
+      "hornMs": 2965,
+      "links": 9,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.51,
+        "intervals": 1201,
+        "p50": 16.665,
+        "p95": 16.735,
+        "p99": 16.79,
+        "over33": 0,
+        "frames": 1201,
+        "submissions": 1201,
+        "samples": 201,
+        "ageP95": 290,
+        "ageP99": 304,
+        "missed": 0,
+        "minLinks": 9
+      },
+      "cpu": {
+        "total": 1.4327,
+        "renderer": 0.935
+      },
+      "rtc": {
+        "connections": 84,
+        "host": 84,
+        "overflow": 0,
+        "expired": 0,
+        "unmatched": 0,
+        "other": 0
+      },
+      "network": {
+        "linked": 9,
+        "verified": 9,
+        "traffic": 3814
+      },
+      "complete": true
+    },
+    {
+      "escorts": 11,
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 7812,
+      "hornMs": 3647,
+      "links": 11,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.44,
+        "intervals": 1201,
+        "p50": 16.665,
+        "p95": 16.725,
+        "p99": 16.77,
+        "over33": 0,
+        "frames": 1201,
+        "submissions": 1201,
+        "samples": 201,
+        "ageP95": 281,
+        "ageP99": 305,
+        "missed": 0,
+        "minLinks": 11
+      },
+      "cpu": {
+        "total": 1.2756,
+        "renderer": 0.8718
+      },
+      "rtc": {
+        "connections": 120,
+        "host": 120,
+        "overflow": 0,
+        "expired": 0,
+        "unmatched": 0,
+        "other": 0
+      },
+      "network": {
+        "linked": 11,
+        "verified": 11,
+        "traffic": 3830
+      },
+      "complete": true
+    },
+    {
+      "escorts": 9,
+      "browser": "159.0.8154.112",
+      "passed": true,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 5942,
+      "hornMs": 3086,
+      "links": 9,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20016.51,
+        "intervals": 1201,
+        "p50": 16.665,
+        "p95": 16.73,
+        "p99": 16.78,
+        "over33": 0,
+        "frames": 1201,
+        "submissions": 1201,
+        "samples": 201,
+        "ageP95": 288,
+        "ageP99": 304,
+        "missed": 0,
+        "minLinks": 9
+      },
+      "cpu": {
+        "total": 0.7769,
+        "renderer": 0.5102
+      },
+      "rtc": {
+        "connections": 80,
+        "host": 80,
+        "overflow": 0,
+        "expired": 0,
+        "unmatched": 0,
+        "other": 0
+      },
+      "network": {
+        "linked": 9,
+        "verified": 9,
+        "traffic": 2924
+      },
+      "complete": true
+    },
+    {
+      "escorts": 11,
+      "browser": "159.0.8154.112",
+      "passed": false,
+      "pixels": [
+        1366,
+        768
+      ],
+      "workers": 4,
+      "gpu": {
+        "vendor": "nvidia",
+        "isFallback": false
+      },
+      "verifiedMs": 8354,
+      "hornMs": 3738,
+      "links": 11,
+      "song": 1,
+      "near": 1,
+      "frame": {
+        "elapsedMs": 20099.81,
+        "intervals": 252,
+        "p50": 99.74,
+        "p95": 116.715,
+        "p99": 133.235,
+        "over33": 223,
+        "frames": 252,
+        "submissions": 252,
+        "samples": 176,
+        "ageP95": 795,
+        "ageP99": 869,
+        "missed": 0,
+        "minLinks": 11
+      },
+      "cpu": {
+        "total": 2.3783,
+        "renderer": 1.7745
+      },
+      "rtc": {
+        "connections": 110,
+        "host": 110,
+        "overflow": 0,
+        "expired": 0,
+        "unmatched": 0,
+        "other": 0
+      },
+      "network": {
+        "linked": 11,
+        "verified": 11,
+        "traffic": 5292
+      },
+      "complete": true
+    }
+  ]
+}
