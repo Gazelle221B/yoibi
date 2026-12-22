@@ -187,7 +187,9 @@ mod tests {
             }
             let most = match i {
                 22 => [22_000, 3_000, 500],
-                _ => [0, 1, 2].map(|lod| budget(i, lod)),
+                // Written out, so a raised budget fails here rather than moving with it.
+                0 => [48_000, 8_000, 1_000],
+                _ => [28_000, 6_000, 800],
             };
             let least = if i == 22 { 250 } else { 300 };
             assert!(counts[2] >= least, "{i}: {counts:?}");

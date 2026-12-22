@@ -30,7 +30,7 @@ pub const SPRITE_COLUMNS: u32 = 8;
 pub const SPRITE_ROWS: u32 = 4;
 
 /// Reads an 8-bit RGB or RGBA PNG of exactly `width` × `height`.
-pub fn decode(bytes: &[u8], width: u32, height: u32) -> Result<Plate, String> {
+pub fn decode(bytes: &[u8], width: u32, height: u32, alpha: bool) -> Result<Plate, String> {
     let mut d = png::Decoder::new(std::io::Cursor::new(bytes));
     d.set_transformations(png::Transformations::EXPAND | png::Transformations::STRIP_16);
     let mut reader = d.read_info().map_err(|e| e.to_string())?;
@@ -46,6 +46,9 @@ pub fn decode(bytes: &[u8], width: u32, height: u32) -> Result<Plate, String> {
     let pixels = (width * height) as usize;
     let rgba = match (frame.color_type, frame.bit_depth) {
         (png::ColorType::Rgba, png::BitDepth::Eight) => buf[..pixels * 4].to_vec(),
+        (png::ColorType::Rgb, png::BitDepth::Eight) if alpha => {
+            return Err("no alpha; effects need their transparent edges".into());
+        }
         (png::ColorType::Rgb, png::BitDepth::Eight) => buf[..pixels * 3]
             .as_chunks::<3>()
             .0
@@ -105,9 +108,9 @@ pub fn unpack(bytes: &[u8]) -> Plates {
     let Ok(pak) = pak::Pak::parse(bytes) else {
         return out;
     };
-    let mut read = |name: &str, (w, h): (u32, u32)| {
+    let mut read = |name: &str, (w, h): (u32, u32), alpha: bool| {
         let entry = pak.find(name)?;
-        match pak.read(entry).and_then(|b| decode(&b, w, h)) {
+        match pak.read(entry).and_then(|b| decode(&b, w, h, alpha)) {
             Ok(p) => Some(p),
             Err(e) => {
                 out.refused.push(format!("{name}: {e}"));
@@ -115,8 +118,8 @@ pub fn unpack(bytes: &[u8]) -> Plates {
             }
         }
     };
-    let sky = read(SKY, SKY_SIZE);
-    let sprites = read(SPRITES, SPRITES_SIZE);
+    let sky = read(SKY, SKY_SIZE, false);
+    let sprites = read(SPRITES, SPRITES_SIZE, true);
     out.sky = sky;
     out.sprites = sprites;
     out
@@ -140,20 +143,24 @@ mod tests {
 
     #[test]
     fn pictures_are_read_at_their_size_only() {
-        let p = decode(&png(8, 4, [255, 128, 0]), 8, 4).unwrap();
+        let p = decode(&png(8, 4, [255, 128, 0]), 8, 4, false).unwrap();
         assert_eq!(p.rgba.len(), 8 * 4 * 4);
         assert_eq!(&p.rgba[..4], &[255, 128, 0, 255]);
         assert!(
-            decode(&png(8, 4, [0; 3]), 8, 8)
+            decode(&png(8, 4, [0; 3]), 8, 8, false)
                 .unwrap_err()
                 .contains("8x4")
         );
-        assert!(decode(b"not a png", 8, 4).is_err());
+        assert!(decode(b"not a png", 8, 4, false).is_err());
+        assert!(
+            decode(&png(8, 4, [255, 128, 0]), 8, 4, true).is_err(),
+            "effects need alpha"
+        );
     }
 
     #[test]
     fn each_panorama_has_its_own_horizon() {
-        let mut sky = decode(&png(4, 80, [0; 3]), 4, 80).unwrap();
+        let mut sky = decode(&png(4, 80, [0; 3]), 4, 80, false).unwrap();
         // Paint the last row of the second panorama white.
         for x in 0..4 {
             let at = ((39 * 4 + x) * 4) as usize;

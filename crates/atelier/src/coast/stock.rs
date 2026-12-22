@@ -161,12 +161,14 @@ impl Kit {
             return false;
         };
         let size = model.high - model.low;
-        let scale = match fit {
-            Fit::Height(h) => h / model.high.y.max(1e-3),
-            Fit::Reach(r) => r / model.reach(),
-            Fit::Length(l) => l / size.z.max(1e-3),
+        // A model flat along the measured axis would be stretched without bound: build our own.
+        let (want, have) = match fit {
+            Fit::Height(h) => (h, model.high.y),
+            Fit::Reach(r) => (r, model.reach()),
+            Fit::Length(l) => (l, size.z),
         };
-        if !scale.is_finite() || scale <= 0.0 {
+        let scale = want / have;
+        if !(have >= 0.05 && scale.is_finite() && scale > 0.0 && scale < 1e3) {
             return false;
         }
         let angle = if turn {

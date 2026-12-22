@@ -9,7 +9,7 @@
 //! model may leave out a distance, which then keeps the procedural prop.
 use super::hulls;
 use atelier::coast::{Model, Piece, Stock};
-use atelier::{LEAF, Mesh};
+use atelier::{BRASS, CLOTH, GLASS, IRON, LEAF, LIGHT, Mesh, PAINT, ROPE, SAND, STONE, WOOD};
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -35,6 +35,21 @@ pub fn slot(name: &str) -> Option<(Piece, u32, u8)> {
 
 /// Checks what a prop of this piece may hold beyond the mesh format: only trees and bushes sway.
 fn sound(piece: Piece, mesh: &Mesh) -> Result<(), String> {
+    // Every vertex is used, so a prop's size follows its triangle budget.
+    if mesh.vertices.len() > mesh.indices.len() {
+        return Err("more vertices than indices".into());
+    }
+    // Sails, flags, foam and cargo lanterns move or light in the ship shader; a prop may not use them.
+    const SURFACES: [u8; 11] = [
+        WOOD, PAINT, BRASS, IRON, ROPE, LIGHT, STONE, LEAF, SAND, GLASS, CLOTH,
+    ];
+    if let Some(v) = mesh
+        .vertices
+        .iter()
+        .find(|v| !SURFACES.contains(&v.rgba[3]))
+    {
+        return Err(format!("surface {} is not for props", v.rgba[3]));
+    }
     let leafy = matches!(piece, Piece::Palm | Piece::Broad | Piece::Bush);
     if !leafy && mesh.vertices.iter().any(|v| v.rgba[3] == LEAF) {
         return Err("leaves on a prop that does not sway".into());
@@ -136,6 +151,17 @@ mod tests {
             }
         }
         m
+    }
+
+    #[test]
+    fn props_may_not_borrow_ship_surfaces_or_carry_loose_vertices() {
+        let flag = pile(atelier::FLAG, 2);
+        assert!(sound(Piece::Rock, &flag).unwrap_err().contains("surface"));
+        let mut loose = pile(atelier::STONE, 2);
+        let v = loose.vertices[0];
+        loose.vertices.extend(std::iter::repeat_n(v, 64));
+        assert!(sound(Piece::Rock, &loose).unwrap_err().contains("vertices"));
+        assert!(sound(Piece::Rock, &pile(atelier::STONE, 2)).is_ok());
     }
 
     #[test]
