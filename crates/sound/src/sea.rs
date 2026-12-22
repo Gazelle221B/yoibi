@@ -29,7 +29,7 @@ impl Swell {
             hiss: Ramp::new(0.0),
         }
     }
-    fn render(&mut self, storm: f32, grain: f32, rate: f32, dry: &mut Bus) {
+    fn render(&mut self, storm: f32, keep: f32, grain: f32, rate: f32, dry: &mut Bus) {
         self.t += self.step * BLOCK as f32 / rate;
         if self.t >= 1.0 {
             self.t = 0.0;
@@ -42,9 +42,9 @@ impl Swell {
         let body = smooth(0.0, 0.55, t).powi(2) * smooth(1.0, 0.52, t);
         let hiss = smooth(0.34, 0.62, t).powi(2) * smooth(1.0, 0.6, t).powi(2);
         self.body
-            .aim(body * self.size * mix(0.068, 0.22, storm) * 2.2);
+            .aim(body * self.size * mix(0.068, 0.22, storm) * 2.2 * keep);
         self.hiss
-            .aim(hiss * self.size * mix(0.015, 0.058, storm) * 1.5);
+            .aim(hiss * self.size * mix(0.015, 0.058, storm) * 1.5 * keep);
         self.deep
             .tune(mix(190.0, 640.0, body) * mix(1.0, 1.5, storm), 0.6, rate);
         self.foam.tune(mix(2300.0, 4200.0, hiss), 0.55, rate);
@@ -91,7 +91,7 @@ impl Side {
             levels: [Ramp::new(0.0); 7],
         }
     }
-    fn render(&mut self, scene: &Scene, grain: f32, rate: f32, out: &mut [f32; BLOCK]) {
+    fn render(&mut self, scene: &Scene, heard: f32, grain: f32, rate: f32, out: &mut [f32; BLOCK]) {
         let turn = BLOCK as f32 / rate;
         let breath = self.breath.step(0.21 * turn);
         let gust = self.gust.step(mix(0.17, 0.5, scene.storm) * turn);
@@ -108,14 +108,17 @@ impl Side {
         );
         self.whistle
             .tune(mix(680.0, 1250.0, gust * 0.7 + breath * 0.3), 9.0, rate);
+        // Recorded swell, wind and rain take over most of theirs. The water along the hull
+        // follows the ship's speed, which no recording does, so it stays.
+        let (swell, air, rain) = (1.0 - 0.55 * heard, 1.0 - 0.6 * heard, 1.0 - 0.75 * heard);
         for (ramp, level) in self.levels.iter_mut().zip([
-            mix(0.027, 0.080, storm) * (0.6 + 0.8 * breath) * 6.4,
-            mix(0.0125, 0.030, storm) * (0.6 + 0.8 * breath) * 3.2,
+            mix(0.027, 0.080, storm) * (0.6 + 0.8 * breath) * 6.4 * swell,
+            mix(0.0125, 0.030, storm) * (0.6 + 0.8 * breath) * 3.2 * swell,
             0.072 * run * (0.35 + 0.95 * gurgle) * 3.0,
             0.018 * run * (0.4 + 0.9 * breath) * 1.8,
-            0.030 * blow * (0.2 + 1.1 * gust * gust) * 4.6,
-            0.016 * (storm * storm + 0.12 * speed) * gust * gust * 10.0,
-            0.034 * smooth(0.3, 1.0, storm) * (0.8 + 0.3 * gust) * 1.3,
+            0.030 * blow * (0.2 + 1.1 * gust * gust) * 4.6 * air,
+            0.016 * (storm * storm + 0.12 * speed) * gust * gust * 10.0 * air,
+            0.034 * smooth(0.3, 1.0, storm) * (0.8 + 0.3 * gust) * 1.3 * rain,
         ]) {
             ramp.aim(level);
         }
@@ -143,6 +146,7 @@ pub struct Sea {
     canvas: f32,
     bow: f32,
     drop: f32,
+    heard: f32,
 }
 impl Sea {
     pub fn new(rate: f32) -> Self {
@@ -157,17 +161,21 @@ impl Sea {
             canvas: 4.5,
             bow: 1.0,
             drop: 0.0,
+            heard: 0.0,
         }
     }
 
-    pub fn render(&mut self, scene: &Scene, dry: &mut Bus, send: &mut Bus) {
+    /// `heard` 0..1 says how much of the sea already comes from recordings.
+    pub fn render(&mut self, scene: &Scene, heard: f32, dry: &mut Bus, send: &mut Bus) {
         let grain = noise_scale(self.rate);
+        let keep = 1.0 - 0.55 * heard;
         for s in &mut self.swells {
-            s.render(scene.storm, grain, self.rate, dry);
+            s.render(scene.storm, keep, grain, self.rate, dry);
         }
         let [left, right] = &mut self.sides;
-        left.render(scene, grain, self.rate, &mut dry.l);
-        right.render(scene, grain, self.rate, &mut dry.r);
+        left.render(scene, heard, grain, self.rate, &mut dry.l);
+        right.render(scene, heard, grain, self.rate, &mut dry.r);
+        self.heard = heard;
 
         let dt = BLOCK as f32 / self.rate;
         let strain = (0.75 * scene.storm + 0.45 * scene.speed).min(1.0);
@@ -194,7 +202,7 @@ impl Sea {
             self.events.add(
                 Grain::noise(Source::Band, f, f * 0.8, 0.02, 3.0)
                     .env(0.0008, 0.0, 0.035)
-                    .gain(0.028 * scene.storm * self.rng.unit())
+                    .gain(0.028 * scene.storm * self.rng.unit() * (1.0 - 0.7 * heard))
                     .side(self.rng.range(-1.0, 1.0))
                     .wet(0.05),
             );
@@ -206,7 +214,8 @@ impl Sea {
     fn timber(&mut self, strain: f32) {
         let side = self.rng.range(-0.75, 0.75);
         let body = self.rng.range(210.0, 470.0);
-        let gain = self.rng.range(0.05, 0.095) * mix(0.8, 1.6, strain);
+        // Recorded timber joins in when there is some.
+        let gain = self.rng.range(0.05, 0.095) * mix(0.8, 1.6, strain) * (1.0 - 0.5 * self.heard);
         let length = self.rng.range(0.18, 0.75);
         let (from, to) = (self.rng.range(17.0, 34.0), self.rng.range(24.0, 72.0));
         let g = Grain::creak(from, to, length, body)

@@ -96,7 +96,9 @@ fn fit_name(name: &str) -> bool {
             .bytes()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b"._/-".contains(&b))
         && !name.starts_with('/')
-        && !name.split('/').any(|part| part.is_empty() || part == "." || part == "..")
+        && !name
+            .split('/')
+            .any(|part| part.is_empty() || part == "." || part == "..")
 }
 
 fn word(bytes: &[u8], at: usize) -> Option<u32> {
@@ -151,7 +153,10 @@ impl<'a> Pak<'a> {
             if !names.insert(name) {
                 return Err(format!("{name} appears twice"));
             }
-            if offset.checked_add(len).is_none_or(|end| end > payload.len()) {
+            if offset
+                .checked_add(len)
+                .is_none_or(|end| end > payload.len())
+            {
                 return Err(format!("{name} lies outside the pak"));
             }
             entries.push(Entry {
@@ -251,7 +256,10 @@ mod tests {
         let bytes = sample();
         let pak = Pak::parse(&bytes).unwrap();
         let names: Vec<&str> = pak.entries().iter().map(|e| e.name.as_str()).collect();
-        assert_eq!(names, ["sfx/cannon-01.ogg", "bed/deck.ogg", "tex/sky.png", "empty"]);
+        assert_eq!(
+            names,
+            ["sfx/cannon-01.ogg", "bed/deck.ogg", "tex/sky.png", "empty"]
+        );
         let deck = pak.find("bed/deck.ogg").unwrap();
         assert_eq!(pak.read(deck).unwrap(), b"waves");
         assert_eq!(pak.read(pak.find("empty").unwrap()).unwrap(), b"");
@@ -275,14 +283,21 @@ mod tests {
             let pak = Pak::parse(&bad);
             let readable = pak.is_ok_and(|p| p.entries().iter().all(|e| p.read(e).is_ok()));
             // The two flag bytes are reserved and not checked.
-            assert!(!readable || (10..12).contains(&at), "damage at {at} went unnoticed");
+            assert!(
+                !readable || (10..12).contains(&at),
+                "damage at {at} went unnoticed"
+            );
         }
         for end in 0..good.len() {
             let pak = Pak::parse(&good[..end]);
             assert!(pak.is_err_and(|e| !e.is_empty()), "{end}");
         }
         assert!(Pak::parse(b"").is_err());
-        assert!(Pak::parse(b"<!DOCTYPE html>").unwrap_err().contains("not a YOIBI pak"));
+        assert!(
+            Pak::parse(b"<!DOCTYPE html>")
+                .unwrap_err()
+                .contains("not a YOIBI pak")
+        );
     }
 
     #[test]
