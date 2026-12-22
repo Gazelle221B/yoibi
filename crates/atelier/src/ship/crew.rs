@@ -11,7 +11,8 @@ const FEET: [Vec3; 4] = [
     vec3(1.45, 3.31, 3.95),
     vec3(1.05, 3.31, 5.80),
 ];
-const WHEEL: Vec3 = vec3(0., 4.14, 4.67);
+/// Centre of the wheel. The four seats are placed around it.
+pub const WHEEL: Vec3 = vec3(0., 4.14, 4.67);
 const SKIN: Finish = paint([164, 107, 73], PAINT);
 const SHADE: Finish = paint([29, 31, 37], PAINT);
 const STRAW: Finish = paint([173, 143, 86], CLOTH);
@@ -320,7 +321,9 @@ fn details(y: &mut Yard, seat: usize, coat: Finish, trim: Finish) {
     }
     y.lod = old_lod;
 }
-fn make_person(y: &mut Yard, seat: usize, low: bool, enemy: bool) {
+/// One watchkeeper. A bare one is only what it carries: the linstock, lantern and belt light,
+/// for a body that comes from elsewhere.
+fn make_person(y: &mut Yard, seat: usize, low: bool, enemy: bool, bare: bool) {
     let p = FEET[seat];
     if low {
         let coat = paint(
@@ -378,100 +381,104 @@ fn make_person(y: &mut Yard, seat: usize, low: bool, enemy: bool) {
         },
         CLOTH,
     );
-    details(y, seat, coat, trim);
+    if !bare {
+        details(y, seat, coat, trim);
+    }
     let b = |offset: usize| if low { 0 } else { root + offset };
-    part(y, b(0), |y| {
-        segment(y, p + Y * 0.64, p + Y * 1.24, 0.31, 0.27, coat, n);
-        if !low {
-            y.turn(
-                p + Y * 0.70,
-                Y,
-                n,
-                &[(0., 0.32, y.gold), (0.045, 0.32, y.gold)],
-            );
-            y.face(
-                [
-                    p + vec3(-0.21, 0.78, -0.275),
-                    p + vec3(-0.06, 0.76, -0.29),
-                    p + vec3(0.23, 1.22, -0.22),
-                    p + vec3(0.07, 1.26, -0.24),
-                ],
-                trim,
-            );
-            // The open front and two hanging coat panels leave a human silhouette.
-            for side in SIDES {
-                segment(
-                    y,
-                    p + vec3(side * 0.22, 0.67, 0.),
-                    p + vec3(side * 0.26, 0.43, 0.03),
-                    0.16,
-                    0.20,
-                    coat,
-                    4,
+    if !bare {
+        part(y, b(0), |y| {
+            segment(y, p + Y * 0.64, p + Y * 1.24, 0.31, 0.27, coat, n);
+            if !low {
+                y.turn(
+                    p + Y * 0.70,
+                    Y,
+                    n,
+                    &[(0., 0.32, y.gold), (0.045, 0.32, y.gold)],
                 );
-            }
-            if seat == 3 {
+                y.face(
+                    [
+                        p + vec3(-0.21, 0.78, -0.275),
+                        p + vec3(-0.06, 0.76, -0.29),
+                        p + vec3(0.23, 1.22, -0.22),
+                        p + vec3(0.07, 1.26, -0.24),
+                    ],
+                    trim,
+                );
+                // The open front and two hanging coat panels leave a human silhouette.
                 for side in SIDES {
-                    y.face(
-                        [
-                            p + vec3(0., 1.32, 0.12),
-                            p + vec3(side * 0.40, 0.68, 0.20),
-                            p + vec3(side * 0.27, 0.63, 0.32),
-                            p + vec3(0., 1.28, 0.33),
-                        ],
-                        STRAW,
+                    segment(
+                        y,
+                        p + vec3(side * 0.22, 0.67, 0.),
+                        p + vec3(side * 0.26, 0.43, 0.03),
+                        0.16,
+                        0.20,
+                        coat,
+                        4,
                     );
                 }
+                if seat == 3 {
+                    for side in SIDES {
+                        y.face(
+                            [
+                                p + vec3(0., 1.32, 0.12),
+                                p + vec3(side * 0.40, 0.68, 0.20),
+                                p + vec3(side * 0.27, 0.63, 0.32),
+                                p + vec3(0., 1.28, 0.33),
+                            ],
+                            STRAW,
+                        );
+                    }
+                }
             }
-        }
-    });
-    part(y, b(1), |y| {
-        let neck = p + Y * 1.27;
-        segment(
-            y,
-            neck,
-            neck + Y * 0.075,
-            0.085,
-            0.09,
-            if low { SHADE } else { SKIN },
-            n,
-        );
-        if seat == 0 || seat == 3 {
-            y.turn(
-                p + Y * 1.54,
-                Y,
-                if low { 6 } else { 16 },
-                &[
-                    (0., 0.38, if seat == 0 { coat } else { STRAW }),
-                    (0.16, 0.10, STRAW),
-                    (0.19, 0., STRAW),
-                ],
+        });
+        part(y, b(1), |y| {
+            let neck = p + Y * 1.27;
+            segment(
+                y,
+                neck,
+                neck + Y * 0.075,
+                0.085,
+                0.09,
+                if low { SHADE } else { SKIN },
+                n,
             );
-            if !low {
+            if seat == 0 || seat == 3 {
                 y.turn(
                     p + Y * 1.54,
                     Y,
-                    16,
-                    &[(0., 0.38, y.gold), (0.025, 0.38, y.gold)],
+                    if low { 6 } else { 16 },
+                    &[
+                        (0., 0.38, if seat == 0 { coat } else { STRAW }),
+                        (0.16, 0.10, STRAW),
+                        (0.19, 0., STRAW),
+                    ],
                 );
-            }
-        } else {
-            y.turn(p + Y * 1.49, Y, n, &[(0., 0.15, trim), (0.07, 0.15, trim)]);
-            if !low {
-                for side in SIDES {
-                    y.face(
-                        [
-                            p + vec3(side * 0.03, 1.51, 0.14),
-                            p + vec3(side * 0.12, 1.52, 0.13),
-                            p + vec3(side * 0.18, 1.16, 0.20),
-                            p + vec3(side * 0.11, 1.15, 0.21),
-                        ],
-                        trim,
+                if !low {
+                    y.turn(
+                        p + Y * 1.54,
+                        Y,
+                        16,
+                        &[(0., 0.38, y.gold), (0.025, 0.38, y.gold)],
                     );
                 }
+            } else {
+                y.turn(p + Y * 1.49, Y, n, &[(0., 0.15, trim), (0.07, 0.15, trim)]);
+                if !low {
+                    for side in SIDES {
+                        y.face(
+                            [
+                                p + vec3(side * 0.03, 1.51, 0.14),
+                                p + vec3(side * 0.12, 1.52, 0.13),
+                                p + vec3(side * 0.18, 1.16, 0.20),
+                                p + vec3(side * 0.11, 1.15, 0.21),
+                            ],
+                            trim,
+                        );
+                    }
+                }
             }
-        }
-    });
+        });
+    }
     for side in 0..2 {
         let s = if side == 0 { -1. } else { 1. };
         let shoulder = p + vec3(s * 0.27, 1.17, 0.);
@@ -482,10 +489,12 @@ fn make_person(y: &mut Yard, seat: usize, low: bool, enemy: bool) {
             p + vec3(s * 0.32, 0.93, -0.42)
         };
         part(y, b(2 + side), |y| {
-            segment(y, shoulder, elbow, 0.13, 0.105, coat, n);
-            segment(y, elbow, hand, 0.10, 0.065, coat, n);
-            if !low {
-                segment(y, hand, hand - Z * 0.10, 0.075, 0.06, SKIN, 6);
+            if !bare {
+                segment(y, shoulder, elbow, 0.13, 0.105, coat, n);
+                segment(y, elbow, hand, 0.10, 0.065, coat, n);
+                if !low {
+                    segment(y, hand, hand - Z * 0.10, 0.075, 0.06, SKIN, 6);
+                }
             }
             if (seat == 1 || seat == 2) && side == 1 {
                 segment(
@@ -525,6 +534,9 @@ fn make_person(y: &mut Yard, seat: usize, low: bool, enemy: bool) {
                 );
             }
         });
+        if bare {
+            continue;
+        }
         part(y, b(4 + side), |y| {
             let hip = p + vec3(s * 0.15, 0.66, 0.);
             let knee = p + vec3(s * 0.19, 0.31, -0.035);
@@ -569,9 +581,22 @@ fn make_person(y: &mut Yard, seat: usize, low: bool, enemy: bool) {
 pub fn company() -> Mesh {
     let mut y = yard();
     for seat in 0..4 {
-        make_person(&mut y, seat, false, false);
+        make_person(&mut y, seat, false, false, false);
     }
-    part(&mut y, 29, |y| {
+    wheel(&mut y);
+    y.mesh
+}
+/// The wheel and what the four carry, with the same bones as [`company`], for bodies from the pak.
+pub fn fittings() -> Mesh {
+    let mut y = yard();
+    for seat in 0..4 {
+        make_person(&mut y, seat, false, false, true);
+    }
+    wheel(&mut y);
+    y.mesh
+}
+fn wheel(y: &mut Yard) {
+    part(y, 29, |y| {
         for i in 0..32 {
             let axis = |j| {
                 let (s, c) = (j as f32 * TAU / 32.).sin_cos();
@@ -598,13 +623,12 @@ pub fn company() -> Mesh {
             }
         }
     });
-    y.mesh
 }
 /// Distant watchkeepers have no joints or emission commands.
 pub fn watch(enemy: bool) -> Mesh {
     let mut y = yard();
     for seat in 0..4 {
-        make_person(&mut y, seat, true, enemy);
+        make_person(&mut y, seat, true, enemy, false);
     }
     y.mesh
 }

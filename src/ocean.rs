@@ -21,12 +21,22 @@ pub struct Shipyard {
 }
 #[wasm_bindgen]
 impl Shipyard {
+    /// `extra` is the optional pak, when the page carries one.
     #[wasm_bindgen(constructor)]
-    pub fn new(workers: u32) -> Self {
+    pub fn new(workers: u32, extra: Option<Vec<u8>>) -> Self {
         console_error_panic_hook::set_once();
         let (tx, rx) = channel();
         rayon::spawn(move || {
-            let _ = tx.send(world::meshes());
+            let models = world::meshes_with(extra.as_deref());
+            if !models.bought.is_empty() {
+                web_sys::console::log_1(
+                    &format!("Extra ships: {} models from yoibi.pak", models.bought.len()).into(),
+                );
+            }
+            for reason in &models.refused {
+                web_sys::console::warn_1(&format!("Extra ships: {reason}").into());
+            }
+            let _ = tx.send(models);
         });
         Self {
             rx,

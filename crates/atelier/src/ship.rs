@@ -48,8 +48,41 @@ pub fn ship(enemy: bool, lod: u8) -> Mesh {
 pub fn flagship() -> Mesh {
     build(false, 0, true)
 }
+/// Cargo lanterns for a hull that was not built here, at the centres `at` and `size` times
+/// as large as on the procedural stern. As there, friends' lanterns use the CARGO surfaces and
+/// enemies' stay dark iron.
+pub fn lanterns(enemy: bool, lod: u8, at: [Vec3; 4], size: f32) -> Mesh {
+    let mut yard = yard(enemy, lod, false);
+    for (i, p) in at.into_iter().enumerate() {
+        let first = yard.mesh.vertices.len();
+        yard.lantern(p, i as u8);
+        for v in &mut yard.mesh.vertices[first..] {
+            v.pos = (p + (Vec3::from_array(v.pos) - p) * size).to_array();
+        }
+    }
+    yard.mesh
+}
+/// The masthead streamer for a hull that was not built here, its hoist moved to `hoist`.
+pub fn streamer(enemy: bool, lod: u8, hoist: Vec3) -> Mesh {
+    let mut yard = yard(enemy, lod, false);
+    yard.streamer();
+    let shift = hoist - HOIST;
+    for v in &mut yard.mesh.vertices {
+        v.pos = (Vec3::from_array(v.pos) + shift).to_array();
+    }
+    yard.mesh
+}
+/// Middle of the streamer's hoist on the procedural main truck.
+pub const HOIST: Vec3 = vec3(0., 11.965, 0.32);
 fn build(enemy: bool, lod: u8, moving_wheel: bool) -> Mesh {
-    let mut yard = Yard {
+    let mut yard = yard(enemy, lod, moving_wheel);
+    yard.hull();
+    yard.fittings();
+    yard.rig();
+    yard.mesh
+}
+fn yard(enemy: bool, lod: u8, moving_wheel: bool) -> Yard {
+    Yard {
         mesh: Mesh::default(),
         lod: lod.min(3) as usize,
         enemy,
@@ -59,11 +92,7 @@ fn build(enemy: bool, lod: u8, moving_wheel: bool) -> Mesh {
         gold: paint(if enemy { [149, 94, 60] } else { [238, 171, 76] }, BRASS),
         red: if enemy { [104, 33, 48] } else { [184, 33, 39] },
         ivory: if enemy { [69, 56, 67] } else { [255, 233, 184] },
-    };
-    yard.hull();
-    yard.fittings();
-    yard.rig();
-    yard.mesh
+    }
 }
 
 fn tint(c: Color, k: f32) -> Color {
@@ -162,6 +191,46 @@ impl Yard {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn parts_for_other_hulls() {
+        let at = [
+            vec3(-1., 4., 6.),
+            vec3(1., 4., 6.),
+            vec3(-0.4, 4., 6.),
+            vec3(0.4, 4., 6.),
+        ];
+        for lod in 0..4 {
+            let lit = lanterns(false, lod, at, 0.6);
+            lit.validate();
+            let mut cargo = [false; 4];
+            for v in &lit.vertices {
+                if (CARGO..=17).contains(&v.rgba[3]) {
+                    cargo[(v.rgba[3] - CARGO) as usize] = true;
+                }
+            }
+            assert_eq!(cargo, [true; 4]);
+            assert!(
+                lanterns(true, lod, at, 1.)
+                    .vertices
+                    .iter()
+                    .all(|v| v.rgba[3] < CARGO)
+            );
+            let hoist = vec3(0., 9., 1.);
+            let flag = streamer(false, lod, hoist);
+            flag.validate();
+            assert!(flag.vertices.iter().all(|v| v.rgba[3] == FLAG));
+            let root = flag
+                .vertices
+                .iter()
+                .filter(|v| v.attr[0] == 0.)
+                .map(|v| Vec3::from_array(v.pos))
+                .collect::<Vec<_>>();
+            assert!(!root.is_empty());
+            assert!(root.iter().all(|p| (p.x - hoist.x).abs() < 1e-4
+                && (p.z - hoist.z).abs() < 1e-4
+                && (p.y - hoist.y).abs() < 0.4));
+        }
+    }
     #[test]
     fn ship_all_distances() {
         for enemy in [false, true] {

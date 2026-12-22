@@ -18,7 +18,10 @@ pub(super) fn puffs(
     beacon: Vec3,
     lamps: [Vec4; 4],
     ship: Mat4,
+    lanterns: &[Vec3; 4],
 ) {
+    // Glows sit just outboard of each cargo lantern's centre.
+    let lantern = |i: usize| ship.transform_point3(lanterns[i] + Vec3::Z * 0.17);
     let f = p.frame;
     let t = f.time;
     let cam = p.camera;
@@ -86,8 +89,8 @@ pub(super) fn puffs(
             let pos = ship.transform_point3(Vec3::new(x, 3.24, 5.87));
             add(glow(pos, gold * 0.17, 1.24));
         }
-        for &x in [-1.51, 1.51, -0.53, 0.53].iter().take(f.cargo as usize) {
-            let pos = ship.transform_point3(Vec3::new(x, 4.15, 6.45));
+        for i in 0..(f.cargo as usize).min(4) {
+            let pos = lantern(i);
             add(glow(pos, gold * 0.56, 1.37));
             add(flare(pos, gold * 0.98, 0.5));
         }
@@ -267,8 +270,7 @@ pub(super) fn puffs(
                 ));
             }
         } else if e.kind == EventKind::Collect && a < 1. {
-            let slot = [-1.51, 1.51, -0.53, 0.53][e.value.clamp(1, 4) as usize - 1];
-            let end = ship.transform_point3(Vec3::new(slot, 4.15, 6.45));
+            let end = lantern(e.value.clamp(1, 4) as usize - 1);
             let staff = ship.transform_point3(Vec3::new(1.48, 4.94, 5.54));
             for j in 0..18 {
                 let u = (a * 1.4 - j as f32 * 0.022).clamp(0., 1.);

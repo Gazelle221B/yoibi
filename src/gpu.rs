@@ -297,6 +297,7 @@ impl Renderer {
             bytemuck::cast_slice(&m.indices),
         );
         let coast = Coast::new(d, &m.spans);
+        let stage = Stage::new(m.fit);
         let ranges = m.spans;
         let instances = empty(
             "lod",
@@ -335,7 +336,7 @@ impl Renderer {
             fireflies,
             effects,
             ink,
-            stage: Stage::default(),
+            stage,
             srgb: output.is_srgb(),
         }
     }
@@ -356,6 +357,9 @@ impl Renderer {
         if w != 0 && h != 0 && (self.targets.width != w || self.targets.height != h) {
             self.targets = Passes::new(d, &self.l, w, h);
         }
+    }
+    pub fn fit(&self) -> world::Fit {
+        self.stage.fit
     }
     pub fn resolution(&self) -> (u32, u32) {
         (self.targets.width, self.targets.height)

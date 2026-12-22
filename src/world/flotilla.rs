@@ -2,7 +2,6 @@
 //! velocity, so the renderer only rotates the submitted point between jobs.
 use super::*;
 use std::f32::consts::TAU;
-use std::sync::OnceLock;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 const PITCH: f32 = 22.;
@@ -65,7 +64,10 @@ fn point(ring: &Ring, slot: usize, t: f32) -> [f32; 4] {
     let (s, c) = angle.sin_cos();
     [ring.radius * c, ring.radius * s, ring.omega, rand(id + 81)]
 }
+/// Triangles of each procedural ship model, as the game builds them without the pak.
+#[cfg(test)]
 fn costs() -> &'static [usize; 8] {
+    use std::sync::OnceLock;
     static COSTS: OnceLock<[usize; 8]> = OnceLock::new();
     COSTS.get_or_init(|| {
         std::array::from_fn(|i| {
@@ -78,7 +80,8 @@ fn costs() -> &'static [usize; 8] {
         })
     })
 }
-pub(super) fn flotilla(n: usize, map: &Chart, camera: Camera, t: f32) -> Armada {
+/// `cost` is the triangle count of each ship model in use. LOD0 is never used here.
+pub(super) fn flotilla(n: usize, map: &Chart, camera: Camera, t: f32, cost: &[usize; 8]) -> Armada {
     let count = n.min(MAX_SHIPS);
     let time = if t.is_finite() { t.max(0.) } else { 0. };
     let lanes = rings(count);
@@ -154,7 +157,6 @@ pub(super) fn flotilla(n: usize, map: &Chart, camera: Camera, t: f32) -> Armada 
     // Spend the polygon budget on the closest visible hulls first. Stable
     // ID breaks ties independently of Rayon scheduling.
     candidates.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
-    let cost = costs();
     let mut used = 0;
     let mut visible = Vec::with_capacity(candidates.len());
     for (_, _, model, instance) in candidates {
@@ -226,7 +228,7 @@ mod tests {
         );
         costs();
         let started = std::time::Instant::now();
-        let a = flotilla(100_000, &map, camera, 40.);
+        let a = flotilla(100_000, &map, camera, 40., costs());
         eprintln!(
             "100000 lamps / {} hulls / {} workers / {:.3} ms",
             a.visible.len(),

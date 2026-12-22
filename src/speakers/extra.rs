@@ -27,24 +27,10 @@ pub fn unpack(bytes: &[u8]) -> Result<Vec<(Stock, Clip)>, String> {
     Ok(found)
 }
 
-/// Reads the pak from `YOIBI_EXTRA_PAK`, beside the program, or in the folder it was started in.
+/// Reads the pak from where [`crate::extra::read`] finds it.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn load() -> Result<Vec<(Stock, Clip)>, String> {
-    use std::path::{Path, PathBuf};
-    /// The file's place beside the program, as for the songs. The browser fetches the same path.
-    const FILE: &str = "assets/yoibi.pak";
-    let chosen = std::env::var_os("YOIBI_EXTRA_PAK").map(PathBuf::from);
-    let installed = std::env::current_exe()
-        .ok()
-        .and_then(|program| Some(program.parent()?.join(FILE)));
-    let path = chosen
-        .into_iter()
-        .chain(installed)
-        .chain([Path::new(FILE).to_path_buf()])
-        .find(|path| path.is_file())
-        .ok_or("no pak")?;
-    let bytes = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-    unpack(&bytes)
+    unpack(&crate::extra::read()?)
 }
 
 #[cfg(test)]

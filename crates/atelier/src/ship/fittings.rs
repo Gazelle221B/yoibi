@@ -32,7 +32,7 @@ impl Yard {
         self.tackle();
     }
 
-    fn lantern(&mut self, p: Vec3, i: u8) {
+    pub(super) fn lantern(&mut self, p: Vec3, i: u8) {
         let light = if self.enemy {
             paint([70, 42, 41], IRON)
         } else {

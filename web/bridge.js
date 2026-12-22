@@ -10,6 +10,14 @@ const turn = () => new Promise(resolve=>requestAnimationFrame(resolve));
 const SAVE='yoibi.voyage.4';
 const buffer = bytes => btoa(String.fromCharCode(...bytes));
 const unpack = data => Uint8Array.from(atob(data),v=>v.charCodeAt(0));
+// The optional pak of bought ships. Only a build that carries one names it in the page, so a
+// build without it never asks for it, and a pak that cannot be fetched leaves the procedural ships.
+function extraShips(){
+  const file=document.querySelector('meta[name="yoibi-extra"]')?.content;
+  if(!file)return Promise.resolve(undefined);
+  return fetch('./assets/'+file).then(r=>r.ok?r.arrayBuffer():Promise.reject(Error('HTTP '+r.status)))
+    .then(b=>new Uint8Array(b)).catch(e=>{console.warn('Extra ships unavailable',e);return undefined;});
+}
 let lost=false;
 function failure(error){
   if(lost)return;
@@ -80,11 +88,12 @@ async function play(){
   size();
   const seed=Number.isInteger(Number(prefs.get('seed')))&&prefs.has('seed')?Number(prefs.get('seed'))>>>0:2026;
   progress.textContent='風を読んでいます';
+  const ships=extraShips();
   const program=await wasm.default();
   const workers=Math.max(2,Math.min(8,(navigator.hardwareConcurrency??6)-2,Number(prefs.get('workers'))||8));
   await wasm.initThreadPool(Math.floor(workers));
   progress.textContent='島を削り、船を組んでいます';
-  const shipyard=new wasm.Shipyard(workers);
+  const shipyard=new wasm.Shipyard(workers,await ships);
   while(!shipyard.ready())await turn();
   progress.textContent='帆に風を受けています';
   await turn();
