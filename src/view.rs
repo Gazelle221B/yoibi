@@ -161,6 +161,11 @@ pub struct Rig {
     pub time: f32,
     pub still: bool,
     pub prev: Option<Camera>,
+    /// Where the crew's deck is on the hull in use, as [`crate::world::Fit::crew`]. The helm and
+    /// broadside eyes stand on it.
+    pub deck: Mat4,
+    /// Ship-local eye of the broadside view on a bought hull, x outboard on the side being aimed.
+    pub gunner: Option<Vec3>,
 }
 impl Default for Rig {
     fn default() -> Self {
@@ -181,6 +186,8 @@ impl Default for Rig {
             time: 0.,
             still: false,
             prev: None,
+            deck: Mat4::IDENTITY,
+            gunner: None,
         }
     }
 }
@@ -199,6 +206,8 @@ impl Rig {
         *self = Self {
             motion: self.motion,
             almanac: self.almanac,
+            deck: self.deck,
+            gunner: self.gunner,
             ..Self::default()
         }
     }
@@ -346,7 +355,8 @@ impl Rig {
                 smooth = 14.;
             }
             Lens::Helm => {
-                eye = crate::world::pose(s).transform_point3(Vec3::new(0.55, 5.24, 6.59));
+                eye = crate::world::pose(s)
+                    .transform_point3(self.deck.transform_point3(Vec3::new(0.55, 5.24, 6.59)));
                 target = eye + dir * 16. - Vec3::Y * (1.62 + 16. * self.tilt);
                 fov = 71.;
                 smooth = 18.;
@@ -388,7 +398,14 @@ impl Rig {
                 let ad = s.yaw + if i == 0 { -FRAC_PI_2 } else { FRAC_PI_2 } + self.aim[i];
                 let a = xyz(forward(ad), 0.);
                 let b = xyz(forward(s.yaw), 0.);
-                eye = home - a * 0.9 + Vec3::Y * 5.75 - b * 4.3;
+                eye = match self.gunner {
+                    // Over the rail of a bought hull, clear of its mizzen.
+                    Some(g) => {
+                        let side = if i == 0 { -1. } else { 1. };
+                        home + glam::Quat::from_rotation_y(-s.yaw) * Vec3::new(side * g.x, g.y, g.z)
+                    }
+                    None => home - a * 0.9 + Vec3::Y * 5.75 - b * 4.3,
+                };
                 target = home + a * 50. + Vec3::Y * (3.1 + 0.7 * (self.elevate[i] - 0.16) * 50.);
                 fov = 44.;
                 smooth = 13.;

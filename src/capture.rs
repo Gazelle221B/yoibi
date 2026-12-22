@@ -99,7 +99,11 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let quality = number("--crf", 18).clamp(8, 32);
     let seed = number("--seed", 2026);
     let now = Instant::now();
-    let models = thread::spawn(world::meshes);
+    let models = thread::spawn(if flag("--procedural") {
+        world::meshes
+    } else {
+        world::meshes_with_pak
+    });
     let instance = gpu::instance();
     let ctx = block(Context::request(&instance, None))?;
     let info = ctx.adapter.get_info();
@@ -121,6 +125,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         m.verts.len(),
         now.elapsed().as_secs_f32()
     );
+    let (deck, gunner) = (m.fit.crew, m.fit.gunner);
     let mut renderer = Renderer::new(&ctx, format, w, h, m);
     println!("GPU ready {:.2}s", now.elapsed().as_secs_f32());
     for scene in option("--scene").unwrap_or("start").split(',') {
@@ -134,6 +139,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         let mut rig = Rig {
             still: true,
+            deck,
+            gunner,
             ..Default::default()
         };
         let mut crowd = (number("--fleet", 0) as usize).min(world::MAX_SHIPS);
@@ -203,6 +210,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         ticks = number("--tick", ticks);
         let log_events = flag("--log-events");
+        // Other players' ships sailing in two columns beside the flagship, for pictures of friends.
+        let friends = number("--friends", 0).min(16);
         let pilot = |game: &mut tide::Game| {
             if scene == "prize" {
                 // Replay the same helm and starboard guns as the playable drill.
@@ -242,6 +251,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
         let mut game_ui = yoibi::play::Voyage::new(seed);
         game_ui.meter.renderer = format!("{}  /  {:?}", info.name, info.backend);
         game_ui.meter.workers = rayon::current_num_threads() as u32;
+        game_ui.rig.deck = deck;
+        game_ui.rig.gunner = gunner;
         game_ui.show_perf = flag("--stats");
         let intro = if scene == "title" { 0.6 } else { 8. };
         game_ui.elapsed = intro;
@@ -341,11 +352,29 @@ pub fn run(args: &[String]) -> Result<(), String> {
             } else {
                 rig.camera(f, chart, width, 1. / fps as f32, i == 0)
             };
+            let ahead = chart::forward(f.ship.yaw);
+            let beam = glam::Vec2::new(-ahead.y, ahead.x);
+            let escort: Vec<world::Other> = (0..friends)
+                .map(|i| {
+                    let side = if i % 2 == 0 { 1. } else { -1. };
+                    let rank = (i / 2 + 1) as f32;
+                    world::Other {
+                        pos: f.ship.pos() + beam * side * 24. * rank - ahead * 16. * rank,
+                        yaw: f.ship.yaw,
+                        speed: f.ship.speed,
+                        lit: 1.,
+                        cargo: (i % 5) as u8,
+                        linked: true,
+                        tag: i,
+                        hp: 1.,
+                    }
+                })
+                .collect();
             let picture = Picture {
                 frame: f,
                 chart,
                 camera,
-                neighbors: &[],
+                neighbors: &escort,
                 crowd,
                 stress,
                 hit: 0.,

@@ -5,6 +5,7 @@ pub mod view;
 pub mod world;
 
 pub mod deck;
+pub mod extra;
 pub mod hud;
 #[cfg(target_arch = "wasm32")]
 mod ocean;

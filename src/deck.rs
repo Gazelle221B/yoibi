@@ -32,6 +32,8 @@ impl Deck {
         let config = ctx.configure(&surface, w, h, vsync)?;
         let gpu = Renderer::new(&ctx, config.format, w, h, models);
         let mut game = Voyage::new(seed);
+        game.rig.deck = gpu.fit().crew;
+        game.rig.gunner = gpu.fit().gunner;
         let info = ctx.adapter.get_info();
         game.meter.renderer = if info.name.is_empty() {
             format!("{:?}", info.backend)

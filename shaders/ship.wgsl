@@ -29,7 +29,8 @@ fn animate(v:ModelVertex)->vec3f{
     let t=g.eye.w;
     if(m==5u){
         let reef=v.props.y;
-        let head=select(select(9.22,11.42,p.y>9.4),8.48,p.z< -1.);
+        // Bought sails carry the height each vertex reefs to; the procedural rig has three heads.
+        let head=select(select(select(9.22,11.42,p.y>9.4),8.48,p.z< -1.),v.attr.z,v.attr.z>0.);
         p.y=mix(p.y,head,reef);
         let fly=sin(v.attr.y*2.7)+v.attr.y*0.23;
         let flutter=0.097*sin(3.75*t+v.attr.x*6.8+p.y*1.2)+0.065*sin(6.2*t-p.x*3.4+p.y*2.5);
@@ -62,7 +63,8 @@ fn model(v:ModelVertex,mirror:bool)->Surface{
     let ov=select(p,vec3f(p.x,-p.y,p.z),mirror);
     var rest=v.n.xyz;
     var rgb=vec3f(v.paint.rgb)/255.;
-    var e=v.attr.z;
+    // A sail's third attribute is its reef height, never emission.
+    var e=select(v.attr.z,0.,v.paint.a==5u);
     if(v.n.w>0.){
         let i=2u*(u32(round(v.n.w*127.))-1u);
         rest=rotate_part(g.bones[i],rest);

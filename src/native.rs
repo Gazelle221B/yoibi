@@ -145,7 +145,7 @@ impl Playing {
         }
         let window = Arc::new(el.create_window(attrs).map_err(|e| e.to_string())?);
         let size = window.inner_size();
-        let models = thread::spawn(world::meshes);
+        let models = thread::spawn(world::meshes_with_pak);
         let device = gpu::instance();
         let surface = device
             .create_surface(window.clone())

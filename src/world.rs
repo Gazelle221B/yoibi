@@ -10,6 +10,7 @@ use std::ops::Range;
 use std::sync::mpsc;
 mod effects;
 mod flotilla;
+pub mod hulls;
 use effects::puffs;
 use flotilla::{Armada, flotilla};
 
@@ -75,13 +76,102 @@ pub struct Meshes {
     pub verts: Vec<Vertex>,
     pub indices: Vec<u32>,
     pub spans: Vec<Range<u32>>,
+    pub fit: Fit,
+    /// Models that came from the pak, and the reasons for any entry it refused.
+    pub bought: Vec<usize>,
+    pub refused: Vec<String>,
 }
+/// Centres of the procedural stern's cargo lanterns.
+#[allow(clippy::approx_constant)]
+const LANTERNS: [Vec3; 4] = [
+    Vec3::new(-1.51, 4.15, 6.28),
+    Vec3::new(1.51, 4.15, 6.28),
+    Vec3::new(-0.53, 4.15, 6.28),
+    Vec3::new(0.53, 4.15, 6.28),
+];
+/// How the models in use are fitted out: where the crew stand on the flagship, on friends and on
+/// enemies, where the flagship's cargo lanterns hang, and what each ship model costs.
+#[derive(Clone, Copy, Debug)]
+pub struct Fit {
+    pub crew: Mat4,
+    pub watch: Mat4,
+    pub enemy_watch: Mat4,
+    pub lanterns: [Vec3; 4],
+    pub costs: [usize; 8],
+    /// Eye of the broadside view on the flagship, if not the procedural one.
+    pub gunner: Option<Vec3>,
+}
+impl Default for Fit {
+    fn default() -> Self {
+        Self {
+            crew: Mat4::IDENTITY,
+            watch: Mat4::IDENTITY,
+            enemy_watch: Mat4::IDENTITY,
+            lanterns: LANTERNS,
+            costs: [0; 8],
+            gunner: None,
+        }
+    }
+}
+/// Every model built here.
 pub fn meshes() -> Meshes {
+    meshes_with(None)
+}
+/// Reads the optional pak and builds every model with its ships. Says which models it replaced.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn meshes_with_pak() -> Meshes {
+    let pak = crate::extra::read().ok();
+    let m = meshes_with(pak.as_deref());
+    m.report();
+    m
+}
+impl Meshes {
+    /// One line about the ships of the pak, for the console.
+    pub fn report(&self) {
+        if !self.bought.is_empty() {
+            println!("Extra ships: {} models from yoibi.pak", self.bought.len());
+        }
+        for reason in &self.refused {
+            println!("Extra ships: {reason}");
+        }
+    }
+}
+/// Every model, with those of the optional pak in place of the procedural ones it replaces.
+pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
+    let (found, refused) = match pak.map(hulls::unpack) {
+        None => (Vec::new(), Vec::new()),
+        Some(Ok(found)) => found,
+        Some(Err(e)) => (Vec::new(), vec![e]),
+    };
+    let mut bought: [Option<&hulls::Hull>; MODELS] = [None; MODELS];
+    for (model, hull) in &found {
+        bought[*model] = Some(hull);
+    }
+    // Friends are other players' flagships. Up close they share the flagship's hull.
+    if bought[0].is_none() {
+        bought[0] = bought[FLAGSHIP];
+    }
+    let mut fit = Fit::default();
+    if let Some(hull) = bought[FLAGSHIP] {
+        fit.crew = hulls::crew(hull.crew);
+        fit.lanterns = hull.lanterns.unwrap_or(LANTERNS);
+        fit.gunner = hull.eye;
+    }
+    if let Some(hull) = bought[0] {
+        fit.watch = hulls::crew(hull.crew);
+    }
+    if let Some(hull) = bought[4] {
+        fit.enemy_watch = hulls::crew(hull.crew);
+    }
     // Always called from a native thread or a Rayon worker. Never join
     // workers from a browser frame callback.
     let pieces: Vec<Mesh> = (0..MODELS)
         .into_par_iter()
         .map(|i| match i {
+            _ if bought[i].is_some() => {
+                let lod = if i == FLAGSHIP { 0 } else { (i % 4) as u8 };
+                hulls::finish(bought[i].unwrap(), (4..8).contains(&i), lod)
+            }
             0..8 => ship::ship(i >= 4, (i % 4) as u8),
             FLAGSHIP => ship::flagship(),
             COMPANY => ship::crew::company(),
@@ -112,10 +202,14 @@ pub fn meshes() -> Meshes {
         verts.extend(piece.vertices);
         spans.push(first..indices.len() as u32);
     }
+    fit.costs = std::array::from_fn(|i| spans[i].len() / 3);
     Meshes {
         verts,
         indices,
         spans,
+        fit,
+        bought: (0..MODELS).filter(|&i| bought[i].is_some()).collect(),
+        refused,
     }
 }
 pub fn ocean_grid(res: usize) -> (Vec<[f32; 2]>, Vec<u32>) {
@@ -221,10 +315,20 @@ pub struct Stage {
     worker: Option<mpsc::Receiver<(Armada, f32)>>,
     pub upload_lights: bool,
     worker_ms: f32,
+    pub fit: Fit,
+}
+impl Stage {
+    pub fn new(fit: Fit) -> Self {
+        Self {
+            fit,
+            ..Self::default()
+        }
+    }
 }
 impl Default for Stage {
     fn default() -> Self {
         Self {
+            fit: Fit::default(),
             trail: Trail::default(),
             bins: (0..MODELS).map(|_| Vec::new()).collect(),
             items: vec![],
@@ -289,6 +393,7 @@ impl Stage {
         if self.worker.is_none() {
             let map = p.chart.clone();
             let camera = p.camera;
+            let costs = self.fit.costs;
             let t = p.frame.time;
             let (tx, rx) = mpsc::sync_channel(1);
             self.worker = Some(rx);
@@ -304,7 +409,7 @@ impl Stage {
                 };
                 #[cfg(target_arch = "wasm32")]
                 let start = clock.as_ref().map_or(0., |c| c.now());
-                let batch = flotilla(n, &map, camera, t);
+                let batch = flotilla(n, &map, camera, t, &costs);
                 #[cfg(not(target_arch = "wasm32"))]
                 let ms = start.elapsed().as_secs_f32() * 1000.;
                 #[cfg(target_arch = "wasm32")]
@@ -369,8 +474,8 @@ impl Stage {
             self.bins[FLAGSHIP].push(hull);
             if cam.eye.distance(f.ship.xyz()) < 130. {
                 self.bins[COMPANY].push(Instance {
+                    pose: hull.pose * self.fit.crew,
                     props: Vec4::new(1., 0., 0., f.cargo as f32),
-                    ..hull
                 });
             }
         }
@@ -394,7 +499,10 @@ impl Stage {
             };
             self.bins[4 + lod].push(other);
             if d < 90. {
-                self.bins[ENEMY_WATCH].push(other);
+                self.bins[ENEMY_WATCH].push(Instance {
+                    pose: other.pose * self.fit.enemy_watch,
+                    ..other
+                });
             }
         }
         for (i, v) in p.neighbors.iter().enumerate() {
@@ -422,7 +530,10 @@ impl Stage {
             };
             self.bins[lod].push(other);
             if d < 90. {
-                self.bins[WATCH].push(other);
+                self.bins[WATCH].push(Instance {
+                    pose: other.pose * self.fit.watch,
+                    ..other
+                });
             }
         }
         let mut mirror = [false; MODELS];
@@ -502,7 +613,14 @@ impl Stage {
                 shadow: shade[k],
             });
         }
-        puffs(p, &mut self.sparks, beacon, lamps, ship_pose);
+        puffs(
+            p,
+            &mut self.sparks,
+            beacon,
+            lamps,
+            ship_pose,
+            &self.fit.lanterns,
+        );
         self.stats.instances = self.items.len() as u32;
         self.stats.particles = self.sparks.len() as u32;
         let lightning = if p.photosensitive {
