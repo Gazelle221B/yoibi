@@ -121,6 +121,16 @@ fn carry_out(mixer: &mut Mixer, (sound, clip): Order) {
             },
             _,
         ) => mixer.set_scene(speed, storm, danger, cargo),
+        (
+            Sound::Place {
+                coast,
+                harbour,
+                night,
+                tavern,
+            },
+            _,
+        ) => mixer.set_place(coast, harbour, night, tavern),
+        (Sound::Stock(stock), Some(clip)) => mixer.stock(stock, clip),
         (Sound::Volume(master, music), _) => mixer.set_volume(master, music),
         (Sound::Cue(cue, pan, gain), _) => mixer.play(cue, pan, gain),
         (Sound::Horn(tag, pan, gain), _) => mixer.horn(tag, pan, gain),
@@ -129,7 +139,7 @@ fn carry_out(mixer: &mut Mixer, (sound, clip): Order) {
         (Sound::Voice(_, pan, gain), Some(clip)) => mixer.call(clip, pan, gain),
         (Sound::Distant(_, at, pan, gain), Some(clip)) => mixer.distant(clip, at, pan, gain),
         // The desk never sends these without their recording.
-        (Sound::Sing(..) | Sound::Voice(..) | Sound::Distant(..), None) => {}
+        (Sound::Sing(..) | Sound::Voice(..) | Sound::Distant(..) | Sound::Stock(_), None) => {}
     }
 }
 

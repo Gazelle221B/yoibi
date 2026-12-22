@@ -29,6 +29,9 @@ const HITCH: f64 = 0.5;
 const DRIFT: f64 = 0.11;
 /// Moments waiting for a device or a recording.
 const WAITING: usize = 32;
+const _: () = assert!(COUNT < super::EXTRA as usize);
+/// Coast, harbour, night and tavern of a mixer that has not been told where it is.
+const OPEN_SEA: (f32, f32, f32, f32) = (0.0, 0.0, 0.0, 0.0);
 
 /// Work for whoever can fetch and decode recordings.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -100,7 +103,11 @@ pub struct Desk {
     /// Seconds since the device last called.
     silence: f64,
     scene: Told<(f32, f32, f32, u8)>,
+    place: Told<(f32, f32, f32, f32)>,
     volume: Told<(f32, f32)>,
+    /// Recordings from the pak, and how many of them the mixer has.
+    extras: Vec<(sound::Stock, Clip)>,
+    extras_told: usize,
     hush: Option<f32>,
     song: Option<Song>,
     far: [Option<Far>; VOICES],
@@ -135,7 +142,14 @@ impl Desk {
             beats: 0,
             silence: f64::INFINITY,
             scene: Told::new((0.0, 0.0, 0.0, 0)),
+            // A new mixer is already out at sea, by day, far from everything.
+            place: Told {
+                value: OPEN_SEA,
+                told: true,
+            },
             volume: Told::new((1.0, 1.0)),
+            extras: Vec::new(),
+            extras_told: 0,
             hush: None,
             song: None,
             far: Default::default(),
@@ -164,6 +178,8 @@ impl Desk {
     fn disconnect(&mut self) {
         self.line = None;
         self.scene.told = false;
+        self.place.told = self.place.value == OPEN_SEA;
+        self.extras_told = 0;
         self.volume.told = false;
         self.hush = None;
         if let Some(song) = &mut self.song {
@@ -241,6 +257,14 @@ impl Desk {
                 danger,
                 cargo,
             } => self.scene.set((speed, storm, danger, cargo)),
+            Sound::Place {
+                coast,
+                harbour,
+                night,
+                tavern,
+            } => self.place.set((coast, harbour, night, tavern)),
+            // Only the desk hands recordings of the pak to the mixer.
+            Sound::Stock(_) => {}
             Sound::Volume(master, music) => self.volume.set((master, music)),
             Sound::Hush(fade) => {
                 self.song = None;
@@ -333,6 +357,22 @@ impl Desk {
                 cargo,
             };
             self.scene.told = line.tell(scene, None);
+        }
+        if !self.place.told {
+            let (coast, harbour, night, tavern) = self.place.value;
+            let place = Sound::Place {
+                coast,
+                harbour,
+                night,
+                tavern,
+            };
+            self.place.told = line.tell(place, None);
+        }
+        while let Some((stock, clip)) = self.extras.get(self.extras_told) {
+            if !line.tell(Sound::Stock(*stock), Some(clip)) {
+                break;
+            }
+            self.extras_told += 1;
         }
         if let Some(fade) = self.hush
             && line.tell(Sound::Hush(fade), None)
@@ -466,6 +506,15 @@ impl Desk {
         self.trim();
     }
 
+    /// Takes the recordings of the pak, or word that there are none. Without them the mixer
+    /// synthesizes everything, so a missing pak is no trouble.
+    pub fn stocked(&mut self, extras: Result<Vec<(sound::Stock, Clip)>, String>) {
+        if let Ok(extras) = extras {
+            self.extras = extras;
+            self.extras_told = 0;
+        }
+    }
+
     fn trim(&mut self) {
         let want = self.wanted();
         let here = |berth: &Berth| matches!(berth.slot, Slot::Here(_));
@@ -520,6 +569,9 @@ impl Desk {
             count(VOICES..COUNT, false),
             COUNT - VOICES,
         );
+        if !self.extras.is_empty() {
+            status += &format!("・追加音 {}", self.extras.len());
+        }
         let broken = count(0..COUNT, true);
         if broken > 0 {
             status += &format!("・読めない音 {broken} ({})", self.trouble);
@@ -574,8 +626,8 @@ mod tests {
             }
             std::iter::from_fn(|| self.source.order())
                 .map(|(sound, clip)| {
-                    use Sound::{Distant, Sing, Voice};
-                    let recorded = matches!(sound, Sing(..) | Voice(..) | Distant(..));
+                    use Sound::{Distant, Sing, Stock, Voice};
+                    let recorded = matches!(sound, Sing(..) | Voice(..) | Distant(..) | Stock(..));
                     assert_eq!(recorded, clip.is_some(), "{sound:?}");
                     sound
                 })
@@ -887,5 +939,52 @@ mod tests {
         let bell = Sound::Cue(sound::Cue::Bell, 0.0, 1.0);
         assert_eq!(stage.frame(&[bell; 400]).len(), WAITING);
         assert!(stage.frame(&[]).is_empty());
+    }
+
+    #[test]
+    fn the_pak_is_handed_over_once_per_mixer_and_the_place_when_it_matters() {
+        use sound::{Bed, Pool, Stock};
+        let mut stage = Stage::ready();
+        let place = |tavern| Sound::Place {
+            coast: 0.0,
+            harbour: 0.0,
+            night: 0.0,
+            tavern,
+        };
+        // The open sea is where every mixer starts.
+        assert!(stage.frame(&[place(0.0)]).is_empty());
+        stage.desk.stocked(Err("no pak".into()));
+        assert!(stage.frame(&[]).is_empty() && !stage.desk.status().contains("追加音"));
+        let extras = vec![
+            (Stock::Shot(Pool::Cannon, 0), clip()),
+            (Stock::Bed(Bed::Deck), clip()),
+        ];
+        stage.desk.stocked(Ok(extras));
+        let told = stage.frame(&[place(1.0)]);
+        assert!(
+            matches!(
+                told[..],
+                [
+                    Sound::Place { tavern: 1.0, .. },
+                    Sound::Stock(Stock::Shot(Pool::Cannon, 0)),
+                    Sound::Stock(Stock::Bed(Bed::Deck))
+                ]
+            ),
+            "{told:?}"
+        );
+        assert!(stage.frame(&[place(1.0)]).is_empty());
+        assert!(stage.desk.status().contains("追加音 2"));
+        // A new device has a new mixer, which hears all of it again.
+        let (line, source) = line(48_000);
+        (stage.ring, stage.source) = (line.ring.clone(), source);
+        stage.tap = Tap::new(stage.ring.clone());
+        stage.desk.connect(line);
+        let told = stage.frame(&[]);
+        let stocks = told.iter().filter(|s| matches!(s, Sound::Stock(_))).count();
+        let places = told
+            .iter()
+            .filter(|s| matches!(s, Sound::Place { .. }))
+            .count();
+        assert_eq!((stocks, places), (2, 1), "{told:?}");
     }
 }
