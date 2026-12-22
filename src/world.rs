@@ -695,6 +695,7 @@ impl Stage {
             lamps,
             ship_pose,
             &self.fit.lanterns,
+            self.fit.sprites,
         );
         self.stats.instances = self.items.len() as u32;
         self.stats.particles = self.sparks.len() as u32;

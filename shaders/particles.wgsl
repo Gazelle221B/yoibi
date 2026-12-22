@@ -23,7 +23,32 @@ struct Sprite{
     let world=v.p.xyz+x*offset.x+y*offset.y;
     return Sprite(g.vp*vec4f(world,1.),uv,v.tint,i32(v.p.w),v.size.w);
 }
+// The pak's flipbooks: eight frames a row of smoke, splash, blast and flash. Kinds 7 to 10
+// play them, with the seed as the age (0..1). Without the pak the atlas is one clear texel and
+// the CPU never asks for these kinds.
+@group(1) @binding(0) var flipbook: texture_2d<f32>;
+@group(1) @binding(1) var flipbook_sampler: sampler;
+fn flip(row:f32,age:f32,p:vec2f)->vec4f{
+    let x=sat(age)*6.999;
+    let i=floor(x);
+    let uv=clamp(p*vec2f(0.5,-0.5)+0.5,vec2f(0.004),vec2f(0.996));
+    let a=textureSampleLevel(flipbook,flipbook_sampler,(vec2f(i,row)+uv)*vec2f(0.125,0.25),0.);
+    let b=textureSampleLevel(flipbook,flipbook_sampler,(vec2f(i+1.,row)+uv)*vec2f(0.125,0.25),0.);
+    return mix(a,b,x-i);
+}
 @fragment fn puff_fs(i:Sprite)->@location(0) vec4f{
+    if(i.kind>=7){
+        let s=flip(f32(i.kind-7),i.seed,i.q);
+        if(i.kind==7){
+            return i.tint*vec4f(s.rgb,1.)*s.a;
+        }else if(i.kind==8){
+            // Keep the white crests, wash the cartoon cyan towards the sea.
+            let l=dot(s.rgb,vec3f(0.2126,0.7152,0.0722));
+            return i.tint*vec4f(mix(vec3f(l),s.rgb,0.3),1.)*s.a;
+        }
+        // Blast and flash burn: their light adds, their alpha only dims a little.
+        return vec4f(i.tint.rgb*s.rgb*s.a,i.tint.a*s.a);
+    }
     let p=i.q;
     let r2=dot(p,p);
     let k=i.kind;
