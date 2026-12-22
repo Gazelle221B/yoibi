@@ -54,6 +54,53 @@ fn animate(v:ModelVertex)->vec3f{
     }
     return (mat4x4f(v.a,v.b,v.c,v.origin)*vec4f(p,1.)).xyz;
 }
+fn srgb8(c:vec3f)->vec3f{let k=c/255.;return k*(k*0.93+0.07);}
+// The livery of a bought sail, painted from its uv as atelier's canvas.rs stitches the procedural
+// sails: a gold-edged hem, and on the widest sail the four-flame sun on a red ground.
+fn livery(uv:vec2f,kind:u32,aspect:f32)->vec3f{
+    let enemy=kind>3u;
+    let k=select(kind,kind-3u,enemy);
+    let red=srgb8(select(vec3f(184.,33.,39.),vec3f(104.,33.,48.),enemy));
+    let ivory=srgb8(select(vec3f(255.,233.,184.),vec3f(69.,56.,67.),enemy));
+    let edge=srgb8(select(vec3f(255.,187.,68.),vec3f(127.,84.,63.),enemy));
+    let gold=srgb8(select(vec3f(255.,195.,72.),vec3f(167.,111.,67.),enemy));
+    let flash=srgb8(select(vec3f(255.,235.,146.),vec3f(212.,151.,98.),enemy));
+    let shadow=srgb8(select(vec3f(220.,104.,31.),vec3f(117.,61.,54.),enemy));
+    let ground=select(ivory,red,k<3u);
+    let other=select(red,ivory,k<3u);
+    // Distance to the nearest edge in widths of the sail, so the hem is as wide up as across.
+    let hem=min(uv,vec2f(1.)-uv);
+    let d=min(hem.x,hem.y/max(aspect,0.05));
+    var c=ground;
+    if(k<3u){
+        if(d<0.018){c=edge;}else if(d<0.034){c=red*0.7;}else if(d<0.062){c=other;}else if(d<0.08){c=edge;}
+    }else{
+        if(d<0.025){c=edge;}else if(d<0.06){c=other;}
+    }
+    if(k!=1u){return c;}
+    let q=(uv-0.5)/vec2f(0.3,min(0.45,0.3*aspect));
+    let rad=length(q);
+    if(rad>=1.){return c;}
+    if(rad<0.11){return flash;}
+    if(rad<0.199){return gold;}
+    if(rad<0.229){return shadow;}
+    if(rad<0.27){return red;}
+    if(rad<0.36){return gold;}
+    // Undo the curl of the flames, then find where along its quarter this ray falls.
+    let twist=max(0.99-rad,0.);
+    let theta=atan2(q.y,q.x)+1.34*twist*twist+0.44*twist;
+    let quarter=1.5707963;
+    let local=theta-quarter*round(theta/quarter);
+    let a=(tan(local)+1.)*0.5;
+    let peak=select((1.-a)/0.5625,a/0.4375,a<0.4375);
+    let tongue=0.404+0.536*peak;
+    if(rad>=tongue){return red;}
+    let r=0.36+(rad-0.36)*0.44/(tongue-0.36);
+    if(a<0.0625||a>0.9375||(r>0.443&&r<0.68&&a>0.53&&a<0.62)){return red;}
+    if(a>0.78||(r>0.74&&a>0.52)){return shadow;}
+    if(a<0.19||(r>0.74&&a<0.44)){return flash;}
+    return gold;
+}
 fn model(v:ModelVertex,mirror:bool)->Surface{
     var p=animate(v);
     if(v.paint.a==9u){
@@ -80,7 +127,13 @@ fn model(v:ModelVertex,mirror:bool)->Surface{
         e*=select(0.,v.props.x,on);
         rgb=select(vec3f(0.09,0.17,0.23),vec3f(1.,0.61,0.23),on);
     }
-    return Surface(g.vp*vec4f(ov,1.),p,n,rgb*(rgb*0.93+0.07),v.attr.xy,v.paint.a,e,v.p,v.props);
+    var base=rgb*(rgb*0.93+0.07);
+    // A bought sail's colour names its livery; carry the pattern as emission and its shape as base.
+    if(v.paint.a==5u && v.attr.z>0. && v.paint.r>=1u && v.paint.r<=6u){
+        e=f32(v.paint.r);
+        base=vec3f(f32(v.paint.g)/50.,0.,0.);
+    }
+    return Surface(g.vp*vec4f(ov,1.),p,n,base,v.attr.xy,v.paint.a,e,v.p,v.props);
 }
 @vertex fn object_vs(v:ModelVertex)->Surface{return model(v,false);}
 @vertex fn mirror_vs(v:ModelVertex)->Surface{return model(v,true);}
@@ -103,6 +156,8 @@ fn radiance(v:Surface,lite:bool)->vec3f{
     let weave=m==5u||m==6u||m==12u;
     let bright=m==7u||m==11u||m>=14u;
     var albedo=v.base;
+    let painted=m==5u && v.emission>0.5;
+    if(painted){albedo=livery(v.uv,u32(round(v.emission)),v.base.r);}
     let ao=sat(0.7+0.28*n.y+v.world.y*0.056);
     var ao2=1.;
     var diff=sat(dot(n,sun)*0.8+0.2);
@@ -176,7 +231,7 @@ fn radiance(v:Surface,lite:bool)->vec3f{
     if(bright){
         color+=v.base*(v.emission*0.94);
         if(v.emission>0.1){color+=v.emission*0.093;}
-    }else{color+=v.emission*albedo;}
+    }else if(!painted){color+=v.emission*albedo;}
     if(v.props.w>=0. && d<140.){
         let delta=v.local-vec3f(0.,3.75,5.75);
         let cabin=1.85/(1.+dot(delta,delta));

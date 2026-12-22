@@ -9,7 +9,7 @@
 //! ```text
 //! offset size  field, little endian
 //!      0    8  magic "YOIBIMSH"
-//!      8    4  version (1)
+//!      8    4  version (2)
 //!     12    4  number of vertices
 //!     16    4  number of indices, a multiple of three
 //!     20   24  bounds, min xyz and max xyz
@@ -23,12 +23,15 @@
 //! ```
 //!
 //! A sail vertex (surface 5) whose third attribute is positive reefs towards that height instead
-//! of the procedural rig's three fixed heads; see `shaders/ship.wgsl`.
+//! of the procedural rig's three fixed heads; see `shaders/ship.wgsl`. Its colour is not a colour
+//! but the livery the shader paints from its uv: red is the pattern (1 red with the sun crest,
+//! 2 red, 3 ivory hemmed in red, and 4 to 6 the same in the enemy's colours) and green is fifty
+//! times the sail's width over its height, so that the crest stays round.
 use atelier::{Mesh, Vertex, ship};
 use glam::{Mat4, Vec3};
 
 pub const MAGIC: &[u8; 8] = b"YOIBIMSH";
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
 const HEADER: usize = 132;
 /// Triangles allowed for a model of each distance. The fleet exhibit spends its own budget on
 /// whatever the models cost, so these only keep one bought ship from swamping a frame.
@@ -271,7 +274,7 @@ mod tests {
         assert!(parse(&good[..good.len() - 1], 2_000).is_err());
         assert!(parse(b"YOIBIMSH", 2_000).is_err());
         let mut bad = good.clone();
-        bad[8] = 2;
+        bad[8] = 1;
         assert!(parse(&bad, 2_000).unwrap_err().contains("version"));
         let mut bad = good.clone();
         bad[HEADER + 19] = 18;
