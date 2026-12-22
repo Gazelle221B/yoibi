@@ -1,0 +1,51 @@
+# 公開ファイルは非公開リポジトリ Gazelle221B/yoibi-site に置き、ここから Pages へ配信する。
+# Asset Store などの再配布できない素材を、この公開リポジトリの履歴に入れないための構成。
+# 起動は tools/deploy-pages.mjs から(手動なら yoibi-site のコミット SHA を指定)。
+name: Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: 配信する yoibi-site のコミット SHA(40 桁)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: SHA を確認
+        env:
+          SITE: ${{ inputs.site }}
+        run: '[[ "$SITE" =~ ^[0-9a-f]{40}$ ]] || { echo "40 桁の SHA を指定してください"; exit 1; }'
+      - uses: actions/checkout@v7
+        with:
+          repository: Gazelle221B/yoibi-site
+          ref: ${{ inputs.site }}
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
+          persist-credentials: false
+          path: site
+      - name: 配信物を確認
+        run: |
+          rm -rf site/.git
+          test -s site/index.html
+          test -s site/yoibi-sw.js
+          du -sh site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
