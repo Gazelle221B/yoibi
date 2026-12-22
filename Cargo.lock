@@ -1679,6 +1679,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "pak"
+version = "0.1.0"
+
+[[package]]
 name = "parking_lot"
 version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3170,6 +3174,7 @@ dependencies = [
  "cpal",
  "glam 0.30.10",
  "js-sys",
+ "pak",
  "png",
  "rayon",
  "rkyv",

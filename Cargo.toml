@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/chart", "crates/tide", "crates/atelier", "crates/sound"]
+members = ["crates/chart", "crates/tide", "crates/atelier", "crates/sound", "crates/pak"]
 resolver = "2"
 
 [workspace.dependencies]
@@ -28,6 +28,7 @@ chart.workspace = true
 tide = { path = "crates/tide" }
 atelier = { path = "crates/atelier" }
 sound = { path = "crates/sound" }
+pak = { path = "crates/pak" }
 rayon = "1.11"
 png = "0.18"
 wgpu = { version = "=29.0.4", default-features = false, features = ["std", "wgsl", "dx12", "vulkan", "webgpu"] }
