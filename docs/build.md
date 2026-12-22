@@ -31,9 +31,9 @@ npm.cmd run serve
 
 `build-web.ps1` は SIMD128 とアトミック操作を有効にして標準ライブラリもコンパイルします。Rust の出力は `web/pkg`、配布サイトは `dist` に入ります。JS・HTML・CSS と計測データだけを変更した場合は `npm.cmd run build` で更新できます。配信先、Nostr 中継と ICE の設定は [通信先の設定](connect.md) と [Mist の構成](mist.md) を参照してください。
 
-## 追加の効果音（yoibi.pak）
+## 追加の効果音と船のモデル（yoibi.pak）
 
-砲声や波などの一部を録音素材で鳴らす `yoibi.pak` は任意のファイルです。購入素材から作るため、このリポジトリにも Git の履歴にも入れません（`.gitignore` で `*.pak` を除外しています）。作り方は非公開の AssetBank リポジトリの `tools/yoibi-pak` にあります。pak が無いとき、または読めないときは、すべて今までどおり合成音で鳴ります。公開リポジトリだけでのビルドとテストは pak 無しで通ります。
+砲声や波などの一部を録音素材で鳴らし、船を購入素材のモデルに差し替える `yoibi.pak` は任意のファイルです。購入素材から作るため、このリポジトリにも Git の履歴にも入れません（`.gitignore` で `*.pak` を除外しています）。作り方は非公開の AssetBank リポジトリの `tools/yoibi-pak` にあります。pak が無いとき、または読めないときは、すべて今までどおり合成音で鳴り、船も手続き生成のものになります。公開リポジトリだけでのビルドとテストは pak 無しで通ります。
 
 pak を同梱するには、ビルドと配布のときに環境変数 `YOIBI_EXTRA_PAK` で pak を指します。指していなければ同梱されず、前のビルドの `dist/assets/yoibi.pak` も消えます。
 
@@ -45,9 +45,30 @@ node tools/package-pages.mjs ./artifacts/pages-02   # Pages の出力にも asse
 Remove-Item Env:YOIBI_EXTRA_PAK
 ```
 
-Windows 版は起動時に `YOIBI_EXTRA_PAK`、実行ファイルの横の `assets/yoibi.pak`、起動フォルダーの `assets/yoibi.pak` の順に探します。開発中は環境変数を指したまま `cargo run --release` で試せます。ブラウザー版は、pak を同梱したビルドだけがページに `<meta name="yoibi-extra">` を書き込み、それがあるときだけ音を開くときに `assets/yoibi.pak` を取得します（pak 無しのビルドは取得しようとせず、404 も出しません）。取得に失敗しても何もしません。読み込めると、ゲーム内の音の状態表示に「追加音 N」が出ます。
+Windows 版は起動時に `YOIBI_EXTRA_PAK`、実行ファイルの横の `assets/yoibi.pak`、起動フォルダーの `assets/yoibi.pak` の順に探します。開発中は環境変数を指したまま `cargo run --release` で試せます。ブラウザー版は、pak を同梱したビルドだけがページに `<meta name="yoibi-extra">` を書き込み、それがあるときだけ `assets/yoibi.pak` を取得します（船は起動時、音は音を開くとき）（pak 無しのビルドは取得しようとせず、404 も出しません）。取得に失敗しても何もしません。読み込めると、ゲーム内の音の状態表示に「追加音 N」が出て、コンソールに `Extra ships: N models from yoibi.pak` と書き出します。
 
-pak の形式は [crates/pak](../crates/pak/src/lib.rs) にあります。名前つきの項目を並べた入れ物で、ヘッダー以外を鍵ストリームの XOR で覆っています（暗号ではなく、中のファイルがそのまま見えないようにするだけです）。今は `sfx/<組>-<01..08>.ogg` と `bed/<名前>.ogg` を読み、それ以外の項目（将来の `tex/*.png` など）は無視します。録音と合成音の音量の差は、pak を指して `cargo test --release --lib levels_with_the_pak -- --ignored --nocapture` で確かめられます。
+pak の形式は [crates/pak](../crates/pak/src/lib.rs) にあります。名前つきの項目を並べた入れ物で、ヘッダー以外を鍵ストリームの XOR で覆っています（暗号ではなく、中のファイルがそのまま見えないようにするだけです）。今は `sfx/<組>-<01..08>.ogg`、`bed/<名前>.ogg`、`ship/<船>.mesh` を読み、それ以外の項目（将来の `tex/*.png` など）は無視します。録音と合成音の音量の差は、pak を指して `cargo test --release --lib levels_with_the_pak -- --ignored --nocapture` で確かめられます。
+
+### 船のモデル（ship/*.mesh）
+
+`ship/flagship.mesh` が旗艦、`ship/friend-1..3.mesh` と `ship/enemy-0..3.mesh` が味方と敵の各 LOD です。`friend-0` は旗艦のモデルを使います。項目が無い船、または検証で拒んだ船は手続き生成の船のままです。読み込みは [src/world/hulls.rs](../src/world/hulls.rs) にあります。
+
+形式はリトルエンディアンで、132 バイトの見出しのあとにゲームの頂点（32 バイト）と u32 の索引が続きます。
+
+| 位置 | 内容 |
+| --- | --- |
+| 0 | `YOIBIMSH` |
+| 8 | 版（1） |
+| 12, 16 | 頂点数、索引数 |
+| 20 | 範囲（最小 xyz、最大 xyz） |
+| 44 | 船尾の灯 4 つの中心（xyz×4） |
+| 92 | 舵輪の位置と乗員の縮尺（xyz, s） |
+| 108 | 吹き流しの付け根（xyz） |
+| 120 | 舷側カメラの位置（xyz） |
+
+値が NaN の欄は「無し」で、手続き生成の船の値を使います。船首は −Z です。三角形の上限は LOD 0〜3 で 64000 / 12000 / 2000 / 500 で、超えるもの、材質番号が範囲外のもの、索引が頂点を越えるもの、数値が有限でないものは拒みます。帆（材質 5）の頂点は `attr.z` に縮帆したときの高さを持ちます。艦隊の展示は各モデルの実際の三角形数から隻数を決めるため、モデルが重くても三角形の予算（190 万）を超えません。
+
+手元の pak がすべての船を予算内で持つかは、pak を指して `cargo test --lib private_pak -- --ignored` で確かめられます。スクリーンショットは `yoibi --scene orbit,battle --capture shots/{scene}.png` で撮り、`--procedural` を付けると pak を使わずに撮れます。`--friends N` で味方を N 隻並べます。
 
 ## GitHub Pages
 

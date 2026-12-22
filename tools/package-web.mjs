@@ -28,7 +28,7 @@ if(process.env.YOIBI_EXTRA_PAK){
   const charset='<meta charset="utf-8">';
   if(html.split(charset).length!==2)throw new Error('Expected exactly one '+charset);
   await writeFile(page,html.replace(charset,charset+'\n  <meta name="yoibi-extra" content="yoibi.pak">'));
-  console.log('Extra sounds · '+((await stat(pak)).size/1048576).toFixed(2)+' MiB · '+source);
+  console.log('Extra pak · '+((await stat(pak)).size/1048576).toFixed(2)+' MiB · '+source);
 }
 await copy('node_modules/@tik-choco/mistlib/mistlib_wasm_bg.wasm','mistlib_wasm_bg.wasm');
 for(const name of ['cinzel','ship']){
