@@ -203,6 +203,9 @@ pub struct Renderer {
     lighting: BindGroup,
     plates: wgpu::Texture,
     art: BindGroup,
+    /// The pak's painted sky and effect sprites, or a clear pixel that keeps them procedural.
+    painted_sky: BindGroup,
+    sprites: BindGroup,
     mesh: Buffer,
     index: Buffer,
     instances: Buffer,
@@ -290,6 +293,37 @@ impl Renderer {
             &l.one,
             &[Image(&plates.create_view(&Default::default()))],
         );
+        let picture =
+            |label: &str, plate: Option<&world::plates::Plate>, sampler: &wgpu::Sampler| {
+                let (w, h, data) =
+                    plate.map_or((1, 1, &[0u8; 4][..]), |p| (p.width, p.height, &p.rgba[..]));
+                let tex = target(
+                    d,
+                    label,
+                    w,
+                    h,
+                    Format::Rgba8UnormSrgb,
+                    Usage::TEXTURE_BINDING | Usage::COPY_DST,
+                );
+                upload(q, &tex, 0, 0, w, h, data);
+                bind(
+                    d,
+                    &l.gallery,
+                    &[
+                        Image(&tex.create_view(&Default::default())),
+                        wgpu::BindingResource::Sampler(sampler),
+                    ],
+                )
+            };
+        let around = d.create_sampler(&wgpu::SamplerDescriptor {
+            address_mode_u: wgpu::AddressMode::Repeat,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            ..Default::default()
+        });
+        let painted_sky = picture("painted sky", m.sky.as_ref(), &around);
+        let sprites = picture("effect sprites", m.sprites.as_ref(), &linear);
         let mesh = buf("models", Use::VERTEX, bytemuck::cast_slice(&m.verts));
         let index = buf(
             "triangles",
@@ -325,6 +359,8 @@ impl Renderer {
             lighting,
             plates,
             art,
+            painted_sky,
+            sprites,
             mesh,
             index,
             coast,
@@ -482,6 +518,7 @@ impl Renderer {
             r.set_index_buffer(self.faces.slice(..), wgpu::IndexFormat::Uint32);
             r.draw_indexed(0..self.cells, 0, 0..1);
             r.set_pipeline(&self.p.sky);
+            r.set_bind_group(1, &self.painted_sky, &[]);
             r.draw(0..3, 0..1);
             if stats.simulated > 0 {
                 r.set_pipeline(&self.p.festival);
@@ -492,6 +529,7 @@ impl Renderer {
                 stats.draws += 1;
             }
             r.set_pipeline(&self.p.particles);
+            r.set_bind_group(1, &self.sprites, &[]);
             r.set_vertex_buffer(0, self.effects.slice(..));
             r.draw(0..6, 0..self.stage.sparks.len() as u32);
         });

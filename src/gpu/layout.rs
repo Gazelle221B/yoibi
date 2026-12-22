@@ -9,6 +9,8 @@ pub(super) struct Layouts {
     pub shadows: wgpu::BindGroupLayout,
     pub one: wgpu::BindGroupLayout,
     pub two: wgpu::BindGroupLayout,
+    /// A picture of the pak (painted sky, effect sprites) with its own sampler.
+    pub gallery: wgpu::BindGroupLayout,
 }
 impl Layouts {
     pub fn new(d: &Device) -> Self {
@@ -69,6 +71,7 @@ impl Layouts {
             shadows,
             one: create("image", &[color]),
             two: create("film & light", &[color, color]),
+            gallery: create("painted sky & sprites", &[color, sampler]),
         }
     }
 }
@@ -321,13 +324,13 @@ impl Pipelines {
                 fragment: Some("puff_fs"),
                 depth: Some(false),
                 blend: Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
-                groups: common,
+                groups: &[&l.common, &l.gallery],
                 ..geom
             }
             .pipeline(d, &puffs),
             sky: Job {
                 depth: Some(false),
-                groups: common,
+                groups: &[&l.common, &l.gallery],
                 ..screen
             }
             .pipeline(d, &air),

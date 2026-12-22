@@ -22,6 +22,7 @@ struct Scene {
     sand: array<vec4f,22>,
     trail: array<vec4f,16>,
     ports: array<vec4f,4>,
+    skies: array<vec4f,4>, // horizon of each painted sky (dusk, night, dawn, storm), w 1 if present
 }
 @group(0) @binding(0) var<uniform> g: Scene;
 @group(0) @binding(1) var field: texture_2d<f32>;
@@ -45,7 +46,23 @@ fn sun_color()->vec3f{
     let overcast=mix(vec3f(0.52,0.59,0.84),vec3f(0.19,0.29,0.47),g.wind.z);
     return mix(key,overcast,g.sun.w)+g.weather.w*vec3f(0.7,0.83,1.);
 }
+// How much each painted sky (dusk, night, dawn, storm) shows, by the amounts that drive the
+// procedural one.
+fn sky_weights()->vec4f{
+    let storm=g.sun.w;
+    let clear=(1.-storm)*(1.-g.wind.z);
+    return vec4f(clear*(1.-g.wind.w),(1.-storm)*g.wind.z,clear*g.wind.w,storm);
+}
+fn brightness(c:vec3f)->f32{return dot(c,vec3f(0.2126,0.7152,0.0722));}
 fn horizon(dir:vec3f)->vec3f{
+    let air=procedural_horizon(dir);
+    // With a painted sky, lean the horizon's hue (never its brightness) towards the painting's.
+    let w=sky_weights();
+    let tint=w.x*g.skies[0].xyz+w.y*g.skies[1].xyz+w.z*g.skies[2].xyz+w.w*g.skies[3].xyz;
+    let hue=tint/max(brightness(tint),0.0001);
+    return mix(air,hue*brightness(air),0.32*g.skies[0].w);
+}
+fn procedural_horizon(dir:vec3f)->vec3f{
     let side=pow(sat(0.5+0.5*dot(dir,g.solar.xyz)),3.);
     let dawn=g.wind.w;
     let bright=mix(vec3f(1.13,0.378,0.127),vec3f(1.42,0.68,0.196),dawn);

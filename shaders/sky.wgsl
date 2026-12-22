@@ -1,3 +1,50 @@
+@group(1) @binding(0) var panorama: texture_2d<f32>;
+@group(1) @binding(1) var panorama_sampler: sampler;
+fn sun_light(dir:vec3f,fair:f32)->vec3f{
+    let sunray=length(dir-g.solar.xyz);
+    let disc=1.-smoothstep(0.0162,0.0176,sunray);
+    let corona=0.003/(0.0024+sq(sunray));
+    return vec3f(8.3,5.6,3.5)*disc*fair+mix(vec3f(1.32,0.47,0.132),vec3f(1.62,1.03,0.32),g.wind.w)*corona*fair;
+}
+fn moon_light(dir:vec3f)->vec3f{
+    let moon=normalize(vec3f(-0.41,0.31,-0.88));
+    let q=dir-moon;
+    let r=length(q);
+    let disc=1.-smoothstep(0.0224,0.024,r);
+    let pits=noise(q.xy*6.3+0.42).ba;
+    let maria=0.80+0.20*smoothstep(0.37,0.61,pits.x*0.72+pits.y*0.28);
+    let glow=0.14*exp(-r*8.)+0.49*exp(-r*36.);
+    return vec3f(0.48,0.73,1.16)*(glow+disc*1.88*maria);
+}
+// Panorama i (dusk, night, dawn, storm) of the pak's painted sky, turned so its sun is the sun.
+fn painting(dir:vec3f,i:f32)->vec3f{
+    let s=g.solar.xz+vec2f(0.00001,0.);
+    let a=atan2(dir.x,-dir.z)-atan2(s.x,-s.y);
+    let v=1.-asin(sat(dir.y))*0.63661977;
+    let uv=vec2f(0.5+a*0.15915494,(i+clamp(v,0.002,0.998))*0.25);
+    return textureSampleLevel(panorama,panorama_sampler,uv,0.).rgb;
+}
+// The painted skies by their weights, at the brightness of the procedural horizon so that the
+// fog, the sea and the lighting still meet it.
+fn painted(dir:vec3f)->vec3f{
+    let w=sky_weights();
+    let s=normalize(vec3f(g.solar.x,0.,g.solar.z)+vec3f(0.00001,0.,0.));
+    let level=0.4*brightness(horizon(s))+0.6*brightness(horizon(-s));
+    var c=vec3f(0.);
+    for(var i=0;i<4;i++){
+        if(w[i]>0.002){
+            c+=w[i]*painting(dir,f32(i))*level/max(brightness(g.skies[i].xyz),0.0005);
+        }
+    }
+    // A soft knee keeps the painting's sunlit clouds from outshining the procedural sun.
+    let knee=1.7*level;
+    let b=brightness(c);
+    if(b>knee){
+        let over=b-knee;
+        c*=(knee+over/(1.+over/knee))/b;
+    }
+    return c;
+}
 // Double cloud deck. A domain-warped higher stratum and a broken lower
 // deck with a sunset lining evaluated along the incident light.
 fn sky(dir:vec3f)->vec3f{
@@ -14,9 +61,7 @@ fn sky(dir:vec3f)->vec3f{
     var sky=mix(warm,band,1.-exp(-h*11.3));
     sky+=vec3f(1.45,0.294,0.048)*glow*fair;
     let sunray=length(dir-s);
-    let disc=1.-smoothstep(0.0162,0.0176,sunray);
-    let corona=0.003/(0.0024+sq(sunray));
-    let sunlight=vec3f(8.3,5.6,3.5)*disc*fair+mix(vec3f(1.32,0.47,0.132),vec3f(1.62,1.03,0.32),g.wind.w)*corona*fair;
+    let sunlight=sun_light(dir,fair);
     let t=g.eye.w;
     let plane=dir.xz/(0.055+h);
     let high=plane*vec2f(0.021,0.041)+vec2f(-t*0.00065,0.15);
@@ -66,21 +111,24 @@ fn sky(dir:vec3f)->vec3f{
         let belt=exp(-sq((az.x+az.y*0.37+0.13)*7.3))*smoothstep(0.32,0.72,mist);
         var galaxy=vec3f(0.012,0.023,0.046)*belt;
         galaxy+=star*star_tint*sparkle*(0.81+2.6*belt);
-        let moon=normalize(vec3f(-0.41,0.31,-0.88));
-        let q=dir-moon;
-        let r=length(q);
-        let disc=1.-smoothstep(0.0224,0.024,r);
-        let pits=noise(q.xy*6.3+0.42).ba;
-        let maria=0.80+0.20*smoothstep(0.37,0.61,pits.x*0.72+pits.y*0.28);
-        let glow=0.14*exp(-r*8.)+0.49*exp(-r*36.);
-        galaxy+=vec3f(0.48,0.73,1.16)*(glow+disc*1.88*maria);
+        galaxy+=moon_light(dir);
         sky+=galaxy*(1.-sheet*0.91)*smoothstep(0.012,0.135,h)*moonlight;
     }
     return sky;
 }
 @fragment fn sky_fs(q:Quad)->@location(0) vec4f{
     let dir=ray(q.uv);
-    let clouds=sky(dir);
+    var clouds=sky(dir);
+    if(g.skies[0].w>0.){
+        // Over the painting, the procedural sun and moon still burn; the horizon stays procedural
+        // so that it meets the fog.
+        let h=max(0.,dir.y);
+        let k=smoothstep(0.012,0.17,dir.y)*0.92;
+        let fair=(1.-g.sun.w)*g.solar.w;
+        let moonlight=g.wind.z*(1.-g.sun.w);
+        let lights=sun_light(dir,fair)*0.8+moon_light(dir)*smoothstep(0.012,0.135,h)*moonlight+g.weather.w*vec3f(0.6,0.73,0.99)*0.6;
+        clouds=mix(clouds,painted(dir)+lights,k);
+    }
     if(g.fx.z>0. && dir.y<0.){
         // Continue the sea far past the grid when the gallery camera rises
         // several kilometres above the lanterns.
