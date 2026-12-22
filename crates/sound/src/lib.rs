@@ -93,7 +93,8 @@ struct Place {
 /// What a recording does for a cue, when the pak has brought one.
 struct Recorded {
     pool: Pool,
-    /// Level of the recording against the synthesized cue.
+    /// Level of the recording, set so that the loudest 300 ms match the synthesized cue's
+    /// (measured by `levels_with_the_pak` in the game's `speakers::extra`).
     level: f32,
     /// The gain the game gives this cue close by, against which a lower one is distance. Zero for
     /// cues that are always near.
@@ -107,15 +108,15 @@ struct Recorded {
 fn recorded(cue: Cue) -> Option<Recorded> {
     let (pool, level, near, synth) = match cue {
         // The synthesized gun keeps some of its low thump beneath the recording.
-        Cue::Cannon => (Pool::Cannon, 0.9, 0.0, 0.35),
-        Cue::EnemyCannon => (Pool::EnemyCannon, 0.95, 1.0, 0.3),
-        Cue::Splash => (Pool::Splash, 0.8, 0.84, 0.0),
+        Cue::Cannon => (Pool::Cannon, 1.1, 0.0, 0.35),
+        Cue::EnemyCannon => (Pool::EnemyCannon, 0.62, 1.0, 0.3),
+        Cue::Splash => (Pool::Splash, 1.0, 0.84, 0.0),
         // Timber splitting in the synthesized hit adds to the recorded impact.
-        Cue::HullHit => (Pool::Hit, 0.95, 0.0, 0.4),
-        Cue::EnemyHit => (Pool::Hit, 0.85, 1.0, 0.4),
-        Cue::Sink => (Pool::Sink, 0.9, 1.0, 0.5),
-        Cue::Thunder => (Pool::Thunder, 0.9, 0.0, 0.0),
-        Cue::Bell => (Pool::Bell, 0.55, 0.0, 0.0),
+        Cue::HullHit => (Pool::Hit, 1.4, 0.0, 0.4),
+        Cue::EnemyHit => (Pool::Hit, 1.05, 1.0, 0.4),
+        Cue::Sink => (Pool::Sink, 1.4, 1.0, 0.5),
+        Cue::Thunder => (Pool::Thunder, 0.58, 0.0, 0.0),
+        Cue::Bell => (Pool::Bell, 1.1, 0.0, 0.0),
         _ => return None,
     };
     Some(Recorded {

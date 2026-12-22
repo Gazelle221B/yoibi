@@ -9,7 +9,7 @@ use crate::tape::Tape;
 use crate::{Place, Scene};
 
 /// A loop sits at -23 LUFS. This brings it to the level of the sea that is synthesized.
-const LEVEL: f32 = 0.9;
+const LEVEL: f32 = 0.75;
 
 struct Loop {
     clip: Option<Clip>,

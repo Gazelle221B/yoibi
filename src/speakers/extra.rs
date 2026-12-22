@@ -98,3 +98,91 @@ mod tests {
         assert!(unpack(&broken).is_err());
     }
 }
+
+/// Levels with and without the pak, for tuning by ear's proxy. Run with the pak at hand:
+/// `YOIBI_EXTRA_PAK=<path> cargo test --release --lib levels_with_the_pak -- --ignored --nocapture`
+#[cfg(test)]
+mod levels {
+    use sound::{Cue, Mixer};
+
+    fn db(x: f32) -> f32 {
+        20.0 * x.max(1.0e-9).log10()
+    }
+    fn rms(x: &[f32]) -> f32 {
+        (x.iter().map(|v| v * v).sum::<f32>() / x.len() as f32).sqrt()
+    }
+    fn mixer(extras: &[(sound::Stock, sound::Clip)]) -> Mixer {
+        let mut m = Mixer::new(48_000);
+        for (stock, clip) in extras {
+            m.stock(*stock, clip.clone());
+        }
+        m
+    }
+    fn render(m: &mut Mixer, seconds: f32) -> Vec<f32> {
+        let mut out = vec![0.0; (seconds * 48_000.0) as usize * 2];
+        m.render(&mut out);
+        out
+    }
+
+    #[test]
+    #[ignore]
+    fn levels_with_the_pak() {
+        let extras = super::load().expect("set YOIBI_EXTRA_PAK");
+        println!("{} recordings", extras.len());
+        for (speed, storm, coast, harbour, night, tavern) in [
+            (0.6, 0.0, 0.0, 0.0, 1.0, 0.0),
+            (0.6, 0.5, 0.0, 0.0, 1.0, 0.0),
+            (0.9, 1.0, 0.0, 0.0, 1.0, 0.0),
+            (0.3, 0.0, 1.0, 0.0, 1.0, 0.0),
+            (0.2, 0.0, 0.5, 1.0, 0.0, 0.0),
+            (0.0, 0.0, 0.0, 1.0, 1.0, 1.0),
+        ] {
+            let [plain, full] = [&[][..], &extras[..]].map(|extras| {
+                let mut m = mixer(extras);
+                m.set_scene(speed, storm, 0.0, 0);
+                m.set_place(coast, harbour, night, tavern);
+                render(&mut m, 8.0);
+                db(rms(&render(&mut m, 20.0)))
+            });
+            println!(
+                "speed {speed} storm {storm} coast {coast} harbour {harbour} night {night} tavern {tavern}: synth {plain:.1} dB, with pak {full:.1} dB"
+            );
+        }
+        for (cue, gain) in [
+            (Cue::Cannon, 0.75),
+            (Cue::EnemyCannon, 1.0),
+            (Cue::EnemyCannon, 0.3),
+            (Cue::Splash, 0.84),
+            (Cue::HullHit, 1.0),
+            (Cue::EnemyHit, 0.6),
+            (Cue::Sink, 1.0),
+            (Cue::Thunder, 1.0),
+            (Cue::Bell, 0.8),
+        ] {
+            let [plain, full] = [&[][..], &extras[..]].map(|extras| {
+                let [quiet, loud] = [false, true].map(|fire| {
+                    let mut m = mixer(extras);
+                    m.set_scene(0.5, 0.0, 0.0, 0);
+                    render(&mut m, 4.0);
+                    if fire {
+                        m.play(cue, 0.0, gain);
+                    }
+                    render(&mut m, 2.0)
+                });
+                let cue: Vec<f32> = loud.iter().zip(&quiet).map(|(a, b)| a - b).collect();
+                // Loudest 300 ms and the peak.
+                let window = 2 * 14_400;
+                let most = (0..cue.len().saturating_sub(window))
+                    .step_by(4800)
+                    .map(|i| rms(&cue[i..i + window]))
+                    .fold(0.0, f32::max);
+                let peak = cue.iter().fold(0.0f32, |p, x| p.max(x.abs()));
+                (db(most), db(peak))
+            });
+            println!(
+                "{cue:?} at {gain}: synth {:.1} dB (peak {:.1}), with pak {:.1} dB (peak {:.1})",
+                plain.0, plain.1, full.0, full.1
+            );
+        }
+    }
+}
