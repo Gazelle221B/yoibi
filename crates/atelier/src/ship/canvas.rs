@@ -320,7 +320,7 @@ impl Yard {
         }
     }
 
-    fn streamer(&mut self) {
+    pub(super) fn streamer(&mut self) {
         let n = [28, 12, 5, 3][self.lod];
         let rows: &[f32] = if self.lod < 2 {
             &[0., 0.088, 0.79, 1.]

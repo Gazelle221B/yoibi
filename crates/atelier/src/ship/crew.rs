@@ -11,7 +11,8 @@ const FEET: [Vec3; 4] = [
     vec3(1.45, 3.31, 3.95),
     vec3(1.05, 3.31, 5.80),
 ];
-const WHEEL: Vec3 = vec3(0., 4.14, 4.67);
+/// Centre of the wheel. The four seats are placed around it.
+pub const WHEEL: Vec3 = vec3(0., 4.14, 4.67);
 const SKIN: Finish = paint([164, 107, 73], PAINT);
 const SHADE: Finish = paint([29, 31, 37], PAINT);
 const STRAW: Finish = paint([173, 143, 86], CLOTH);
