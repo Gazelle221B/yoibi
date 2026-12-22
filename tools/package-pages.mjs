@@ -30,6 +30,15 @@ for (const name of [
   ...songs.split(' ').map(song => 'assets/songs/' + song + '.ogg'),
 ]) include('dist/' + name, name);
 
+// Bought sounds join only when YOIBI_EXTRA_PAK names their pak. A copy in dist/ is never enough.
+if (process.env.YOIBI_EXTRA_PAK) {
+  const pak = resolve(process.env.YOIBI_EXTRA_PAK);
+  const info = lstatSync(pak);
+  const head = readFileSync(pak).subarray(0, 8).toString('latin1');
+  if (!info.isFile() || head !== 'YOIBIPAK') throw new Error('Invalid extra pak: ' + pak);
+  files.set('assets/yoibi.pak', pak);
+}
+
 const glue = readFileSync(files.get('pkg/yoibi.js'), 'utf8');
 const workers = [...glue.matchAll(/from\s+['"]\.\/(snippets\/wasm-bindgen-rayon-[a-f0-9]{16}\/src\/workerHelpers\.no-bundler\.js)['"]/g)];
 if (workers.length !== 1) throw new Error('Expected one wasm-bindgen-rayon worker import');

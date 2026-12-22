@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile, stat } from 'node:fs/promises';
+import { cp, mkdir, open, readFile, rm, writeFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { browserBundles } from './browser-bundles.mjs';
@@ -10,6 +10,20 @@ for(const name of ['index.html','companion.html','style.css','audio.js','audio-w
   await copy('web/'+name,name);
 }
 for(const name of ['songs','plates','licenses'])await copy('assets/'+name,'assets/'+name);
+// The extra sounds are bought, not ours to publish in this repository. They join a build only when
+// YOIBI_EXTRA_PAK names a pak outside it. Without one, an old copy must not linger in dist/.
+const pak=resolve(dist,'assets','yoibi.pak');
+await rm(pak,{force:true});
+if(process.env.YOIBI_EXTRA_PAK){
+  const source=resolve(process.env.YOIBI_EXTRA_PAK);
+  const file=await open(source);
+  const head=Buffer.alloc(8);
+  await file.read(head,0,8,0);
+  await file.close();
+  if(head.toString('latin1')!=='YOIBIPAK')throw new Error('YOIBI_EXTRA_PAK is not a YOIBI pak: '+source);
+  await cp(source,pak);
+  console.log('Extra sounds · '+((await stat(pak)).size/1048576).toFixed(2)+' MiB · '+source);
+}
 await copy('node_modules/@tik-choco/mistlib/mistlib_wasm_bg.wasm','mistlib_wasm_bg.wasm');
 for(const name of ['cinzel','ship']){
   const font='assets/'+name+'.woff2';

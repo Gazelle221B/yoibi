@@ -45,6 +45,16 @@ foreach ($folder in @($windows, $web)) {
 Copy-Item -LiteralPath $Executable -Destination "$windows/yoibi.exe"
 Copy-Item -LiteralPath "$repository/assets" -Destination "$windows/assets" -Recurse
 Copy-Item -LiteralPath $WebDirectory -Destination "$web/dist" -Recurse
+# Bought sounds ship only when YOIBI_EXTRA_PAK names their pak. Without it, no copy may slip in.
+$extraPak = $env:YOIBI_EXTRA_PAK
+$packed = @("$windows/assets/yoibi.pak", "$web/dist/assets/yoibi.pak")
+if ($extraPak) {
+    $head = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $extraPak)) | Select-Object -First 8
+    if ([Text.Encoding]::ASCII.GetString([byte[]]$head) -ne 'YOIBIPAK') { throw "YOIBI_EXTRA_PAK is not a YOIBI pak: $extraPak" }
+    foreach ($target in $packed) { Copy-Item -LiteralPath $extraPak -Destination $target -Force }
+} else {
+    foreach ($target in $packed) { if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target } }
+}
 New-Item -ItemType Directory -Path "$web/tools", "$web/node_modules" -Force | Out-Null
 foreach ($file in @('harbour.mjs', 'relay.mjs', 'relay-core.mjs')) { Copy-Item -LiteralPath "$repository/tools/$file" -Destination "$web/tools/$file" }
 Copy-Item -LiteralPath "$repository/node_modules/ws" -Destination "$web/node_modules/ws" -Recurse

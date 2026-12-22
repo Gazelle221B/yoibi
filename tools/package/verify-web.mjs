@@ -22,6 +22,13 @@ try {
     assert.ok(Number(response.headers.get('content-length')) > 0);
   }
   assert.match((await fetch(app.origin + '/pkg/yoibi_bg.wasm', { method: 'HEAD' })).headers.get('content-type'), /application\/wasm/);
+  // The extra sounds are optional. When they ship, they are served and credited.
+  const pak = await stat(join(root, 'dist/assets/yoibi.pak')).catch(() => null);
+  if (pak) {
+    const response = await fetch(app.origin + '/assets/yoibi.pak', { method: 'HEAD' });
+    assert.equal(response.status, 200, '/assets/yoibi.pak');
+    assert.equal(Number(response.headers.get('content-length')), pak.size);
+  }
   const rtc=await (await fetch(app.origin+'/webrtc.json')).json();
   const overlay=await (await fetch(app.origin+'/overlay.json')).json();
   assert.ok(rtc.record.ships>0 && rtc.voyage.record.ships>0 && overlay.joinProximityScale.length);
@@ -40,5 +47,8 @@ try {
   assert.match(credits,/ACE Music/);
   assert.match(credits,/Fish Audio Drama 3/);
   assert.match(credits,/Built with Fish Audio/);
+  for (const pack of ['Light Naval Cannon Blast Sound Effects Pack', 'Golden Age Of Sail', 'Sea Waves Loops Vol.2', 'MEDIEVAL TAVERN & INN SFX PACK']) {
+    assert.ok(credits.includes(pack), pack);
+  }
   console.log('Extracted web package passed HTTP, COOP/COEP, Wasm MIME, WebSocket and notice checks');
 } finally { await app.close(); }

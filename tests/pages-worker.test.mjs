@@ -80,7 +80,7 @@ test('Worker scripts are isolated, game code is revalidated, and partial or fail
     assert.equal(worker.headers.get('Cross-Origin-Embedder-Policy'), 'require-corp');
     assert.equal(worker.headers.get('Cross-Origin-Opener-Policy'), null);
   }
-  for (const file of ['bridge.js','pkg/yoibi_bg.wasm?v=2','webrtc.json','pages.css']) {
+  for (const file of ['bridge.js','pkg/yoibi_bg.wasm?v=2','webrtc.json','pages.css','assets/yoibi.pak']) {
     const original = new Response('bytes', {headers:{'Cache-Control':'max-age=600', ETag:'"tag"'}});
     const { route, requests } = serve(original);
     const result = await route(file);

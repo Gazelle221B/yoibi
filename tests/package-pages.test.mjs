@@ -37,7 +37,13 @@ function fixture(t) {
   put('dist/index.html', html);
   put('dist/pkg/yoibi.js', "import { startWorkers } from './" + worker + "';");
   put('docs/licenses/inventory.json', JSON.stringify(notices.map(notice => ({ notice }))));
-  const run = () => spawnSync(process.execPath, ['tools/package-pages.mjs', 'site'], { cwd: root, encoding: 'utf8' });
+  // Only an explicit pak joins, never whatever the shell running the tests happens to name.
+  const run = (pak) => {
+    const env = { ...process.env };
+    delete env.YOIBI_EXTRA_PAK;
+    if (pak) env.YOIBI_EXTRA_PAK = pak;
+    return spawnSync(process.execPath, ['tools/package-pages.mjs', 'site'], { cwd: root, encoding: 'utf8', env });
+  };
   const read = path => readFileSync(join(root, path), 'utf8');
   return { paths, put, run, read, site: join(root, 'site') };
 }
@@ -59,6 +65,29 @@ test('Pages publishes only the game, bootstrap, notices and .nojekyll', t => {
     const expected = name === 'index.html' ? html.replace('./bridge.js', './pages-start.js') : read(source);
     assert.equal(read('site/' + name), expected);
   }
+});
+
+test('Pages carries the extra sounds only when YOIBI_EXTRA_PAK names a pak', t => {
+  const { site, paths, put, run, read } = fixture(t);
+  // A copy in dist/ from an earlier build is not enough.
+  put('dist/assets/yoibi.pak', 'YOIBIPAK stale');
+  assert.equal(run().status, 0);
+  assert.equal(existsSync(join(site, 'assets/yoibi.pak')), false);
+  rmSync(site, { recursive: true });
+  const outside = mkdtempSync(join(tmpdir(), 'yoibi-pak-'));
+  t.after(() => rmSync(outside, { recursive: true, force: true }));
+  const pak = join(outside, 'extra.pak');
+  writeFileSync(pak, 'YOIBIPAK fresh');
+  const result = run(pak);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(read('site/assets/yoibi.pak'), 'YOIBIPAK fresh');
+  const actual = readdirSync(site, { recursive: true, withFileTypes: true }).filter(x => x.isFile());
+  assert.equal(actual.length, paths.length + 4);
+  rmSync(site, { recursive: true });
+  writeFileSync(pak, 'not a pak');
+  assert.match(run(pak).stderr, /Invalid extra pak/);
+  assert.match(run(join(outside, 'missing.pak')).stderr, /ENOENT/);
+  assert.equal(existsSync(site), false);
 });
 
 test('Pages refuses existing output, even when empty', t => {

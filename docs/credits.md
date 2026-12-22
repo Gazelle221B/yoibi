@@ -34,8 +34,21 @@
 - 船大工：船底に穴、穴は塞いだ
 - 灯番の見習い：明かりをひとつ
 - 酒場の女将：おかえり
-- 波、帆、木部のきしみ、砲撃、霧笛はゲーム内の合成音です。船ごとの霧笛の音色を同じ計算から絵にする仕組みには [Spectrogram Audio Lab](https://github.com/Gazelle221B/spectrogram-audio-lab) の実験を応用しています。
+- 波、帆、木部のきしみ、砲撃、霧笛はゲーム内の合成音です。`yoibi.pak` を同梱した配布物では、一部を次の節の録音素材に置き換えたり重ねたりします。船ごとの霧笛の音色を同じ計算から絵にする仕組みには [Spectrogram Audio Lab](https://github.com/Gazelle221B/spectrogram-audio-lab) の実験を応用しています。
 - オフラインの編集と計測には FFmpeg を使いました。配布する音源は Ogg Vorbis です。音源の再生や船団での合唱に推論サーバーやマイクは使いません。
+
+## 追加の効果音と環境音（yoibi.pak を同梱した配布物のみ）
+
+`assets/yoibi.pak` を同梱した配布物では、次の Unity Asset Store の購入素材を加工（48 kHz の Ogg Vorbis への変換、切り詰め、音量の調整、ループ化、一部の重ね合わせ）して使っています。いずれも [Unity Asset Store EULA](https://unity.com/legal/as-terms) に基づき、本作の一部としてのみ使えます。元の形式でも加工後でも、素材ファイル単体としての再配布はできません。pak から取り出して再利用しないでください。pak を含まない配布物とソースリポジトリには、これらの素材は含まれません。
+
+| 素材 | 提供者 | 使いどころ |
+| --- | --- | --- |
+| Light Naval Cannon Blast Sound Effects Pack | Stormwave Audio | 自船と敵の砲声 |
+| Golden Age Of Sail - Sea & Pirates Sound Pack | Upperflow | 敵の砲声、着水、被弾、沈没、雷、船の鐘、木部のきしみ、カモメ、甲板で聞く海・風・雨 |
+| Ambisonic Sounds - Sea Waves Loops Vol.2 | Master of Dreams | 島の近くの波、夜の岸、港のカモメ（ステレオ版） |
+| MEDIEVAL TAVERN & INN SFX PACK | KCS-LLC | 酒場のざわめき、暖炉、ジョッキ・さいころ・硬貨・樽の音 |
+
+pak があっても、帆、霧笛、灯の回収・帰港・修理・合図、画面操作の音は合成音のままです。曲の和音に合わせて鳴らすものと、合う録音が無いものです。砲声・被弾・沈没は録音に合成音を薄く重ね、船体をなでる水の音と舳先の波もゲーム内で合成します。
 
 ## 絵と映像
 

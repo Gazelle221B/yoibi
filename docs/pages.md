@@ -31,6 +31,8 @@ node --test tests/package-pages.test.mjs tests/pages-worker.test.mjs tests/pages
 
 [組み立て処理](../tools/package-pages.mjs) は `dist` から配布対象だけを複製し、クレジットとライセンスを同梱します。起動部分を [Pages 用](../web/pages-start.js) に差し替え、空の `.nojekyll` を加えます。ゲーム本体と僚船の JavaScript は [ソースから再構築](../tools/browser-bundles.mjs) し、タブ内で接続先を交換する処理を Pages 版だけに組み込みます。ZIP の埠頭はこれまでどおり HTTP 応答に分離ヘッダーを付け、Service Worker を登録しません。
 
+録音素材の `yoibi.pak` は、環境変数 `YOIBI_EXTRA_PAK` で指したときだけ `assets/yoibi.pak` として加わります（[追加の効果音](build.md#追加の効果音yoibipak)）。`dist` に残っている pak だけでは加わりません。GitHub Actions には pak が無いので、pak 入りの版は手元で組み立てて公開します。
+
 ビルドは手元で行います。検証済みのフォルダーは、次のコマンドで公開します。
 
 ```powershell
