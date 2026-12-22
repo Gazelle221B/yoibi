@@ -5,9 +5,6 @@
 use rayon::prelude::*;
 use sound::{Clip, Stock};
 
-/// The file's place beside the program, as for the songs.
-pub const FILE: &str = "assets/yoibi.pak";
-
 /// Every recording of the pak that this game knows a place for. Entries for other parts of the
 /// game, such as textures, are left for them; a recording that will not decode is skipped.
 pub fn unpack(bytes: &[u8]) -> Result<Vec<(Stock, Clip)>, String> {
@@ -34,6 +31,8 @@ pub fn unpack(bytes: &[u8]) -> Result<Vec<(Stock, Clip)>, String> {
 #[cfg(not(target_arch = "wasm32"))]
 pub fn load() -> Result<Vec<(Stock, Clip)>, String> {
     use std::path::{Path, PathBuf};
+    /// The file's place beside the program, as for the songs. The browser fetches the same path.
+    const FILE: &str = "assets/yoibi.pak";
     let chosen = std::env::var_os("YOIBI_EXTRA_PAK").map(PathBuf::from);
     let installed = std::env::current_exe()
         .ok()
