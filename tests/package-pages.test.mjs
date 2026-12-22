@@ -69,10 +69,14 @@ test('Pages publishes only the game, bootstrap, notices and .nojekyll', t => {
 
 test('Pages carries the extra sounds only when YOIBI_EXTRA_PAK names a pak', t => {
   const { site, paths, put, run, read } = fixture(t);
-  // A copy in dist/ from an earlier build is not enough.
+  // A copy in dist/ from an earlier build is not enough, and neither is its page naming it.
+  const named = '<meta name="yoibi-extra" content="yoibi.pak">';
+  const page = `<meta charset="utf-8">\n  ${named}\n<script type="module" src="./bridge.js"></script>`;
+  put('dist/index.html', page);
   put('dist/assets/yoibi.pak', 'YOIBIPAK stale');
   assert.equal(run().status, 0);
   assert.equal(existsSync(join(site, 'assets/yoibi.pak')), false);
+  assert.equal(read('site/index.html').includes('yoibi-extra'), false);
   rmSync(site, { recursive: true });
   const outside = mkdtempSync(join(tmpdir(), 'yoibi-pak-'));
   t.after(() => rmSync(outside, { recursive: true, force: true }));
@@ -81,6 +85,7 @@ test('Pages carries the extra sounds only when YOIBI_EXTRA_PAK names a pak', t =
   const result = run(pak);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(read('site/assets/yoibi.pak'), 'YOIBIPAK fresh');
+  assert.equal(read('site/index.html').split(named).length, 2, 'named once');
   const actual = readdirSync(site, { recursive: true, withFileTypes: true }).filter(x => x.isFile());
   assert.equal(actual.length, paths.length + 4);
   rmSync(site, { recursive: true });

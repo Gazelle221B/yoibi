@@ -307,8 +307,19 @@ test('recordings are fetched beside the page, and refusals are reported', async 
   ]);
 });
 
+test('a page that names no pak never asks for one', async () => {
+  const wasm = makeWasm();
+  handle = await enableAudio(wasm, memory);
+  wasm.calls.length = 0;
+  wasm.courier(255, 'yoibi.pak');
+  await settle();
+  assert.deepEqual(page.requests, []);
+  assert.deepEqual(wasm.calls.filter(c => c[0] === 'miss'), [['miss', 255, 'yoibi.pak: not in this build']]);
+});
+
 test('the optional pak is fetched from the assets folder, and its absence is only a miss', async () => {
   const wasm = makeWasm();
+  document.querySelector = query => (query === 'meta[name="yoibi-extra"]' ? { content: 'yoibi.pak' } : null);
   handle = await enableAudio(wasm, memory);
   wasm.calls.length = 0;
   wasm.courier(255, 'yoibi.pak');

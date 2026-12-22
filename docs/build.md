@@ -45,7 +45,7 @@ node tools/package-pages.mjs ./artifacts/pages-02   # Pages の出力にも asse
 Remove-Item Env:YOIBI_EXTRA_PAK
 ```
 
-Windows 版は起動時に `YOIBI_EXTRA_PAK`、実行ファイルの横の `assets/yoibi.pak`、起動フォルダーの `assets/yoibi.pak` の順に探します。開発中は環境変数を指したまま `cargo run --release` で試せます。ブラウザー版は音を開くときに `assets/yoibi.pak` を取得し、無ければ（404 でも）何もしません。読み込めると、ゲーム内の音の状態表示に「追加音 N」が出ます。
+Windows 版は起動時に `YOIBI_EXTRA_PAK`、実行ファイルの横の `assets/yoibi.pak`、起動フォルダーの `assets/yoibi.pak` の順に探します。開発中は環境変数を指したまま `cargo run --release` で試せます。ブラウザー版は、pak を同梱したビルドだけがページに `<meta name="yoibi-extra">` を書き込み、それがあるときだけ音を開くときに `assets/yoibi.pak` を取得します（pak 無しのビルドは取得しようとせず、404 も出しません）。取得に失敗しても何もしません。読み込めると、ゲーム内の音の状態表示に「追加音 N」が出ます。
 
 pak の形式は [crates/pak](../crates/pak/src/lib.rs) にあります。名前つきの項目を並べた入れ物で、ヘッダー以外を鍵ストリームの XOR で覆っています（暗号ではなく、中のファイルがそのまま見えないようにするだけです）。今は `sfx/<組>-<01..08>.ogg` と `bed/<名前>.ogg` を読み、それ以外の項目（将来の `tex/*.png` など）は無視します。録音と合成音の音量の差は、pak を指して `cargo test --release --lib levels_with_the_pak -- --ignored --nocapture` で確かめられます。
 

@@ -22,6 +22,12 @@ if(process.env.YOIBI_EXTRA_PAK){
   await file.close();
   if(head.toString('latin1')!=='YOIBIPAK')throw new Error('YOIBI_EXTRA_PAK is not a YOIBI pak: '+source);
   await cp(source,pak);
+  // The page names the pak, so a build without one never asks for it.
+  const page=resolve(dist,'index.html');
+  const html=await readFile(page,'utf8');
+  const charset='<meta charset="utf-8">';
+  if(html.split(charset).length!==2)throw new Error('Expected exactly one '+charset);
+  await writeFile(page,html.replace(charset,charset+'\n  <meta name="yoibi-extra" content="yoibi.pak">'));
   console.log('Extra sounds · '+((await stat(pak)).size/1048576).toFixed(2)+' MiB · '+source);
 }
 await copy('node_modules/@tik-choco/mistlib/mistlib_wasm_bg.wasm','mistlib_wasm_bg.wasm');

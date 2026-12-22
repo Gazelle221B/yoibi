@@ -59,7 +59,14 @@ for (const { notice } of inventory) {
   include('docs/licenses/' + notice);
 }
 
-const html = readFileSync(files.get('index.html'), 'utf8');
+// The page names the pak only when the site carries it, whatever dist/ said.
+const extra = /\s*<meta name="yoibi-extra"[^>]*>/g;
+const charset = '<meta charset="utf-8">';
+let html = readFileSync(files.get('index.html'), 'utf8').replace(extra, '');
+if (files.has('assets/yoibi.pak')) {
+  if (html.split(charset).length !== 2) throw new Error('Expected exactly one ' + charset);
+  html = html.replace(charset, charset + '\n  <meta name="yoibi-extra" content="yoibi.pak">');
+}
 const entry = 'src="./bridge.js"';
 if (html.split(entry).length !== 2) throw new Error('Expected exactly one ' + entry);
 

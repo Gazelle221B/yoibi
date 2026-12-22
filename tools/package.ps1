@@ -55,6 +55,12 @@ if ($extraPak) {
 } else {
     foreach ($target in $packed) { if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target } }
 }
+# The page names the pak only when the ZIP carries it, so a build without one never asks for it.
+$page = "$web/dist/index.html"
+$utf8 = New-Object Text.UTF8Encoding($false)
+$html = [Regex]::Replace([IO.File]::ReadAllText($page, $utf8), '\s*<meta name="yoibi-extra"[^>]*>', '')
+if ($extraPak) { $html = $html.Replace('<meta charset="utf-8">', "<meta charset=`"utf-8`">`n  <meta name=`"yoibi-extra`" content=`"yoibi.pak`">") }
+[IO.File]::WriteAllText($page, $html, $utf8)
 New-Item -ItemType Directory -Path "$web/tools", "$web/node_modules" -Force | Out-Null
 foreach ($file in @('harbour.mjs', 'relay.mjs', 'relay-core.mjs')) { Copy-Item -LiteralPath "$repository/tools/$file" -Destination "$web/tools/$file" }
 Copy-Item -LiteralPath "$repository/node_modules/ws" -Destination "$web/node_modules/ws" -Recurse
