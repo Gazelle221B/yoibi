@@ -50,9 +50,9 @@
 
 pak があっても、帆、霧笛、灯の回収・帰港・修理・合図、画面操作の音は合成音のままです。曲の和音に合わせて鳴らすものと、合う録音が無いものです。砲声・被弾・沈没は録音に合成音を薄く重ね、船体をなでる水の音と舳先の波もゲーム内で合成します。
 
-## 船のモデル（yoibi.pak を同梱した配布物のみ）
+## 船と乗組員のモデル（yoibi.pak を同梱した配布物のみ）
 
-`assets/yoibi.pak` を同梱した配布物では、旗艦、味方、敵の船体・帆・艤装に [POLYGON - Pirate Pack](https://assetstore.unity.com/packages/3d/environments/historic/polygon-pirates-pack-92579)（Synty Studios）のモデルを加工（ゲームの頂点形式への変換、テクスチャーの色の焼き込み、縮尺の調整、遠景用の簡略化）して使っています。[Unity Asset Store EULA](https://unity.com/legal/as-terms) に基づき、本作の一部としてのみ使えます。素材ファイル単体としての再配布はできません。pak から取り出して再利用しないでください。pak を含まない配布物とソースリポジトリには含まれません。乗員、船尾の灯、吹き流しは pak があってもゲームのメッシュ生成処理によるものです。
+`assets/yoibi.pak` を同梱した配布物では、旗艦、味方、敵の船体・帆・艤装と乗組員の体に [POLYGON - Pirate Pack](https://assetstore.unity.com/packages/3d/environments/historic/polygon-pirates-pack-92579)（Synty Studios）のモデルを加工（ゲームの頂点形式への変換、テクスチャーの色の焼き込み、縮尺と姿勢の調整、服の色の塗り替え、遠景用の簡略化、後檣の取り外し）して使っています。[Unity Asset Store EULA](https://unity.com/legal/as-terms) に基づき、本作の一部としてのみ使えます。素材ファイル単体としての再配布はできません。pak から取り出して再利用しないでください。pak を含まない配布物とソースリポジトリには含まれません。帆の配色と紋、舵輪、乗組員の持つ火縄とランタン、船尾の灯、吹き流しは pak があってもゲームのメッシュ生成処理とシェーダーによるものです。
 
 ## 絵と映像
 

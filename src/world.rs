@@ -168,6 +168,8 @@ pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
     let pieces: Vec<Mesh> = (0..MODELS)
         .into_par_iter()
         .map(|i| match i {
+            COMPANY if bought[i].is_some() => hulls::company(bought[i].unwrap()),
+            WATCH | ENEMY_WATCH if bought[i].is_some() => bought[i].unwrap().mesh.clone(),
             _ if bought[i].is_some() => {
                 let lod = if i == FLAGSHIP { 0 } else { (i % 4) as u8 };
                 hulls::finish(bought[i].unwrap(), (4..8).contains(&i), lod)

@@ -36,6 +36,10 @@ const HEADER: usize = 132;
 /// Triangles allowed for a model of each distance. The fleet exhibit spends its own budget on
 /// whatever the models cost, so these only keep one bought ship from swamping a frame.
 pub const BUDGETS: [usize; 4] = [64_000, 12_000, 2_000, 500];
+/// Triangles allowed for the four at the flagship's wheel, and for a distant four.
+pub const CREW_BUDGETS: [usize; 2] = [16_000, 2_000];
+/// The highest bone a body from the pak may hang on: the four's own, not the wheel's.
+const LAST_BONE: i8 = 28;
 const MOST_VERTICES: usize = 1 << 18;
 
 /// A ship from the pak and what the game is to add to it.
@@ -57,8 +61,9 @@ fn point(v: [f32; 3]) -> Option<Vec3> {
     v.iter().all(|x| x.is_finite()).then(|| Vec3::from_array(v))
 }
 
-/// Reads one mesh entry. Anything out of shape is refused with a reason.
-pub fn parse(bytes: &[u8], budget: usize) -> Result<Hull, String> {
+/// Reads one mesh entry. Anything out of shape is refused with a reason. Only crew may carry
+/// bones in normal.w.
+pub fn parse(bytes: &[u8], budget: usize, bones: bool) -> Result<Hull, String> {
     if bytes.len() < HEADER || &bytes[..8] != MAGIC {
         return Err("not a YOIBI mesh".into());
     }
@@ -97,7 +102,7 @@ pub fn parse(bytes: &[u8], budget: usize) -> Result<Hull, String> {
             .chain(&v.attr)
             .all(|a| a.is_finite() && a.abs() < 1000.)
             && v.rgba[3] <= 17
-            && v.normal[3] == 0
+            && (v.normal[3] == 0 || bones && (1..=LAST_BONE).contains(&v.normal[3]))
             && v.normal[..3]
                 .iter()
                 .map(|a| (*a as i32).pow(2))
@@ -128,25 +133,36 @@ pub fn parse(bytes: &[u8], budget: usize) -> Result<Hull, String> {
     })
 }
 
-/// Slot of [`super::meshes`] that an entry replaces, and its distance.
-pub fn slot(name: &str) -> Option<(usize, u8)> {
+/// Slot of [`super::meshes`] that an entry replaces, and the triangles it may spend.
+pub fn slot(name: &str) -> Option<(usize, usize)> {
+    match name {
+        "crew/company.mesh" => return Some((super::COMPANY, CREW_BUDGETS[0])),
+        "crew/watch.mesh" => return Some((super::WATCH, CREW_BUDGETS[1])),
+        "crew/enemy-watch.mesh" => return Some((super::ENEMY_WATCH, CREW_BUDGETS[1])),
+        _ => {}
+    }
     let lod = |rest: &str| {
         let rest = rest.strip_suffix(".mesh")?;
         let lod: u8 = rest.parse().ok()?;
         (lod < 4 && rest.len() == 1).then_some(lod)
     };
     if name == "ship/flagship.mesh" {
-        return Some((super::FLAGSHIP, 0));
+        return Some((super::FLAGSHIP, BUDGETS[0]));
     }
     if let Some(rest) = name.strip_prefix("ship/friend-") {
         let lod = lod(rest)?;
-        return Some((lod as usize, lod));
+        return Some((lod as usize, BUDGETS[lod as usize]));
     }
     let lod = lod(name.strip_prefix("ship/enemy-")?)?;
-    Some((4 + lod as usize, lod))
+    Some((4 + lod as usize, BUDGETS[lod as usize]))
 }
 
-/// The ships found in a pak by slot, and the reasons for any refused.
+/// Whether a slot holds crew, whose meshes carry bones.
+pub fn is_crew(model: usize) -> bool {
+    (super::COMPANY..=super::ENEMY_WATCH).contains(&model)
+}
+
+/// The ships and crew found in a pak by slot, and the reasons for any refused.
 pub type Unpacked = (Vec<(usize, Hull)>, Vec<String>);
 
 /// Every ship of the pak that this game knows a place for, with the reason for any refused.
@@ -154,12 +170,12 @@ pub fn unpack(bytes: &[u8]) -> Result<Unpacked, String> {
     let pak = pak::Pak::parse(bytes)?;
     let (mut found, mut refused) = (Vec::new(), Vec::new());
     for entry in pak.entries() {
-        let Some((model, lod)) = slot(&entry.name) else {
+        let Some((model, budget)) = slot(&entry.name) else {
             continue;
         };
         match pak
             .read(entry)
-            .and_then(|bytes| parse(&bytes, BUDGETS[lod as usize]))
+            .and_then(|bytes| parse(&bytes, budget, is_crew(model)))
         {
             Ok(hull) => found.push((model, hull)),
             Err(e) => refused.push(format!("{}: {e}", entry.name)),
@@ -187,6 +203,14 @@ pub fn finish(hull: &Hull, enemy: bool, lod: u8) -> Mesh {
     if let Some(hoist) = hull.hoist {
         join(&mut mesh, ship::streamer(enemy, lod, hoist));
     }
+    mesh
+}
+
+/// The four at the flagship's wheel: bodies from the pak, with the game's wheel, linstocks and
+/// lanterns on the same bones.
+pub fn company(bodies: &Hull) -> Mesh {
+    let mut mesh = bodies.mesh.clone();
+    join(&mut mesh, ship::crew::fittings());
     mesh
 }
 
@@ -246,7 +270,7 @@ mod tests {
     #[test]
     fn what_is_encoded_is_read_back() {
         let a = hull();
-        let b = parse(&encode(&a), 2_000).unwrap();
+        let b = parse(&encode(&a), 2_000, false).unwrap();
         assert_eq!(b.mesh.indices, a.mesh.indices);
         assert_eq!(
             bytemuck::cast_slice::<_, u8>(&b.mesh.vertices),
@@ -263,40 +287,55 @@ mod tests {
             eye: None,
             ..hull()
         };
-        let c = parse(&encode(&bare), 2_000).unwrap();
+        let c = parse(&encode(&bare), 2_000, false).unwrap();
         assert!(c.lanterns.is_none() && c.crew.is_none() && c.hoist.is_none() && c.eye.is_none());
     }
 
     #[test]
     fn damage_and_excess_are_refused() {
         let good = encode(&hull());
-        assert!(parse(&good, 100).unwrap_err().contains("budget"));
-        assert!(parse(&good[..good.len() - 1], 2_000).is_err());
-        assert!(parse(b"YOIBIMSH", 2_000).is_err());
+        assert!(parse(&good, 100, false).unwrap_err().contains("budget"));
+        assert!(parse(&good[..good.len() - 1], 2_000, false).is_err());
+        assert!(parse(b"YOIBIMSH", 2_000, false).is_err());
         let mut bad = good.clone();
         bad[8] = 1;
-        assert!(parse(&bad, 2_000).unwrap_err().contains("version"));
+        assert!(parse(&bad, 2_000, false).unwrap_err().contains("version"));
         let mut bad = good.clone();
         bad[HEADER + 19] = 18;
-        assert!(parse(&bad, 2_000).is_err(), "surface past the last");
+        assert!(parse(&bad, 2_000, false).is_err(), "surface past the last");
         let mut bad = good.clone();
         let last = bad.len() - 4;
         bad[last..].copy_from_slice(&u32::MAX.to_le_bytes());
-        assert!(parse(&bad, 2_000).is_err(), "index past the vertices");
+        assert!(
+            parse(&bad, 2_000, false).is_err(),
+            "index past the vertices"
+        );
         let mut bad = good;
         bad[HEADER..HEADER + 4].copy_from_slice(&f32::NAN.to_le_bytes());
-        assert!(parse(&bad, 2_000).is_err(), "position not finite");
+        assert!(parse(&bad, 2_000, false).is_err(), "position not finite");
+        let mut boned = encode(&hull());
+        boned[HEADER + 15] = 5;
+        assert!(parse(&boned, 2_000, false).is_err(), "bones on a ship");
+        assert!(parse(&boned, 2_000, true).is_ok(), "bones on the crew");
+        boned[HEADER + 15] = 29;
+        assert!(parse(&boned, 2_000, true).is_err(), "the wheel's bone");
     }
 
     #[test]
     fn entries_find_their_models() {
         assert_eq!(
             slot("ship/flagship.mesh"),
-            Some((super::super::FLAGSHIP, 0))
+            Some((super::super::FLAGSHIP, BUDGETS[0]))
         );
-        assert_eq!(slot("ship/friend-0.mesh"), Some((0, 0)));
-        assert_eq!(slot("ship/friend-3.mesh"), Some((3, 3)));
-        assert_eq!(slot("ship/enemy-2.mesh"), Some((6, 2)));
+        assert_eq!(slot("ship/friend-0.mesh"), Some((0, BUDGETS[0])));
+        assert_eq!(slot("ship/friend-3.mesh"), Some((3, BUDGETS[3])));
+        assert_eq!(slot("ship/enemy-2.mesh"), Some((6, BUDGETS[2])));
+        assert_eq!(
+            slot("crew/company.mesh"),
+            Some((super::super::COMPANY, CREW_BUDGETS[0]))
+        );
+        assert!(is_crew(slot("crew/enemy-watch.mesh").unwrap().0));
+        assert!(!is_crew(slot("ship/enemy-0.mesh").unwrap().0));
         for name in [
             "ship/enemy-4.mesh",
             "ship/friend-12.mesh",
@@ -324,6 +363,10 @@ mod tests {
         assert!(refused.is_empty(), "{refused:?}");
         let mut slots: Vec<usize> = found.iter().map(|(i, _)| *i).collect();
         slots.sort();
-        assert_eq!(slots, [1, 2, 3, 4, 5, 6, 7, super::super::FLAGSHIP]);
+        use super::super::{COMPANY, ENEMY_WATCH, FLAGSHIP, WATCH};
+        assert_eq!(
+            slots,
+            [1, 2, 3, 4, 5, 6, 7, FLAGSHIP, COMPANY, WATCH, ENEMY_WATCH]
+        );
     }
 }
