@@ -13,17 +13,27 @@ mod kit;
 mod lighthouse;
 #[cfg(test)]
 mod preview;
+pub mod stock;
 mod surface;
 mod village;
 
 use crate::Mesh;
 use glam::{Affine3A, Vec3};
 use kit::Kit;
+use std::sync::Arc;
+pub use stock::{Model, Piece, Stock};
 
 /// Island `index` of `chart::ISLANDS`; `lod` 0 near, 1 middle distance, 2 far.
 pub fn island(index: usize, lod: u8) -> Mesh {
+    island_with(index, lod, None)
+}
+
+/// The same island with some props taken from `stock` (see [`stock`]). The terrain, and with it
+/// the coastline, beaches and every collision and lantern position, is the same either way.
+pub fn island_with(index: usize, lod: u8, stock: Option<&Arc<Stock>>) -> Mesh {
     let mut plan = islands::plan(index);
     let mut kit = Kit::new(lod.min(2), plan.frame());
+    kit.stock = stock.filter(|s| !s.is_empty()).cloned();
     let cell = plan.f.radius * kit.pick(0.0185, 0.03, 0.038);
     let budget = kit.pick(plan.budget, 2300, 360);
     // Ledges and joints are finer than a far triangle and only confuse its silhouette.
@@ -34,6 +44,21 @@ pub fn island(index: usize, lod: u8) -> Mesh {
     plan.f.relief = 1.0;
     islands::dress(&mut kit, &plan);
     kit.mesh
+}
+
+/// Triangles island `index` may spend at `lod`, procedural or stocked.
+pub fn budget(index: usize, lod: u8) -> usize {
+    let most = match index {
+        0 => [48_000, 8_000, 1_000],
+        _ => [28_000, 6_000, 800],
+    };
+    most[lod.min(2) as usize]
+}
+
+/// Triangles an island dressed from a stock may spend: 8 % over [`budget`], for bought trees
+/// that are a little heavier than the procedural ones they replace.
+pub fn stocked_budget(index: usize, lod: u8) -> usize {
+    budget(index, lod) * 27 / 25
 }
 
 /// Centre of the harbour light's lens, relative to island 0.
@@ -161,8 +186,9 @@ mod tests {
                 );
             }
             let most = match i {
-                0 => [48_000, 8_000, 1_000],
                 22 => [22_000, 3_000, 500],
+                // Written out, so a raised budget fails here rather than moving with it.
+                0 => [48_000, 8_000, 1_000],
                 _ => [28_000, 6_000, 800],
             };
             let least = if i == 22 { 250 } else { 300 };
@@ -259,6 +285,91 @@ mod tests {
                 .fold(0.0, f32::max);
             assert!(ground > 2.0, "lod {lod}: sill at {ground}");
         }
+    }
+
+    /// A stand-in for bought models: a spire of one surface, as tall as it is wide.
+    fn spire(mat: u8, tall: f32) -> Mesh {
+        let mut k = Kit::new(0, Affine3A::IDENTITY);
+        let p = kit::paint(mat, 120, 110, 90, 0.0);
+        k.poly(
+            &[
+                vec3(-0.5, 0.0, -0.5),
+                vec3(0.5, 0.0, -0.5),
+                vec3(0.0, tall, 0.0),
+            ],
+            Vec3::NEG_Z,
+            p,
+        );
+        k.poly(
+            &[
+                vec3(0.5, 0.0, -0.5),
+                vec3(0.0, 0.0, 0.5),
+                vec3(0.0, tall, 0.0),
+            ],
+            Vec3::X,
+            p,
+        );
+        k.poly(
+            &[
+                vec3(0.0, 0.0, 0.5),
+                vec3(-0.5, 0.0, -0.5),
+                vec3(0.0, tall, 0.0),
+            ],
+            Vec3::NEG_X,
+            p,
+        );
+        k.mesh
+    }
+    fn stock() -> Arc<Stock> {
+        let mut s = Stock::default();
+        for piece in Piece::ALL {
+            let (mat, tall) = match piece {
+                Piece::Palm | Piece::Broad | Piece::Bush => (crate::LEAF, 2.0),
+                Piece::Rock => (crate::STONE, 0.8),
+                _ => (crate::WOOD, 1.0),
+            };
+            // The far rock is left out: that distance keeps the procedural boulder.
+            let far = (piece != Piece::Rock).then(|| spire(mat, tall));
+            s.add(
+                piece,
+                Model::new([Some(spire(mat, tall)), Some(spire(mat, tall)), far]).unwrap(),
+            );
+        }
+        Arc::new(s)
+    }
+
+    #[test]
+    fn stocked_islands_keep_their_shore_and_budget() {
+        let stock = stock();
+        for i in [0, 4, 9] {
+            for lod in 0..3 {
+                let m = island_with(i, lod, Some(&stock));
+                m.validate();
+                assert!(m.indices.len() / 3 <= stocked_budget(i, lod), "{i}/{lod}");
+                for t in triangles(&m) {
+                    assert!(t[0].rgba[3] == t[1].rgba[3] && t[0].rgba[3] == t[2].rgba[3]);
+                }
+                let isle = ISLANDS[i];
+                for v in &m.vertices {
+                    let (p, r) = (at(v), Vec2::new(v.pos[0], v.pos[2]).length());
+                    let reach = if p.y < -1.2 { 1.17 } else { 1.04 };
+                    assert!(r < isle.radius * reach + 0.5, "{i}/{lod}: {p} at {r}");
+                }
+                // Only the dressing changes: the same terrain and landmarks come first.
+                let bare = &fleet()[i][lod as usize];
+                assert_ne!(
+                    m.indices.len(),
+                    bare.indices.len(),
+                    "{i}/{lod}: nothing was stocked"
+                );
+            }
+        }
+        let a = island_with(4, 1, Some(&stock));
+        let b = island_with(4, 1, Some(&stock));
+        assert_eq!(a.indices, b.indices);
+        // An empty stock builds the procedural island.
+        let none = island_with(4, 1, Some(&Arc::new(Stock::default())));
+        assert_eq!(none.indices, fleet()[4][1].indices);
     }
 
     #[test]

@@ -54,9 +54,21 @@ pak があっても、帆、霧笛、灯の回収・帰港・修理・合図、�
 
 `assets/yoibi.pak` を同梱した配布物では、旗艦、味方、敵の船体・帆・艤装と乗組員の体に [POLYGON - Pirate Pack](https://assetstore.unity.com/packages/3d/environments/historic/polygon-pirates-pack-92579)（Synty Studios）のモデルを加工（ゲームの頂点形式への変換、テクスチャーの色の焼き込み、縮尺と姿勢の調整、服の色の塗り替え、遠景用の簡略化、後檣の取り外し）して使っています。[Unity Asset Store EULA](https://unity.com/legal/as-terms) に基づき、本作の一部としてのみ使えます。素材ファイル単体としての再配布はできません。pak から取り出して再利用しないでください。pak を含まない配布物とソースリポジトリには含まれません。帆の配色と紋、舵輪、乗組員の持つ火縄とランタン、船尾の灯、吹き流しは pak があってもゲームのメッシュ生成処理とシェーダーによるものです。
 
+## 島の小物、空、効果の絵（yoibi.pak を同梱した配布物のみ）
+
+`assets/yoibi.pak` を同梱した配布物では、次の Unity Asset Store の購入素材も加工して使っています。条件は上の節と同じで、本作の一部としてのみ使え、素材ファイル単体としての再配布はできません。pak を含まない配布物とソースリポジトリには含まれません。
+
+| 素材 | 提供者 | 使いどころと加工 |
+| --- | --- | --- |
+| POLYGON - Pirate Pack | Synty Studios | 島の椰子・広葉樹・茂み・岩・樽・木箱・起重機・小舟（ゲームの頂点形式への変換、テクスチャーの色の焼き込み、葉の色の塗り替え、簡略化） |
+| Cartoon & Stylized HDRI sky Pack 01 | LineKotsi | 夕暮れ・夜明け・嵐の空（上半分の切り出し、縮小、方位の調整） |
+| Fatty Skybox - Cirrus | Fatty War | 夜の空（同上） |
+| 300 Effects | Soluna Software | 砲煙・爆炎・砲口の閃光（コマの抜き出しと縮小） |
+| Water splashes sprite effects | bestgamekits | 着水のしぶき（コマの抜き出しと縮小。色はゲームで海に寄せます） |
+
 ## 絵と映像
 
-島、灯台、漂灯、海と空、および pak を含まない配布物の船体、艤装、乗員はゲームのメッシュ生成処理とシェーダーによるものです。酒場と歌集の挿絵 3 点には [Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) を使いました。歌集の海の映像はゲームの 3D レンダラーで撮影しました。挿絵と映像には Unity Asset Store の素材を含みません。
+島の地形、灯台、漂灯、家・鳥居・塔・松・桟橋などの港の建物、海、空の太陽・月・星と地平線、および pak を含まない配布物の船体、艤装、乗員、島の小物、空、効果の粒はゲームのメッシュ生成処理とシェーダーによるものです。酒場と歌集の挿絵 3 点には [Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) を使いました。歌集の海の映像はゲームの 3D レンダラーで撮影しました。挿絵と映像には Unity Asset Store の素材を含みません。
 
 ## 書体とソフトウェア
 

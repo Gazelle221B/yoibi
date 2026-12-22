@@ -47,7 +47,7 @@ Remove-Item Env:YOIBI_EXTRA_PAK
 
 Windows 版は起動時に `YOIBI_EXTRA_PAK`、実行ファイルの横の `assets/yoibi.pak`、起動フォルダーの `assets/yoibi.pak` の順に探します。開発中は環境変数を指したまま `cargo run --release` で試せます。ブラウザー版は、pak を同梱したビルドだけがページに `<meta name="yoibi-extra">` を書き込み、それがあるときだけ `assets/yoibi.pak` を取得します（船は起動時、音は音を開くとき）（pak 無しのビルドは取得しようとせず、404 も出しません）。取得に失敗しても何もしません。読み込めると、ゲーム内の音の状態表示に「追加音 N」が出て、コンソールに `Extra ships: N models from yoibi.pak` と書き出します。
 
-pak の形式は [crates/pak](../crates/pak/src/lib.rs) にあります。名前つきの項目を並べた入れ物で、ヘッダー以外を鍵ストリームの XOR で覆っています（暗号ではなく、中のファイルがそのまま見えないようにするだけです）。今は `sfx/<組>-<01..08>.ogg`、`bed/<名前>.ogg`、`ship/<船>.mesh`、`crew/<組>.mesh` を読み、それ以外の項目（将来の `tex/*.png` など）は無視します。録音と合成音の音量の差は、pak を指して `cargo test --release --lib levels_with_the_pak -- --ignored --nocapture` で確かめられます。
+pak の形式は [crates/pak](../crates/pak/src/lib.rs) にあります。名前つきの項目を並べた入れ物で、ヘッダー以外を鍵ストリームの XOR で覆っています（暗号ではなく、中のファイルがそのまま見えないようにするだけです）。今は `sfx/<組>-<01..08>.ogg`、`bed/<名前>.ogg`、`ship/<船>.mesh`、`crew/<組>.mesh`、`prop/<小物>-<1..8>-<0..2>.mesh`、`sky/panorama.png`、`fx/sprites.png` を読み、それ以外の項目は無視します。録音と合成音の音量の差は、pak を指して `cargo test --release --lib levels_with_the_pak -- --ignored --nocapture` で確かめられます。
 
 ### 船と乗組員のモデル（ship/*.mesh、crew/*.mesh）
 
@@ -70,7 +70,21 @@ pak の形式は [crates/pak](../crates/pak/src/lib.rs) にあります。名前
 
 `crew/company.mesh` は旗艦の舵を囲む四人、`crew/watch.mesh` と `crew/enemy-watch.mesh` は味方と敵の遠景の四人です。頂点は手続き生成の乗組員と同じ座標と骨の番号（normal.w の 1〜28。1 + 席×7 に体・頭・左右の腕・左右の脚を足したもの）を持ち、ゲームの既存の骨の動きでそのまま動きます。舵輪と、砲手の火縄・灯持ちのランタン・舵取りの腰の灯はゲームが足します。三角形の上限は 16000 と 2000 で、骨の番号は乗組員の項目にだけ許します。艦隊の展示は各モデルの実際の三角形数から隻数を決めるため、モデルが重くても三角形の予算（190 万）を超えません。
 
-手元の pak がすべての船を予算内で持つかは、pak を指して `cargo test --lib private_pak -- --ignored` で確かめられます。スクリーンショットは `yoibi --scene orbit,battle --capture shots/{scene}.png` で撮り、`--procedural` を付けると pak を使わずに撮れます。`--friends N` で味方を N 隻並べます。
+### 島の小物（prop/*.mesh）
+
+`prop/<小物>-<種類>-<LOD>.mesh` は島に置く木・岩・樽・木箱・起重機・小舟で、小物は `palm`（椰子）、`broad`（広葉樹）、`bush`（茂み）、`rock`、`barrel`、`crate`、`crane`、`skiff`、種類は 1〜8、LOD は島の LOD 0〜2 です。形式は船と同じ `YOIBIMSH` で、原点は足もとの中心、上が +Y です。島を作るとき、手続き生成の小物を置いていた場所に、その場所から決まる種類を同じ高さ・広がり・長さに縮めて置きます（[crates/atelier/src/coast/stock.rs](../crates/atelier/src/coast/stock.rs)）。地形・海岸線・当たり判定・港と灯の位置は変わりません。色は島の塗りに寄せて焼き直し、葉（材質 9）だけが風に揺れます。
+
+一体の三角形の上限は LOD 0〜2 で、木 900 / 220 / 48、茂み 260 / 80 / 24、岩 240 / 60 / 16、樽と木箱 160 / 40 / 12、起重機と小舟 1400 / 300 / 60 です。葉の材質を木と茂み以外に使うもの、一つの三角形の頂点で材質が混ざるものも拒みます。小物を置いた島は、手続き生成の島の予算（島 0 が 48000 / 8000 / 1000、ほかが 28000 / 6000 / 800）の 8% 増しまでに収まるときだけ使い、超えればその島のその LOD は手続き生成のままです。手続き生成のままのものは、地形と浜、灯台、漂灯の天球儀、鳥居・家・塔・石灯籠・灯籠柱、松と紅葉、草、桟橋、柱状節理と目印の地形です。
+
+### 空と効果の絵（sky/panorama.png、fx/sprites.png）
+
+`sky/panorama.png` は 2048×2048 の RGB か RGBA の PNG で、上から夕暮れ・夜・夜明け・嵐の 4 枚（各 2048×512、方位 360°×仰角 0〜90°、上が天頂）を縦に並べたものです。どれも太陽（夜は地平線の明るみ）の方位を横の真ん中に置きます。ゲームは太陽の方位に合わせて貼り、夜・朝・嵐の値で 4 枚を混ぜ、手続き生成の水平線の明るさに合わせます。地平線の近くは手続き生成の空のまま残して霧と海につなぎ、太陽・月・星は絵の上に描きます。水平線の色味だけ、絵の地平の帯の平均色へ寄せます。
+
+`fx/sprites.png` は 2048×1024 の RGBA の PNG で、256 px 四方の升目が 8 列 × 4 行並びます。行は上から煙・水しぶき・爆炎・閃光で、左から右へ時間が進みます。発砲・被弾・撃沈・着水のたびに、手続き生成の火の粉と煙に加えて、この絵の粒を数個出します。
+
+どちらも大きさが違う絵、読めない絵は拒み、手続き生成の空と粒のままです（[src/world/plates.rs](../src/world/plates.rs)）。pak が無いとき、シェーダーには 1×1 の透明な絵を結びます。
+
+手元の pak がすべての船を予算内で持つか、すべての島に小物を置けるかは、pak を指して `cargo test --lib private_pak -- --ignored` で確かめられます。スクリーンショットは `yoibi --scene orbit,battle --capture shots/{scene}.png` で撮り、`--procedural` を付けると pak を使わずに撮れます。`--friends N` で味方を N 隻並べます。
 
 ## GitHub Pages
 

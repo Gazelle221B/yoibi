@@ -19,6 +19,7 @@ pub(super) fn puffs(
     lamps: [Vec4; 4],
     ship: Mat4,
     lanterns: &[Vec3; 4],
+    sprites: bool,
 ) {
     // Glows sit just outboard of each cargo lantern's centre.
     let lantern = |i: usize| ship.transform_point3(lanterns[i] + Vec3::Z * 0.17);
@@ -31,7 +32,12 @@ pub(super) fn puffs(
         }
         // A muzzle flash or lantern can pass directly through the lens.
         // Fade the nearby billboards before they cover the whole screen.
-        if v.p.w == 0. || v.p.w == 5. {
+        if v.p.w == 7. {
+            // A billow of the pak thins out well before the lens, so a broadside stays readable.
+            let fair =
+                ((cam.eye.distance(v.p.truncate()) - v.size.y) / (3. * v.size.y)).clamp(0., 1.);
+            v.tint *= fair;
+        } else if v.p.w == 0. || v.p.w == 5. {
             let extent = v.size.y.min(8.);
             let fair = ((cam.eye.distance(v.p.truncate()) - 0.46 * extent) / extent.max(0.4))
                 .clamp(0., 1.);
@@ -300,6 +306,9 @@ pub(super) fn puffs(
             add(glow(v, c * f * 1.9, 8. + a * 8.));
             add(flare(v, c * 3.6 * f, 4.2));
         }
+        if sprites && !magic {
+            flipbooks(&mut add, e, a, axis, cannon, crash, splash, cam.night);
+        }
         let count = if crash || magic {
             176
         } else if cannon {
@@ -385,6 +394,97 @@ pub(super) fn puffs(
             0.29 + rand(id + 4) * 0.23,
             tilt,
             0.,
+        ));
+    }
+}
+
+/// The pak's flipbooks over a cannon shot, a hit, a wreck or a splash: a muzzle flash and drifting
+/// billows, a blast, or a spout of water. The procedural sparks and puffs still fly around them.
+#[allow(clippy::too_many_arguments)]
+fn flipbooks(
+    add: &mut impl FnMut(Puff),
+    e: &chart::Event,
+    a: f32,
+    axis: Vec3,
+    cannon: bool,
+    crash: bool,
+    splash: bool,
+    night: f32,
+) {
+    let v = Vec3::from_array(e.p);
+    let seed = e.seq.wrapping_mul(97) % 51200;
+    let light = 1. - 0.62 * night;
+    if splash {
+        for j in 0..2u32 {
+            let r = rand(seed + j + 700);
+            let life = 1.0 + 0.3 * r;
+            let u = a / life - 0.12 * j as f32;
+            if !(0.0..1.).contains(&u) {
+                continue;
+            }
+            let size = (2.2 + 1.3 * r) * if j == 0 { 1. } else { 0.7 };
+            let side = Vec3::new(r - 0.5, 0., rand(seed + j + 710) - 0.5) * 1.4;
+            add(sprite(
+                v + side + Vec3::Y * (size * 0.86),
+                8,
+                Vec4::new(0.72 * light, 0.88 * light, 1.0 * light, 0.92),
+                size,
+                size,
+                0.,
+                u,
+            ));
+        }
+        return;
+    }
+    let gold = Vec3::new(3.35, 1.31, 0.35);
+    if cannon && a < 0.2 {
+        let u = a / 0.2;
+        add(sprite(
+            v + axis * 0.9,
+            10,
+            (gold * 0.6 * (1. - u * u)).extend(0.),
+            1.8,
+            1.8,
+            rand(seed + 720) * std::f32::consts::TAU,
+            u,
+        ));
+    }
+    if !cannon && a < 0.9 {
+        let size = if crash { 5.5 } else { 2.4 };
+        add(sprite(
+            v + Vec3::Y * (size * 0.3),
+            9,
+            Vec4::new(0.9, 0.62, 0.42, 0.25),
+            size,
+            size,
+            rand(seed + 730) * std::f32::consts::TAU,
+            a / 0.9,
+        ));
+    }
+    let billows = if crash { 6 } else { 3 };
+    for j in 0..billows {
+        let r = rand(seed + j + 740);
+        let life = 1.9 + 0.7 * r;
+        let u = a / life - 0.05 * j as f32;
+        if !(0.0..1.).contains(&u) {
+            continue;
+        }
+        let k = j as f32;
+        let drift = if cannon {
+            axis * (1.3 + 1.9 * k + 2.6 * u)
+        } else {
+            Vec3::new(r - 0.5, 0., rand(seed + j + 750) - 0.5) * (2. + 3. * u)
+        };
+        let size = (1.25 + 0.35 * k) * (1. + 1.1 * u.sqrt()) * if crash { 1.8 } else { 1. };
+        let fade = 1. - u * u;
+        add(sprite(
+            v + drift + Vec3::Y * (0.5 + 0.35 * k + 2.6 * u),
+            7,
+            Vec4::new(0.2 * light, 0.193 * light, 0.186 * light, 0.42) * fade * 0.62,
+            size,
+            size,
+            r * std::f32::consts::TAU,
+            u,
         ));
     }
 }

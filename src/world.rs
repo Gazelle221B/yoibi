@@ -11,6 +11,8 @@ use std::sync::mpsc;
 mod effects;
 mod flotilla;
 pub mod hulls;
+pub mod plates;
+pub mod props;
 use effects::puffs;
 use flotilla::{Armada, flotilla};
 
@@ -39,6 +41,7 @@ pub struct Globals {
     sand: [Vec4; 22],
     trail: [Vec4; 16],
     ports: [Vec4; 4],
+    skies: [Vec4; 4],
 }
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -64,7 +67,8 @@ pub struct Other {
     pub tag: u32,
     pub hp: f32,
 }
-pub const LAMP: usize = 8 + 22 * 3;
+const ISLES: usize = chart::ISLANDS.len();
+pub const LAMP: usize = 8 + ISLES * 3;
 const FLAGSHIP: usize = LAMP + 3;
 const COMPANY: usize = FLAGSHIP + 1;
 const WATCH: usize = COMPANY + 1;
@@ -79,6 +83,12 @@ pub struct Meshes {
     pub fit: Fit,
     /// Models that came from the pak, and the reasons for any entry it refused.
     pub bought: Vec<usize>,
+    /// Island props of the pak by piece, and the island models (of 22 × 3) that use them.
+    pub props: [usize; 8],
+    pub stocked: usize,
+    /// The painted sky and the effect sprites of the pak, see [`plates`].
+    pub sky: Option<plates::Plate>,
+    pub sprites: Option<plates::Plate>,
     pub refused: Vec<String>,
 }
 /// Centres of the procedural stern's cargo lanterns.
@@ -100,6 +110,10 @@ pub struct Fit {
     pub costs: [usize; 8],
     /// Eye of the broadside view on the flagship, if not the procedural one.
     pub gunner: Option<Vec3>,
+    /// The horizon of each painted sky, w 1 where there is one, or all zero.
+    pub skies: [Vec4; 4],
+    /// Whether the particles draw the sprites of the pak.
+    pub sprites: bool,
 }
 impl Default for Fit {
     fn default() -> Self {
@@ -110,6 +124,8 @@ impl Default for Fit {
             lanterns: LANTERNS,
             costs: [0; 8],
             gunner: None,
+            skies: [Vec4::ZERO; 4],
+            sprites: false,
         }
     }
 }
@@ -131,6 +147,20 @@ impl Meshes {
         if !self.bought.is_empty() {
             println!("Extra ships: {} models from yoibi.pak", self.bought.len());
         }
+        let props: usize = self.props.iter().sum();
+        if props > 0 {
+            println!(
+                "Extra props: {props} models from yoibi.pak on {} of {} island models",
+                self.stocked,
+                ISLES * 3
+            );
+        }
+        if self.sky.is_some() {
+            println!("Extra sky: {} from yoibi.pak", plates::SKY);
+        }
+        if self.sprites.is_some() {
+            println!("Extra effects: {} from yoibi.pak", plates::SPRITES);
+        }
         for reason in &self.refused {
             println!("Extra ships: {reason}");
         }
@@ -138,10 +168,19 @@ impl Meshes {
 }
 /// Every model, with those of the optional pak in place of the procedural ones it replaces.
 pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
-    let (found, refused) = match pak.map(hulls::unpack) {
+    let (found, mut refused) = match pak.map(hulls::unpack) {
         None => (Vec::new(), Vec::new()),
         Some(Ok(found)) => found,
         Some(Err(e)) => (Vec::new(), vec![e]),
+    };
+    let pictures = pak.map(plates::unpack).unwrap_or_default();
+    refused.extend(pictures.refused);
+    let stock = match pak.map(props::unpack) {
+        Some(Ok((stock, mut why))) => {
+            refused.append(&mut why);
+            stock
+        }
+        _ => None,
     };
     let mut bought: [Option<&hulls::Hull>; MODELS] = [None; MODELS];
     for (model, hull) in &found {
@@ -151,7 +190,14 @@ pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
     if bought[0].is_none() {
         bought[0] = bought[FLAGSHIP];
     }
-    let mut fit = Fit::default();
+    let mut fit = Fit {
+        skies: pictures
+            .sky
+            .as_ref()
+            .map_or([Vec4::ZERO; 4], plates::horizons),
+        sprites: pictures.sprites.is_some(),
+        ..Fit::default()
+    };
     if let Some(hull) = bought[FLAGSHIP] {
         fit.crew = hulls::crew(hull.crew);
         fit.lanterns = hull.lanterns.unwrap_or(LANTERNS);
@@ -165,9 +211,32 @@ pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
     }
     // Always called from a native thread or a Rayon worker. Never join
     // workers from a browser frame callback.
-    let pieces: Vec<Mesh> = (0..MODELS)
+    // Islands dressed from the stock, where one keeps to its budget.
+    let dressed: Vec<Option<Mesh>> = (0..ISLES * 3)
         .into_par_iter()
-        .map(|i| match i {
+        .map(|j| {
+            let (isle, lod) = (j / 3, (j % 3) as u8);
+            let m = coast::island_with(isle, lod, Some(stock.as_ref()?));
+            (m.indices.len() / 3 <= coast::stocked_budget(isle, lod)).then_some(m)
+        })
+        .collect();
+    let stocked = dressed.iter().flatten().count();
+    let mut dressed = dressed.into_iter();
+    let pieces: Vec<Mesh> = (0..MODELS)
+        .map(|i| {
+            (
+                i,
+                if (8..LAMP).contains(&i) {
+                    dressed.next().flatten()
+                } else {
+                    None
+                },
+            )
+        })
+        .collect::<Vec<_>>()
+        .into_par_iter()
+        .map(|(i, island)| match i {
+            _ if island.is_some() => island.unwrap(),
             COMPANY if bought[i].is_some() => hulls::company(bought[i].unwrap()),
             WATCH | ENEMY_WATCH if bought[i].is_some() => bought[i].unwrap().mesh.clone(),
             _ if bought[i].is_some() => {
@@ -211,6 +280,10 @@ pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
         spans,
         fit,
         bought: (0..MODELS).filter(|&i| bought[i].is_some()).collect(),
+        props: stock.as_ref().map_or([0; 8], |s| s.counts()),
+        stocked,
+        sky: pictures.sky,
+        sprites: pictures.sprites,
         refused,
     }
 }
@@ -622,6 +695,7 @@ impl Stage {
             lamps,
             ship_pose,
             &self.fit.lanterns,
+            self.fit.sprites,
         );
         self.stats.instances = self.items.len() as u32;
         self.stats.particles = self.sparks.len() as u32;
@@ -676,6 +750,7 @@ impl Stage {
             sand,
             trail: self.trail.points(f),
             ports,
+            skies: self.fit.skies,
         }
     }
 }
