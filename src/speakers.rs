@@ -11,6 +11,8 @@ mod desk;
 #[cfg(windows)]
 mod device;
 #[cfg_attr(not(any(windows, target_arch = "wasm32")), allow(dead_code))]
+mod extra;
+#[cfg_attr(not(any(windows, target_arch = "wasm32")), allow(dead_code))]
 mod feeder;
 #[cfg(not(any(windows, target_arch = "wasm32")))]
 mod mute;
@@ -29,6 +31,10 @@ use web::Outlet;
 
 /// A recording that has arrived, or the reason why it will not.
 type Delivery = (u8, Result<sound::Clip, String>);
+/// The recordings of the optional pak, or the reason why there are none.
+type Extras = Result<Vec<(sound::Stock, sound::Clip)>, String>;
+/// Number under which the pak travels the way the recordings do.
+pub const EXTRA: u8 = u8::MAX;
 
 /// What the game can ask for. Arguments follow the method of [`sound::Mixer`] of the same purpose,
 /// with a number from [`crate::songs::FILES`] in place of each clip: the songs of
@@ -42,6 +48,15 @@ pub enum Sound {
         danger: f32,
         cargo: u8,
     },
+    /// Where the ship is, each 0..1. Only the recordings of the pak follow it.
+    Place {
+        coast: f32,
+        harbour: f32,
+        night: f32,
+        tavern: f32,
+    },
+    /// A recording of the pak for the mixer to keep. Only the desk sends these.
+    Stock(sound::Stock),
     /// Master and music, 0..1.
     Volume(f32, f32),
     /// Cue, pan, gain.
@@ -91,6 +106,9 @@ impl Speakers {
         }
         while let Some((id, clip)) = self.outlet.arrival() {
             self.desk.receive(id, clip);
+        }
+        while let Some(extras) = self.outlet.extras() {
+            self.desk.stocked(extras);
         }
         self.desk.pump(self.outlet.now(), commands);
         while let Some(errand) = self.desk.errand() {

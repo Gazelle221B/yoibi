@@ -16,6 +16,22 @@ const BRONZE: [(f32, f32, f32); 7] = [
     (2.74, 0.12, 0.8),
 ];
 
+/// How far the music and sea step back for each cue, as [`Effects::fire`] says. A cue that is
+/// played from a recording alone still makes the same room.
+pub fn weight(cue: Cue) -> f32 {
+    match cue {
+        Cue::Sail | Cue::Splash | Cue::Repair | Cue::Ui => 0.0,
+        Cue::Cannon => 0.5,
+        Cue::EnemyCannon => 0.25,
+        Cue::HullHit => 0.35,
+        Cue::EnemyHit | Cue::Signal => 0.12,
+        Cue::Sink => 0.45,
+        Cue::Collect | Cue::Bell => 0.1,
+        Cue::Bank => 0.3,
+        Cue::Thunder => 0.4,
+    }
+}
+
 pub struct Effects {
     bank: Bank,
     plucks: Plucks,
@@ -596,6 +612,40 @@ impl Effects {
                 );
                 0.0
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_cue_makes_the_room_its_weight_says() {
+        use Cue::*;
+        let mut effects = Effects::new(48_000.0);
+        let tones = [220.0, 277.0, 330.0, 440.0];
+        for cue in [
+            Sail,
+            Cannon,
+            EnemyCannon,
+            Splash,
+            HullHit,
+            EnemyHit,
+            Sink,
+            Collect,
+            Bank,
+            Repair,
+            Bell,
+            Signal,
+            Thunder,
+            Ui,
+        ] {
+            assert_eq!(
+                effects.fire(cue, 0.0, 1.0, tones, 0.5),
+                weight(cue),
+                "{cue:?}"
+            );
         }
     }
 }

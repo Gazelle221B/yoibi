@@ -54,7 +54,19 @@ impl Tape {
 
     /// Writes one block from position `at` in frames and moves it on. A mono clip is centred at
     /// equal power, so it measures as loud as it does alone.
-    fn read(&self, clip: &Clip, at: &mut f64, out: &mut Bus) {
+    pub(crate) fn read(&self, clip: &Clip, at: &mut f64, out: &mut Bus) {
+        self.read_with(clip, at, out, gather);
+    }
+
+    /// The same for a clip whose end runs straight into its start, forever. `at` stays inside it.
+    pub(crate) fn read_loop(&self, clip: &Clip, at: &mut f64, out: &mut Bus) {
+        let frames = clip.frames() as f64;
+        *at = at.rem_euclid(frames);
+        self.read_with(clip, at, out, gather_loop);
+        *at = at.rem_euclid(frames);
+    }
+
+    fn read_with(&self, clip: &Clip, at: &mut f64, out: &mut Bus, gather: Gather) {
         let start = at.floor();
         if self.rows.is_empty() {
             gather(clip, start as i64, &mut out.l, &mut out.r);
@@ -105,6 +117,29 @@ fn weigh(x: &[f32], a: &[f32], b: &[f32], blend: f32) -> f32 {
         }
     }
     lanes.iter().sum()
+}
+
+type Gather = fn(&Clip, i64, &mut [f32], &mut [f32]);
+
+/// Copies frames from `first` on, around and around.
+fn gather_loop(clip: &Clip, first: i64, l: &mut [f32], r: &mut [f32]) {
+    const UNIT: f32 = 1.0 / 32_767.0;
+    let frames = clip.frames() as i64;
+    let mut at = first.rem_euclid(frames) as usize;
+    let pcm = clip.pcm();
+    for (l, r) in l.iter_mut().zip(r.iter_mut()) {
+        if clip.stereo() {
+            *l = pcm[at * 2] as f32 * UNIT;
+            *r = pcm[at * 2 + 1] as f32 * UNIT;
+        } else {
+            *l = pcm[at] as f32 * (UNIT * FRAC_1_SQRT_2);
+            *r = *l;
+        }
+        at += 1;
+        if at == frames as usize {
+            at = 0;
+        }
+    }
 }
 
 /// Copies frames from `first` on. Anything outside the clip is silence.
@@ -413,6 +448,28 @@ mod tests {
             at = 5000.0;
             tape.read(&clip, &mut at, &mut bus);
             assert!(bus.l.iter().chain(&bus.r).all(|x| *x == 0.0), "{rate}");
+        }
+    }
+
+    #[test]
+    fn a_loop_runs_on_without_a_seam() {
+        // Whole periods, so the end meets the start.
+        let clip = tone(500.0, 0.25);
+        for rate in [44_100.0, 48_000.0] {
+            let tape = Tape::new(rate);
+            let (mut at, mut out) = (11_000.0, Vec::new());
+            for _ in 0..1000 {
+                let mut bus = Bus::new();
+                tape.read_loop(&clip, &mut at, &mut bus);
+                out.extend(bus.l);
+                assert!((0.0..clip.frames() as f64).contains(&at));
+            }
+            let step = (TAU * 500.0 / rate as f64) as f32 * 0.5;
+            let largest = out
+                .windows(2)
+                .map(|w| (w[1] - w[0]).abs())
+                .fold(0.0, f32::max);
+            assert!(largest < step * 1.02, "{rate}: {largest} {step}");
         }
     }
 

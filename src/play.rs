@@ -706,6 +706,8 @@ impl Voyage {
                 danger,
                 cargo: f.cargo,
             });
+            let place = self.place();
+            self.sounds.push(place);
         }
         self.fade_effects(delta);
         self.rig.motion = !self.prefs.reduced;
@@ -721,6 +723,25 @@ impl Voyage {
         };
         self.effects();
         self.singing(delta);
+    }
+    /// Where the ship is, for the recorded shore, harbour and tavern of the optional pak.
+    fn place(&self) -> Sound {
+        let ship = self.display.ship.pos();
+        let shore = self
+            .map()
+            .islands
+            .iter()
+            .map(|i| ship.distance(i.pos) - i.radius)
+            .fold(f32::INFINITY, f32::min);
+        let near = |distance: f32, close: f32, far: f32| {
+            1. - ((distance - close) / (far - close)).clamp(0., 1.)
+        };
+        Sound::Place {
+            coast: near(shore, 6., 48.),
+            harbour: near(ship.distance(PORT), 30., 115.),
+            night: if self.display.dawn() { 0. } else { 1. },
+            tavern: if self.page == Page::Tavern { 1. } else { 0. },
+        }
     }
     fn fade_effects(&mut self, delta: f32) {
         self.amp *= (-2.8 * delta).exp();

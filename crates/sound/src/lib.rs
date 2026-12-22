@@ -5,27 +5,33 @@
 //! allocates, locks nor blocks, and output depends only on the calls made, not on how `render` is
 //! sliced. [`Mixer::render`] never frees memory either. A new clip can release an old one, so keep
 //! a clone of each [`Clip`] outside the audio thread.
+mod beds;
 mod clip;
 mod dsp;
 mod effects;
 mod grain;
 mod horn;
 mod music;
+mod samples;
 mod sea;
 mod songs;
 mod space;
 mod speech;
+mod stock;
 mod strings;
 mod tape;
 mod winds;
 
 pub use clip::{CLIP_RATE, Clip};
 pub use horn::{HORN_SECONDS, horn_band, horn_profile};
+pub use stock::{BEDS, Bed, POOLS, Pool, Stock, VARIANTS};
 
+use beds::Beds;
 use dsp::{BLOCK, Bus, Ramp, ease, mix};
 use effects::Effects;
 use horn::Horns;
 use music::Music;
+use samples::Samples;
 use sea::Sea;
 use songs::{Afar, Songs};
 use space::{Output, Space};
@@ -71,6 +77,56 @@ struct Scene {
     cargo: f32,
 }
 
+/// Where the ship is, each value 0..1.
+#[derive(Clone, Copy, Debug, Default)]
+struct Place {
+    /// Close to an island's shore.
+    coast: f32,
+    /// Close to the harbour.
+    harbour: f32,
+    /// Night rather than dawn.
+    night: f32,
+    /// The tavern is open on screen.
+    tavern: f32,
+}
+
+/// What a recording does for a cue, when the pak has brought one.
+struct Recorded {
+    pool: Pool,
+    /// Level of the recording, set so that the loudest 300 ms match the synthesized cue's
+    /// (measured by `levels_with_the_pak` in the game's `speakers::extra`).
+    level: f32,
+    /// The gain the game gives this cue close by, against which a lower one is distance. Zero for
+    /// cues that are always near.
+    near: f32,
+    /// How much of the synthesized cue still plays with it.
+    synth: f32,
+}
+
+/// The cues a recording can play. Collect, Bank, Repair and Signal stay synthesized: they are
+/// played in the harmony of the moment. Sail and Ui have no fitting recording.
+fn recorded(cue: Cue) -> Option<Recorded> {
+    let (pool, level, near, synth) = match cue {
+        // The synthesized gun keeps some of its low thump beneath the recording.
+        Cue::Cannon => (Pool::Cannon, 1.1, 0.0, 0.35),
+        Cue::EnemyCannon => (Pool::EnemyCannon, 0.62, 1.0, 0.3),
+        Cue::Splash => (Pool::Splash, 1.0, 0.84, 0.0),
+        // Timber splitting in the synthesized hit adds to the recorded impact.
+        Cue::HullHit => (Pool::Hit, 1.4, 0.0, 0.4),
+        Cue::EnemyHit => (Pool::Hit, 1.05, 1.0, 0.4),
+        Cue::Sink => (Pool::Sink, 1.4, 1.0, 0.5),
+        Cue::Thunder => (Pool::Thunder, 0.58, 0.0, 0.0),
+        Cue::Bell => (Pool::Bell, 1.1, 0.0, 0.0),
+        _ => return None,
+    };
+    Some(Recorded {
+        pool,
+        level,
+        near,
+        synth,
+    })
+}
+
 /// Lights that fill the hold.
 const FULL_CARGO: f32 = 4.0;
 
@@ -78,6 +134,8 @@ pub struct Mixer {
     rate: f32,
     goal: Scene,
     now: Scene,
+    place_goal: Place,
+    place: Place,
     master_goal: f32,
     music_goal: f32,
     master: Ramp,
@@ -85,6 +143,8 @@ pub struct Mixer {
     music: Music,
     sea: Sea,
     effects: Effects,
+    samples: Samples,
+    beds: Beds,
     tape: Tape,
     songs: Songs,
     afar: Afar,
@@ -143,6 +203,8 @@ impl Mixer {
             rate,
             goal: Scene::default(),
             now: Scene::default(),
+            place_goal: Place::default(),
+            place: Place::default(),
             master_goal: 1.0,
             music_goal: 1.0,
             master: Ramp::new(1.0),
@@ -150,6 +212,8 @@ impl Mixer {
             music: Music::new(rate),
             sea: Sea::new(rate),
             effects: Effects::new(rate),
+            samples: Samples::new(rate),
+            beds: Beds::new(rate),
             tape: Tape::new(rate),
             songs: Songs::new(rate),
             afar: Afar::new(rate),
@@ -190,6 +254,28 @@ impl Mixer {
         };
     }
 
+    /// Says where the ship is, each 0..1: how close to a shore and to the harbour, how deep in
+    /// the night, and whether the tavern is open. Only recorded beds follow it.
+    pub fn set_place(&mut self, coast: f32, harbour: f32, night: f32, tavern: f32) {
+        let goal = self.place_goal;
+        self.place_goal = Place {
+            coast: unit(coast, goal.coast),
+            harbour: unit(harbour, goal.harbour),
+            night: unit(night, goal.night),
+            tavern: unit(tavern, goal.tavern),
+        };
+    }
+
+    /// Keeps a recording from the pak. Without any the mixer synthesizes everything, as before.
+    /// One that replaces another may free it here, so do this away from the audio thread's
+    /// deadline, as the feeder does.
+    pub fn stock(&mut self, stock: Stock, clip: Clip) {
+        match stock {
+            Stock::Shot(pool, take) => self.samples.stock(pool, take, clip),
+            Stock::Bed(bed) => self.beds.stock(bed, clip),
+        }
+    }
+
     /// Sets the overall and the music volume, each 0..1.
     pub fn set_volume(&mut self, master: f32, music: f32) {
         self.master_goal = unit(master, self.master_goal);
@@ -202,10 +288,24 @@ impl Mixer {
         if gain == 0.0 {
             return;
         }
-        let tones = self.music.tones();
-        let press = self
-            .effects
-            .fire(cue, sided(pan), gain, tones, self.goal.cargo);
+        let pan = sided(pan);
+        let mut synth = 1.0;
+        if let Some(r) = recorded(cue).filter(|r| self.samples.has(r.pool)) {
+            let far = if r.near > 0.0 {
+                1.0 - (gain / r.near).min(1.0)
+            } else {
+                0.0
+            };
+            self.samples.fire(r.pool, pan, gain * r.level, far);
+            synth = r.synth;
+        }
+        let press = if synth > 0.0 {
+            let tones = self.music.tones();
+            self.effects
+                .fire(cue, pan, gain * synth, tones, self.goal.cargo)
+        } else {
+            effects::weight(cue)
+        };
         self.press = self.press.max(press * gain);
     }
 
@@ -279,6 +379,11 @@ impl Mixer {
         // Fear arrives quickly and leaves slowly.
         glide(&mut self.now.danger, self.goal.danger, 0.55, 3.2);
         glide(&mut self.now.cargo, self.goal.cargo, 0.8, 1.6);
+        glide(&mut self.place.coast, self.place_goal.coast, 2.0, 2.5);
+        glide(&mut self.place.harbour, self.place_goal.harbour, 2.0, 2.5);
+        glide(&mut self.place.night, self.place_goal.night, 6.0, 6.0);
+        // A door opens quickly.
+        glide(&mut self.place.tavern, self.place_goal.tavern, 0.35, 0.6);
         glide(&mut self.press_now, self.press, 0.008, 0.06);
         self.press *= 1.0 - ease(0.32, block_rate);
         self.opening += (1.0 - self.opening) * ease(0.35, block_rate);
@@ -298,7 +403,30 @@ impl Mixer {
 
         self.mixed.clear();
         self.send.clear();
-        self.sea.render(&self.now, &mut self.mixed, &mut self.send);
+        self.sea.render(
+            &self.now,
+            self.beds.recorded(),
+            &mut self.mixed,
+            &mut self.send,
+        );
+        if self.place.tavern > 0.0 && self.beds.indoors() {
+            // Inside, the sea is heard through the walls.
+            let walls = 1.0 - 0.85 * self.place.tavern;
+            for bus in [&mut self.mixed, &mut self.send] {
+                bus.l
+                    .iter_mut()
+                    .chain(bus.r.iter_mut())
+                    .for_each(|x| *x *= walls);
+            }
+        }
+        self.beds.moments(&self.now, &self.place, &mut self.samples);
+        self.beds.render(
+            &self.now,
+            &self.place,
+            &self.tape,
+            &mut self.mixed,
+            &mut self.send,
+        );
         self.part.clear();
         self.part_send.clear();
         self.music
@@ -341,6 +469,8 @@ impl Mixer {
             self.send.r[i] = self.send.r[i] * bed + self.part_send.r[i] * music;
         }
         self.effects.render(&mut self.mixed, &mut self.send);
+        self.samples
+            .render(&self.tape, &mut self.mixed, &mut self.send);
         self.horns.render(&mut self.mixed, &mut self.send);
         self.speech
             .render(&self.tape, &mut self.mixed, &mut self.send);
@@ -394,6 +524,55 @@ mod tests {
             );
             assert!(least > 0.7 && share < 0.03, "{least} {share}");
         }
+    }
+
+    fn noise(seconds: f32, stereo: bool, seed: u32) -> Clip {
+        let mut rng = dsp::Rng::new(seed);
+        let n = (seconds * 48_000.0) as usize * (1 + stereo as usize);
+        let pcm: Vec<i16> = (0..n).map(|_| (rng.noise() * 6000.0) as i16).collect();
+        Clip::from_pcm(&pcm, stereo).unwrap()
+    }
+    fn listen(m: &mut Mixer, seconds: f32) -> Vec<f32> {
+        let mut out = vec![0.0; (seconds * 48_000.0) as usize * 2];
+        m.render(&mut out);
+        out
+    }
+
+    #[test]
+    fn without_recordings_the_place_changes_nothing() {
+        let mut plain = Mixer::new(48_000);
+        let mut placed = Mixer::new(48_000);
+        for m in [&mut plain, &mut placed] {
+            m.set_scene(0.6, 0.7, 0.3, 2);
+        }
+        placed.set_place(1.0, 1.0, 1.0, 1.0);
+        for m in [&mut plain, &mut placed] {
+            m.play(Cue::Cannon, 0.2, 0.8);
+            m.play(Cue::Thunder, -0.3, 1.0);
+        }
+        assert_eq!(listen(&mut plain, 3.0), listen(&mut placed, 3.0));
+    }
+
+    #[test]
+    fn recordings_play_the_cues_they_have_and_the_rest_is_synthesized() {
+        let mut m = Mixer::new(48_000);
+        m.set_scene(0.0, 0.0, 0.0, 0);
+        m.stock(Stock::Shot(Pool::Splash, 0), noise(0.5, false, 1));
+        let quiet = |m: &mut Mixer| listen(m, 1.0).iter().map(|x| x * x).sum::<f32>();
+        let bed = quiet(&mut m);
+        m.play(Cue::Splash, 0.0, 0.84);
+        let splash = quiet(&mut m);
+        assert!(splash > bed * 2.0, "{bed} {splash}");
+        // The splash is a recording only now: no synthesized splash joins it.
+        assert!(recorded(Cue::Splash).is_some_and(|r| r.synth == 0.0));
+        assert!(recorded(Cue::Collect).is_none() && recorded(Cue::Ui).is_none());
+        // A bed that is stocked follows the place.
+        m.stock(Stock::Bed(Bed::Crowd), noise(2.0, true, 2));
+        let sea = quiet(&mut m);
+        m.set_place(0.0, 0.0, 0.0, 1.0);
+        listen(&mut m, 2.0);
+        let tavern = quiet(&mut m);
+        assert!(tavern > sea * 2.0, "{sea} {tavern}");
     }
 
     #[test]

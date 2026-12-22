@@ -52,7 +52,14 @@ function feed(wasm, memory, onError) {
 function makeCourier(wasm) {
   const trips = new Map();
   async function bring(file, signal) {
-    const response = await fetch(here(`./assets/songs/${file}`), { signal });
+    // The optional pak of extra sounds lies beside the songs' folder, not in it. Only a build that
+    // carries one names it in the page, so a build without it never asks for a file it lacks.
+    const pak = file.endsWith('.pak');
+    if (pak && globalThis.document?.querySelector?.('meta[name="yoibi-extra"]')?.content !== file) {
+      throw new Error(`${file}: not in this build`);
+    }
+    const path = pak ? `./assets/${file}` : `./assets/songs/${file}`;
+    const response = await fetch(here(path), { signal });
     if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
     return new Uint8Array(await response.arrayBuffer());
   }

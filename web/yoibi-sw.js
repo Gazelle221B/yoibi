@@ -19,8 +19,9 @@ self.addEventListener('fetch', event => {
     event.respondWith(revalidate(request, 'companion'));
   } else if (page || workers.has(request.destination)) {
     event.respondWith(revalidate(request, page ? 'page' : 'worker'));
-  } else if (/\.(js|wasm|json|css)$/.test(url.pathname)) {
-    // Revalidate the Wasm and its bindings together when a release changes.
+  } else if (/\.(js|wasm|json|css|pak)$/.test(url.pathname)) {
+    // Revalidate the Wasm and its bindings together when a release changes, and the extra sounds
+    // that may come with it.
     event.respondWith(revalidate(request, 'asset'));
   }
 });

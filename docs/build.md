@@ -31,6 +31,24 @@ npm.cmd run serve
 
 `build-web.ps1` は SIMD128 とアトミック操作を有効にして標準ライブラリもコンパイルします。Rust の出力は `web/pkg`、配布サイトは `dist` に入ります。JS・HTML・CSS と計測データだけを変更した場合は `npm.cmd run build` で更新できます。配信先、Nostr 中継と ICE の設定は [通信先の設定](connect.md) と [Mist の構成](mist.md) を参照してください。
 
+## 追加の効果音（yoibi.pak）
+
+砲声や波などの一部を録音素材で鳴らす `yoibi.pak` は任意のファイルです。購入素材から作るため、このリポジトリにも Git の履歴にも入れません（`.gitignore` で `*.pak` を除外しています）。作り方は非公開の AssetBank リポジトリの `tools/yoibi-pak` にあります。pak が無いとき、または読めないときは、すべて今までどおり合成音で鳴ります。公開リポジトリだけでのビルドとテストは pak 無しで通ります。
+
+pak を同梱するには、ビルドと配布のときに環境変数 `YOIBI_EXTRA_PAK` で pak を指します。指していなければ同梱されず、前のビルドの `dist/assets/yoibi.pak` も消えます。
+
+```powershell
+$env:YOIBI_EXTRA_PAK = 'G:\AssetBank\Export\yoibi\yoibi.pak'
+./tools/build-web.ps1                     # dist/assets/yoibi.pak に複製
+node tools/package-pages.mjs ./artifacts/pages-02   # Pages の出力にも assets/yoibi.pak を入れる
+./tools/package.ps1 -Version 0.3.1 -OutputDirectory ./releases/0.3.1   # Windows 版は assets/yoibi.pak、WebGPU 版は dist/assets/yoibi.pak
+Remove-Item Env:YOIBI_EXTRA_PAK
+```
+
+Windows 版は起動時に `YOIBI_EXTRA_PAK`、実行ファイルの横の `assets/yoibi.pak`、起動フォルダーの `assets/yoibi.pak` の順に探します。開発中は環境変数を指したまま `cargo run --release` で試せます。ブラウザー版は、pak を同梱したビルドだけがページに `<meta name="yoibi-extra">` を書き込み、それがあるときだけ音を開くときに `assets/yoibi.pak` を取得します（pak 無しのビルドは取得しようとせず、404 も出しません）。取得に失敗しても何もしません。読み込めると、ゲーム内の音の状態表示に「追加音 N」が出ます。
+
+pak の形式は [crates/pak](../crates/pak/src/lib.rs) にあります。名前つきの項目を並べた入れ物で、ヘッダー以外を鍵ストリームの XOR で覆っています（暗号ではなく、中のファイルがそのまま見えないようにするだけです）。今は `sfx/<組>-<01..08>.ogg` と `bed/<名前>.ogg` を読み、それ以外の項目（将来の `tex/*.png` など）は無視します。録音と合成音の音量の差は、pak を指して `cargo test --release --lib levels_with_the_pak -- --ignored --nocapture` で確かめられます。
+
 ## GitHub Pages
 
 [公開版](https://gazelle221b.github.io/yoibi/) では配布用の `dist` から素材と Wasm を取り出し、ブラウザーのコードを Pages 用にビルドします。[組み立て、検証、更新の手順](pages.md#公開ファイルの作り方) を参照してください。

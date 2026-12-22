@@ -1,8 +1,8 @@
 //! Plays on Windows through cpal, and finds another device when one goes away.
-use super::Delivery;
 use super::desk::Errand;
 use super::feeder::{End, Line, line};
 use super::ring::Tap;
+use super::{Delivery, Extras};
 use cpal::platform::DeviceInner::Wasapi;
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{Device, FromSample, SampleFormat, SizedSample, Stream, StreamConfig};
@@ -29,6 +29,7 @@ pub struct Outlet {
     news: Receiver<News>,
     post: Sender<Delivery>,
     mail: Receiver<Delivery>,
+    extras: Receiver<Extras>,
     birth: Instant,
 }
 
@@ -41,10 +42,17 @@ impl Outlet {
             let _ = ours.try_send(Err(e.to_string()));
         }
         let (post, mail) = channel();
+        // The pak is read once, whether or not a device opens.
+        let (stock, extras) = channel();
+        let unpack = move || {
+            let _ = stock.send(super::extra::load());
+        };
+        let _ = Builder::new().name("yoibi-pak".into()).spawn(unpack);
         Self {
             news,
             post,
             mail,
+            extras,
             birth: Instant::now(),
         }
     }
@@ -58,6 +66,9 @@ impl Outlet {
     }
     pub fn arrival(&mut self) -> Option<Delivery> {
         self.mail.try_recv().ok()
+    }
+    pub fn extras(&mut self) -> Option<Extras> {
+        self.extras.try_recv().ok()
     }
 
     /// Loads off this thread. A load cannot be called back, but the desk sorts out late arrivals.

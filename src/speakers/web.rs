@@ -4,10 +4,10 @@
 //! [`Bridge`]. The mixer runs in a worker of its own, not in the Rayon pool: a pool thread that
 //! waits for a join may pick up any job, and would never return from one that lasts for the whole
 //! game. Decoding is short enough for the pool.
-use super::Delivery;
 use super::desk::Errand;
 use super::feeder::{Line, Source, line};
 use super::ring::{FRAMES, Ring};
+use super::{Delivery, EXTRA, Extras};
 use js_sys::{Array, Function, JsString};
 use sound::Clip;
 use std::cell::RefCell;
@@ -34,6 +34,8 @@ struct Bridge {
     parcels: SyncSender<Parcel>,
     post: Sender<Delivery>,
     mail: Receiver<Delivery>,
+    stock: Sender<Extras>,
+    extras: Receiver<Extras>,
 }
 
 /// What the worker needs.
@@ -42,6 +44,7 @@ struct Shift {
     ring: Arc<Ring>,
     parcels: Receiver<Parcel>,
     post: Sender<Delivery>,
+    stock: Sender<Extras>,
 }
 
 thread_local! {
@@ -70,12 +73,24 @@ impl Outlet {
         let clock = web_sys::window().and_then(|window| window.performance());
         clock.map_or(0.0, |clock| clock.now() / 1000.0)
     }
-    /// The line of a context that has opened since the last call.
+    /// The line of a context that has opened since the last call. Each one also asks for the
+    /// optional pak, which a page without one answers with a miss.
     pub fn opened(&mut self) -> Option<Result<Line, String>> {
-        BRIDGE.with_borrow_mut(|bridge| bridge.as_mut()?.line.take().map(Ok))
+        let line = BRIDGE.with_borrow_mut(|bridge| bridge.as_mut()?.line.take())?;
+        let courier = BRIDGE.with_borrow(|bridge| bridge.as_ref().map(|b| b.courier.clone()));
+        let file = JsValue::from_str("yoibi.pak");
+        if let Some(courier) = courier
+            && courier.call2(&JsValue::NULL, &EXTRA.into(), &file).is_err()
+        {
+            miss(EXTRA, "fetch failed".into());
+        }
+        Some(Ok(line))
     }
     pub fn arrival(&mut self) -> Option<Delivery> {
         BRIDGE.with_borrow(|bridge| bridge.as_ref()?.mail.try_recv().ok())
+    }
+    pub fn extras(&mut self) -> Option<Extras> {
+        BRIDGE.with_borrow(|bridge| bridge.as_ref()?.extras.try_recv().ok())
     }
     pub fn run(&mut self, errand: Errand) {
         let (id, file) = match errand {
@@ -105,11 +120,13 @@ pub fn open(rate: u32, gulp: u32, courier: Function) -> Result<Vec<u32>, JsError
         ring.describe(gulp, gulp);
         let (parcels, inbox) = sync_channel(PARCELS);
         let (post, mail) = channel();
+        let (stock, extras) = channel();
         shifts().push(Shift {
             source,
             ring: ring.clone(),
             parcels: inbox,
             post: post.clone(),
+            stock: stock.clone(),
         });
         let [words, samples] = ring.addresses();
         *bridge = Some(Bridge {
@@ -119,6 +136,8 @@ pub fn open(rate: u32, gulp: u32, courier: Function) -> Result<Vec<u32>, JsError
             parcels,
             post,
             mail,
+            stock,
+            extras,
         });
         Ok(vec![words, samples, FRAMES as u32])
     })
@@ -151,7 +170,11 @@ pub fn deliver(id: u8, ogg: Vec<u8>) {
 pub fn miss(id: u8, reason: String) {
     BRIDGE.with_borrow(|bridge| {
         if let Some(bridge) = bridge {
-            let _ = bridge.post.send((id, Err(reason)));
+            if id == EXTRA {
+                let _ = bridge.stock.send(Err(reason));
+            } else {
+                let _ = bridge.post.send((id, Err(reason)));
+            }
         }
     });
 }
@@ -190,16 +213,24 @@ pub fn feed() {
         ring,
         parcels,
         post,
+        stock,
     }) = shift
     else {
         return;
     };
     let (mut beats, mut still) = (0, Duration::ZERO);
     source.run(|idle| {
-        while let Ok((id, ogg)) = parcels.try_recv() {
+        while let Ok((id, bytes)) = parcels.try_recv() {
+            if id == EXTRA {
+                let stock = stock.clone();
+                rayon::spawn(move || {
+                    let _ = stock.send(super::extra::unpack(&bytes));
+                });
+                continue;
+            }
             let post = post.clone();
             rayon::spawn(move || {
-                let _ = post.send((id, Clip::decode(&ogg)));
+                let _ = post.send((id, Clip::decode(&bytes)));
             });
         }
         if idle {
