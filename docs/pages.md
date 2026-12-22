@@ -31,7 +31,17 @@ node --test tests/package-pages.test.mjs tests/pages-worker.test.mjs tests/pages
 
 [組み立て処理](../tools/package-pages.mjs) は `dist` から配布対象だけを複製し、クレジットとライセンスを同梱します。起動部分を [Pages 用](../web/pages-start.js) に差し替え、空の `.nojekyll` を加えます。ゲーム本体と僚船の JavaScript は [ソースから再構築](../tools/browser-bundles.mjs) し、タブ内で接続先を交換する処理を Pages 版だけに組み込みます。ZIP の埠頭はこれまでどおり HTTP 応答に分離ヘッダーを付け、Service Worker を登録しません。
 
-公開リポジトリの Pages は `gh-pages` ブランチのルートから配信します。検証済みフォルダーの**中身**を隠しファイル込みでそのルートに反映し、古いファイルが混ざっていないことを確認します。ソースのブランチは `main` です。ビルドは手元で行い、公開に独自の Actions ワークフローは使いません。
+ビルドは手元で行います。検証済みのフォルダーは、次のコマンドで公開します。
+
+```powershell
+node tools/deploy-pages.mjs ./artifacts/pages-01
+```
+
+このコマンドは、フォルダーの中身を非公開リポジトリ `Gazelle221B/yoibi-site` にコミットします。そのあと、このリポジトリの [Pages ワークフロー](../.github/workflows/pages.yml) をそのコミットの SHA を指定して起動し、配信の完了まで待ちます。
+
+ワークフローは、読み取り専用のデプロイキー(シークレット `SITE_DEPLOY_KEY`)で配信物を取得し、GitHub Pages に直接配信します。そのため配信物は、この公開リポジトリの履歴にもブランチにも入りません。Asset Store の素材のように素材ファイル単体での再配布が禁じられたものを使っても、ソースのリポジトリから素材が見えることはありません。ただし、ブラウザーに配信されたファイルは誰でも取得できます。そうした素材は元の形式のまま置かず、ゲーム用の形式に変換してから組み込みます。
+
+前の版に戻すには、戻したい版の `yoibi-site` のコミット SHA を指定して、Actions の画面から「Pages」ワークフローを手動で起動します。`gh-pages` ブランチは 0.3.0 までの配信に使っていたもので、今は使っていません。
 
 [配信範囲を限定した Service Worker](../web/yoibi-sw.js) はゲームのナビゲーションとワーカーに必要な分離ヘッダーを加え、JS、Wasm、JSON、CSS を再検証します。ゲームが埋め込めるページは配信範囲内の `companion.html` だけです。ナビゲーションの `Server-Timing` に `yoibi-escorts` がない旧版からは、更新が済んだ後に一度だけ自動で読み込み直します。Cache Storage にファイルを保存しません。動画の Range 要求はそのまま通します。公開後の実機確認には WebGPU 対応の Chrome と次のコマンドを使えます。
 
