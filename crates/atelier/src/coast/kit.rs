@@ -47,6 +47,8 @@ pub struct Kit {
     pub lod: u8,
     frame: Affine3A,
     count: u32,
+    /// Bought models to use in place of some props, see [`super::stock`].
+    pub stock: Option<std::sync::Arc<super::stock::Stock>>,
 }
 
 impl Kit {
@@ -56,6 +58,7 @@ impl Kit {
             lod,
             frame,
             count: 0,
+            stock: None,
         }
     }
     pub fn within<R>(&mut self, t: Affine3A, f: impl FnOnce(&mut Self) -> R) -> R {
@@ -64,6 +67,15 @@ impl Kit {
         let r = f(self);
         self.frame = outer;
         r
+    }
+    /// A seed for whatever stands at the origin of the current frame, the same at every LOD.
+    pub fn seed(&self) -> u32 {
+        let p = self.frame.translation * 16.0;
+        super::grain::hash(
+            p.x as i32 as u32
+                ^ (p.y as i32 as u32).rotate_left(11)
+                ^ (p.z as i32 as u32).rotate_left(22),
+        )
     }
     /// Pick a detail count for this LOD.
     pub fn pick<T: Copy>(&self, near: T, mid: T, far: T) -> T {

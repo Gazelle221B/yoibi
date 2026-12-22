@@ -11,6 +11,7 @@ use std::sync::mpsc;
 mod effects;
 mod flotilla;
 pub mod hulls;
+pub mod props;
 use effects::puffs;
 use flotilla::{Armada, flotilla};
 
@@ -64,7 +65,8 @@ pub struct Other {
     pub tag: u32,
     pub hp: f32,
 }
-pub const LAMP: usize = 8 + 22 * 3;
+const ISLES: usize = chart::ISLANDS.len();
+pub const LAMP: usize = 8 + ISLES * 3;
 const FLAGSHIP: usize = LAMP + 3;
 const COMPANY: usize = FLAGSHIP + 1;
 const WATCH: usize = COMPANY + 1;
@@ -79,6 +81,9 @@ pub struct Meshes {
     pub fit: Fit,
     /// Models that came from the pak, and the reasons for any entry it refused.
     pub bought: Vec<usize>,
+    /// Island props of the pak by piece, and the island models (of 22 × 3) that use them.
+    pub props: [usize; 8],
+    pub stocked: usize,
     pub refused: Vec<String>,
 }
 /// Centres of the procedural stern's cargo lanterns.
@@ -131,6 +136,14 @@ impl Meshes {
         if !self.bought.is_empty() {
             println!("Extra ships: {} models from yoibi.pak", self.bought.len());
         }
+        let props: usize = self.props.iter().sum();
+        if props > 0 {
+            println!(
+                "Extra props: {props} models from yoibi.pak on {} of {} island models",
+                self.stocked,
+                ISLES * 3
+            );
+        }
         for reason in &self.refused {
             println!("Extra ships: {reason}");
         }
@@ -138,10 +151,17 @@ impl Meshes {
 }
 /// Every model, with those of the optional pak in place of the procedural ones it replaces.
 pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
-    let (found, refused) = match pak.map(hulls::unpack) {
+    let (found, mut refused) = match pak.map(hulls::unpack) {
         None => (Vec::new(), Vec::new()),
         Some(Ok(found)) => found,
         Some(Err(e)) => (Vec::new(), vec![e]),
+    };
+    let stock = match pak.map(props::unpack) {
+        Some(Ok((stock, mut why))) => {
+            refused.append(&mut why);
+            stock
+        }
+        _ => None,
     };
     let mut bought: [Option<&hulls::Hull>; MODELS] = [None; MODELS];
     for (model, hull) in &found {
@@ -165,9 +185,32 @@ pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
     }
     // Always called from a native thread or a Rayon worker. Never join
     // workers from a browser frame callback.
-    let pieces: Vec<Mesh> = (0..MODELS)
+    // Islands dressed from the stock, where one keeps to its budget.
+    let dressed: Vec<Option<Mesh>> = (0..ISLES * 3)
         .into_par_iter()
-        .map(|i| match i {
+        .map(|j| {
+            let (isle, lod) = (j / 3, (j % 3) as u8);
+            let m = coast::island_with(isle, lod, Some(stock.as_ref()?));
+            (m.indices.len() / 3 <= coast::stocked_budget(isle, lod)).then_some(m)
+        })
+        .collect();
+    let stocked = dressed.iter().flatten().count();
+    let mut dressed = dressed.into_iter();
+    let pieces: Vec<Mesh> = (0..MODELS)
+        .map(|i| {
+            (
+                i,
+                if (8..LAMP).contains(&i) {
+                    dressed.next().flatten()
+                } else {
+                    None
+                },
+            )
+        })
+        .collect::<Vec<_>>()
+        .into_par_iter()
+        .map(|(i, island)| match i {
+            _ if island.is_some() => island.unwrap(),
             COMPANY if bought[i].is_some() => hulls::company(bought[i].unwrap()),
             WATCH | ENEMY_WATCH if bought[i].is_some() => bought[i].unwrap().mesh.clone(),
             _ if bought[i].is_some() => {
@@ -211,6 +254,8 @@ pub fn meshes_with(pak: Option<&[u8]>) -> Meshes {
         spans,
         fit,
         bought: (0..MODELS).filter(|&i| bought[i].is_some()).collect(),
+        props: stock.as_ref().map_or([0; 8], |s| s.counts()),
+        stocked,
         refused,
     }
 }

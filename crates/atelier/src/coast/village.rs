@@ -1,5 +1,6 @@
 //! Torii, stairs, houses, piers and the small things people leave beside them.
 //! Every builder stands at the local origin and faces local +Z.
+use super::stock::{Fit, Piece};
 use super::{
     grain::unit,
     kit::{Kit, Paint, hang, paint, shift, stand},
@@ -715,6 +716,9 @@ pub fn pier(k: &mut Kit, a: Vec3, b: Vec3, half: f32) {
 
 /// Open boat moored on local Z.
 pub fn skiff(k: &mut Kit, length: f32, hull: Paint) {
+    if k.place(Piece::Skiff, k.seed(), Fit::Length(length), false, None) {
+        return;
+    }
     if k.lod == 2 {
         return;
     }
@@ -771,6 +775,9 @@ pub fn skiff(k: &mut Kit, length: f32, hull: Paint) {
 }
 
 pub fn barrel(k: &mut Kit, r: f32) {
+    if k.place(Piece::Barrel, k.seed(), Fit::Reach(r), true, None) {
+        return;
+    }
     if k.lod == 0 {
         k.lathe(
             &[
@@ -801,6 +808,9 @@ pub fn barrel(k: &mut Kit, r: f32) {
 }
 
 pub fn crate_box(k: &mut Kit, s: f32) {
+    if k.place(Piece::Crate, k.seed(), Fit::Reach(s), true, None) {
+        return;
+    }
     if k.lod == 2 {
         return;
     }
@@ -826,6 +836,9 @@ pub fn crate_box(k: &mut Kit, s: f32) {
 
 /// Dockside derrick with a lantern-hung load.
 pub fn crane(k: &mut Kit, h: f32) {
+    if k.place(Piece::Crane, k.seed(), Fit::Height(h), false, None) {
+        return;
+    }
     let tip = vec3(0.0, h, h * 0.62);
     let sides = k.pick(6, 4, 3);
     k.rod(

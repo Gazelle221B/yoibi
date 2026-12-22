@@ -1,7 +1,8 @@
 //! Wind-shaped planting. LEAF vertices carry sway in uv.y: 0 rooted, 1 at the tips.
 use super::{
     grain::{Dice, ramp, rgb},
-    kit::{Kit, Paint, paint},
+    kit::{Kit, Paint, paint, shift},
+    stock::{Fit, Piece},
 };
 use crate::{LEAF, ROPE, WOOD};
 use glam::{Vec3, vec3};
@@ -393,6 +394,20 @@ pub fn vine(k: &mut Kit, at: Vec3, length: f32, seed: u32) {
 }
 
 pub fn plant(k: &mut Kit, s: &Sprout, wind: Vec3) {
+    // A bought model where the stock has one: rooted a little below the ground it stands on.
+    let bought = match s.kind {
+        Kind::Palm => Some((Piece::Palm, Fit::Height(s.size), 0.25)),
+        Kind::Broad => Some((Piece::Broad, Fit::Height(s.size), 0.3)),
+        Kind::Canopy | Kind::Bush => Some((Piece::Bush, Fit::Reach(s.size), 0.12)),
+        _ => None,
+    };
+    if let Some((piece, fit, sink)) = bought
+        && k.within(shift(s.at.x, s.at.y - sink, s.at.z), |k| {
+            k.place(piece, s.seed, fit, true, None)
+        })
+    {
+        return;
+    }
     let mut d = Dice::new(s.seed ^ 0x51);
     match s.kind {
         Kind::Pine => pine(k, s.at, s.size, wind, s.seed),

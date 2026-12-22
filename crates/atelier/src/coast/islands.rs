@@ -6,6 +6,7 @@ use super::{
     grain::{Dice, rgb, unit},
     kit::{Kit, Paint, hang, paint, shift, stand},
     lighthouse,
+    stock::{Fit, Piece},
     village::*,
 };
 use crate::{CLOTH, STONE};
@@ -1453,6 +1454,17 @@ fn boulders(k: &mut Kit, p: &Plan) {
         let Some((c, _)) = f.drop(at.x, at.y, 9.0) else {
             continue;
         };
+        // A bought rock takes the island's own stone colour, shaded by its baked colour.
+        let foot = c - Vec3::Y * size * 0.3;
+        let tint = |p: Vec3, _: Vec3, baked: Vec3| {
+            let (_, c) = f.paint(foot + p, vec3(0.95, 0.3, 0.0));
+            c * (baked.element_sum() / 380.0).clamp(0.55, 1.45)
+        };
+        if k.within(shift(foot.x, foot.y, foot.z), |k| {
+            k.place(Piece::Rock, seed, Fit::Reach(size), true, Some(&tint))
+        }) {
+            continue;
+        }
         let r = vec3(size, size * 0.72, size * 0.86);
         k.boulder(
             c + Vec3::Y * size * 0.12,
